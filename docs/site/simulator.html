@@ -1,0 +1,19 @@
+<p>Change the premises of a test with one discount against full price. The left side is the business; the right side is what the sales chart says, what margin says, and what it costs to find out.</p>
+<div class="panel">
+<form id="premises" onsubmit="return false">
+<label>Orders per 100 advertisers in 14 days, at full price: <output for="baseline"></output><input type="range" id="baseline" min="10" max="150" step="5" value="60"></label>
+<label>Discount: <output for="discount"></output><input type="range" id="discount" min="5" max="40" step="5" value="20"></label>
+<label>Extra orders while the discount is open: <output for="lift"></output><input type="range" id="lift" min="0" max="150" step="5" value="70"></label>
+<label>Margin at full price: <output for="margin"></output><input type="range" id="margin" min="15" max="90" step="5" value="60"></label>
+<label>Extra orders that were only moved forward in time: <output for="borrowed"></output><input type="range" id="borrowed" min="0" max="80" step="5" value="20"></label>
+<label>Advertisers who enter per day: <output for="traffic"></output><input type="range" id="traffic" min="100" max="5000" step="100" value="1500"></label>
+<label>Times the team looks at the result: <output for="looks"></output><input type="range" id="looks" min="1" max="30" step="1" value="20"></label>
+</form>
+<div aria-live="polite">
+<p id="verdict"></p>
+<table><caption>Change per advertiser, in money</caption><tbody id="causes"></tbody></table>
+<table><caption>The price of an answer</caption><tbody id="price"></tbody></table>
+</div>
+</div>
+<script type="application/json" id="looks-table">LOOKS_TABLE</script>
+<p><small>Assumptions: mean order of 40 at list price; two equal arms; 5% error; 80% power; a discount must earn more than 0.25 per advertiser; past margin is used to remove noise. The error by number of looks comes from Python by numerical integration. A test compares every other formula with Python.</small></p>
