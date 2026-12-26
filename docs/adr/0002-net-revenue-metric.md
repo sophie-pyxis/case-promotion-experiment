@@ -1,6 +1,8 @@
+**English** | [Português](../pt-BR/adr/0002-net-revenue-metric.md)
+
 # 0002: Measure net revenue per advertiser
 
-**Status:** accepted | **Architect:** Sophie Pyxis
+**Status:** superseded by [0004](0004-margin-over-28-days.md) on 26 December 2026 | **Architect:** Sophie Pyxis
 
 ## Context
 
@@ -20,6 +22,6 @@ Use revenue after discount, divided by everyone in the arm, buyers or not.
 - One number the business can act on.
 - Margin and repeat purchases are not included.
 
-## Sources
+## Why it was replaced
 
-- Kohavi, R., Tang, D. and Xu, Y. (2020). *Trustworthy online controlled experiments*. Cambridge University Press. [Link](https://doi.org/10.1017/9781108653985)
+The last line was the problem. Net revenue corrected one mistake and kept another: it ignores the cost of serving an order. A test on the first version showed that it recommended a discount that loses margin. Dividing by everyone in the arm was right, and stays.

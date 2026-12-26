@@ -1,17 +1,42 @@
+**English** | [Português](pt-BR/mentoring.md)
+
 # Mentoring guide: Which discount pays?
 
-Read the README first, answer alone, then compare with the decision records.
+Read the README first and answer alone. Then compare with the points below. A good answer names a number, a risk, and what would change your mind.
 
-1. The sales director wants to skip the test because the campaign worked. What do you show in one minute?
-2. The split came out 50.8% and 49.2%. Is it a problem? How do you know?
-3. How many advertisers do you need to detect +0.30?
-4. What would make you choose 20% over 10%?
-5. The effect vanishes after a month. Name three possible reasons.
+## Senior engineer
 
-## What a good answer has
+1. **The split came out as 50.8% and 49.2%. Is that a problem?**
+   It depends on the count. With 1,000 advertisers it is normal; with 100,000 it is a broken system. A good answer uses a chi-square test, a strict limit such as 0.001, and looks for the lost people instead of correcting the numbers.
+2. **Why is one row per advertiser and not one per week?**
+   Chance was applied to advertisers. Weeks of one person are similar, so they add rows but little evidence. A good answer quotes the measured effect: 14.9% false findings instead of 5%.
+3. **The file has 200 rows without a margin. Do you drop them?**
+   No. Missing rows are rarely missing by chance, and may be missing more often in one arm. A good answer separates "no order" (zero) from "unknown".
+4. **How do you test code whose answer is random?**
+   With a known truth, a fixed seed, and a tolerance taken from the simulation error. A good answer also tests against published values.
 
-| Level | Expect |
-|---|---|
-| Senior engineer | A correct solution, its tests and its failure modes |
-| Principal engineer | The option refused, what breaks at ten times the volume, and the cost |
-| Principal architect | Who owns the decision, when to revisit it, and what it forces on other teams |
+## Principal engineer
+
+1. **The sales director opens the dashboard every morning. What do you change?**
+   Not the director. The dashboard shows progress and data quality, but no effect between looks. A good answer knows the cost of both options: planned looks, or an always-valid interval.
+2. **How many advertisers do you need, and which input matters most?**
+   Size falls with the square of the distance between target and minimum gain. Half of the distance needs four times the people. A good answer asks for the spread from history and for the correlation with the past.
+3. **Somebody proposes revenue in the first week as covariate, because the correlation is higher. What do you say?**
+   The offer changes that number. The adjustment removes part of the effect, and the narrow interval hides it. A good answer explains it without a formula.
+4. **The discount works for customers in the north. Do you launch it there?**
+   First ask how many segments were examined. With twenty segments and no effect, a "winner" appears in about two tests out of three. A good answer plans a new test for the north.
+5. **What breaks at ten times the volume?**
+   Not the arithmetic. Small, useless effects become significant, so the minimum gain matters more. Reading a CSV into memory is the first technical limit.
+
+## Principal architect
+
+1. **Who owns the smallest useful gain?**
+   The business, before the start, in writing. A good answer explains why data science must not choose it alone.
+2. **The effect disappears after a month. Name three reasons, and what the design would have shown.**
+   Pull-forward, novelty, and customers who learned to wait. The first is visible in the second period. The other two need a longer test, or a group that never gets offers.
+3. **Which other teams does this decision bind?**
+   Finance supplies the cost per order, legal checks different prices, support answers the questions, and the shop must keep the assignment stable.
+4. **When is a test the wrong tool?**
+   When people influence each other, when there are too few of them, when the harm cannot be undone, or when the decision is already made.
+5. **You inherit twelve reports that say "significant". How do you decide which ones to trust?**
+   Ask for the plan, the number of looks, the number of metrics and segments, and the split. Repeat the important ones.
