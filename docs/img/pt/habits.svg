@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 398" width="760" role="img" aria-labelledby="habits-t habits-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="habits-t">Procure em vinte segmentos e você acha um vencedor em 65,0% das vezes, sem existir nenhum</title>
+<desc id="habits-d">Três erros levam os falsos achados para entre 15% e 65%. Cada remédio traz a taxa de volta a cerca de 5%.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="398" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">Procure em vinte segmentos e você acha um vencedor em 65,0% das vezes,</text>
+<text x="20" y="58" font-size="18" font-weight="700" fill="#f2f4f3">sem existir nenhum</text>
+<g transform="translate(0 78)">
+<text x="20" y="26" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">Vinte olhadas, limite comum</text>
+<rect class="breathe" x="230" y="10" width="144" height="22" rx="5" fill="#f87171" fill-opacity="0.85"/>
+<text x="382" y="26" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">24,0%</text>
+<text x="20" y="60" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">Vinte olhadas, com plano</text>
+<rect class="breathe" x="230" y="44" width="28.44" height="22" rx="5" fill="#6ee7b7" fill-opacity="0.85"/>
+<text x="266.44" y="60" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">4,7%</text>
+<text x="20" y="110" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">Semanas como pessoas</text>
+<rect class="breathe" x="230" y="94" width="89.52" height="22" rx="5" fill="#f87171" fill-opacity="0.85"/>
+<text x="327.52" y="110" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">14,9%</text>
+<text x="20" y="144" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">Uma linha por anunciante</text>
+<rect class="breathe" x="230" y="128" width="31.62" height="22" rx="5" fill="#6ee7b7" fill-opacity="0.85"/>
+<text x="269.62" y="144" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">5,3%</text>
+<text x="20" y="194" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">O melhor de 20 segmentos</text>
+<rect class="breathe" x="230" y="178" width="390" height="22" rx="5" fill="#f87171" fill-opacity="0.85"/>
+<text x="628" y="194" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">65,0%</text>
+<text x="20" y="228" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">Com a correção de Holm</text>
+<rect class="breathe" x="230" y="212" width="27.6" height="22" rx="5" fill="#6ee7b7" fill-opacity="0.85"/>
+<text x="265.6" y="228" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">4,6%</text>
+</g>
+<line x1="20" y1="344" x2="740" y2="344" stroke="#2a3036"/>
+<text x="20" y="364" font-size="13" fill="#b9c3ca">Gráfico de taxas de erro simuladas. Cada par é um erro (vermelho) e seu remédio (verde). Nenhum teste tem efeito</text>
+<text x="20" y="382" font-size="13" fill="#b9c3ca">real, então 5% é a promessa.</text>
+</svg>

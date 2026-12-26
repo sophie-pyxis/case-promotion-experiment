@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 532" width="760" role="img" aria-labelledby="model-t model-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="model-t">Um anunciante é uma linha, porque o sorteio foi aplicado a anunciantes</title>
+<desc id="model-d">Uma linha de entrada tem anunciante, dia, desconto, margem, margem anterior e o dia em que ela fecha. Linhas e plano geram uma decisão.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="532" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">Um anunciante é uma linha, porque o sorteio foi aplicado a anunciantes</text>
+<g transform="translate(0 54)">
+<path d="M191 202L191 228L266 228L266 254" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(266 254) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.81s" begin="-0.00s" repeatCount="indefinite" path="M191 202L191 228L266 228L266 254"/></circle>
+<path d="M572 202L572 228L494 228L494 254" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(494 254) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.86s" begin="-0.40s" repeatCount="indefinite" path="M572 202L572 228L494 228L494 254"/></circle>
+<rect x="16" y="14" width="350" height="188" rx="12" fill="#14181b" stroke="#38bdf8" stroke-width="1.4"/>
+<rect class="wave" x="16" y="14" width="350" height="32" rx="12" fill="#38bdf8" fill-opacity="0.2"/>
+<text x="30" y="35" font-size="14.5" font-weight="700" fill="#f2f4f3" text-anchor="start">rows.csv</text>
+<text x="30" y="67" font-size="13" font-weight="700" fill="#38bdf8" text-anchor="start">advertiser</text>
+<text x="352" y="67" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">única, uma linha</text>
+<text x="30" y="91" font-size="13" font-weight="700" fill="#38bdf8" text-anchor="start">day</text>
+<text x="352" y="91" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">dia de entrada</text>
+<text x="30" y="115" font-size="13" font-weight="700" fill="#38bdf8" text-anchor="start">discount</text>
+<text x="352" y="115" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">fração sorteada</text>
+<text x="30" y="139" font-size="13" font-weight="700" fill="#38bdf8" text-anchor="start">margin</text>
+<text x="352" y="139" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">28 dias, 0 sem pedido</text>
+<text x="30" y="163" font-size="13" font-weight="700" fill="#38bdf8" text-anchor="start">margin_before</text>
+<text x="352" y="163" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">56 dias antes</text>
+<text x="30" y="187" font-size="13" font-weight="700" fill="#38bdf8" text-anchor="start">before_until</text>
+<text x="352" y="187" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">tem de ser antes de day</text>
+<rect x="400" y="14" width="344" height="188" rx="12" fill="#14181b" stroke="#facc15" stroke-width="1.4"/>
+<rect class="wave" x="400" y="14" width="344" height="32" rx="12" fill="#facc15" fill-opacity="0.2"/>
+<text x="414" y="35" font-size="14.5" font-weight="700" fill="#f2f4f3" text-anchor="start">plan.toml</text>
+<text x="414" y="67" font-size="13" font-weight="700" fill="#facc15" text-anchor="start">arms</text>
+<text x="730" y="67" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">0, 10, 20, 30%</text>
+<text x="414" y="91" font-size="13" font-weight="700" fill="#facc15" text-anchor="start">alpha, power</text>
+<text x="730" y="91" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">5%, 80%</text>
+<text x="414" y="115" font-size="13" font-weight="700" fill="#facc15" text-anchor="start">minimum_effect</text>
+<text x="730" y="115" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">+0,25</text>
+<text x="414" y="139" font-size="13" font-weight="700" fill="#facc15" text-anchor="start">target_effect</text>
+<text x="730" y="139" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">+1,50</text>
+<text x="414" y="163" font-size="13" font-weight="700" fill="#facc15" text-anchor="start">looks</text>
+<text x="730" y="163" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">5</text>
+<text x="414" y="187" font-size="13" font-weight="700" fill="#facc15" text-anchor="start">salt</text>
+<text x="730" y="187" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">nova a cada teste</text>
+<rect x="190" y="254" width="380" height="140" rx="12" fill="#14181b" stroke="#6ee7b7" stroke-width="1.4"/>
+<rect class="wave" x="190" y="254" width="380" height="32" rx="12" fill="#6ee7b7" fill-opacity="0.2"/>
+<text x="204" y="275" font-size="14.5" font-weight="700" fill="#f2f4f3" text-anchor="start">Decision</text>
+<text x="204" y="307" font-size="13" font-weight="700" fill="#6ee7b7" text-anchor="start">action, discount</text>
+<text x="556" y="307" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">a instrução</text>
+<text x="204" y="331" font-size="13" font-weight="700" fill="#6ee7b7" text-anchor="start">look, read</text>
+<text x="556" y="331" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">onde parou</text>
+<text x="204" y="355" font-size="13" font-weight="700" fill="#6ee7b7" text-anchor="start">split</text>
+<text x="556" y="355" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">probabilidade da divisão</text>
+<text x="204" y="379" font-size="13" font-weight="700" fill="#6ee7b7" text-anchor="start">arms</text>
+<text x="556" y="379" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">estimativa, intervalo, veredito</text>
+</g>
+<line x1="20" y1="478" x2="740" y2="478" stroke="#2a3036"/>
+<text x="20" y="498" font-size="13" fill="#b9c3ca">Modelo de dados. À esquerda está o nome da coluna; à direita, o significado. Os pontos vão da entrada para a</text>
+<text x="20" y="516" font-size="13" fill="#b9c3ca">saída.</text>
+</svg>

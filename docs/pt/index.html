@@ -1,0 +1,1403 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qual desconto compensa?</title><meta name="description" content="Um desconto quase sempre vende mais. Este caso mostra como descobrir se ele também ganha mais: um teste com plano, uma métrica que inclui o custo e uma regra que ninguém dobra olhando antes da hora.">
+<style>/* Colours, once, with the same names as tools/figures.py. */
+:root { --bg: #0b0d0e; --panel: #14181b; --line: #2a3036; --ink: #f2f4f3; --soft: #b9c3ca; --mint: #6ee7b7; --sky: #8fd3ff; }
+/* Padding stays inside the width, so nothing grows by surprise. */
+* { box-sizing: border-box; }
+/* Smooth jumps from the menu, with room for the sticky bar. */
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; background: var(--bg); }
+/* Light text on dark needs a generous size and line height. */
+body { margin: 0; color: var(--ink); font: 1.0625rem/1.65 Inter, "Segoe UI", Helvetica, Arial, sans-serif; overflow-wrap: anywhere; }
+/* One readable column for all parts of the page. */
+header, main, footer { width: min(100% - 2rem, 60rem); margin-inline: auto; }
+/* Links are told apart by colour and by the underline. */
+a { color: var(--sky); }
+/* A visible focus ring for keyboard users. */
+:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: .4rem; }
+/* The skip link is off the screen until it takes the focus. */
+.skip { position: absolute; left: -99rem; }
+/* When focused it comes back over everything else. */
+.skip:focus { left: 1rem; top: 1rem; z-index: 9; background: var(--panel); padding: .6rem 1rem; }
+/* The bar at the top shows how much of the page was read. */
+.progress { position: fixed; inset: 0 auto auto 0; height: 3px; width: 100%; transform: scaleX(0); transform-origin: left; background: var(--mint); z-index: 8; }
+/* The menu stays in sight and scrolls sideways on a phone. */
+nav { position: sticky; top: 0; z-index: 7; display: flex; gap: 1.1rem; align-items: center; overflow-x: auto; padding: .7rem 1rem; background: rgb(11 13 14 / .94); border-bottom: 1px solid var(--line); white-space: nowrap; }
+/* Menu links are quiet until they are current. */
+nav a { color: var(--soft); text-decoration: none; padding: .3rem 0; border-bottom: 2px solid transparent; }
+/* The current section has a line as well as a colour. */
+nav a[aria-current] { color: var(--ink); border-color: var(--mint); }
+/* Buttons and fields share one look. */
+button, input, select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid #5a6b78; border-radius: .6rem; padding: .45rem .9rem; }
+/* The pointer says that it can be pressed. */
+button { cursor: pointer; }
+/* Language and motion move to the end of the menu. */
+#language { margin-left: auto; color: var(--ink); border: 1px solid #5a6b78; border-radius: .6rem; padding: .35rem .8rem; }
+/* The motion switch is as quiet as the link beside it. */
+#motion { font-size: .95rem; }
+/* A colour for sliders and check boxes that fits the theme. */
+input { accent-color: var(--mint); }
+/* A slider needs the whole width to be precise. */
+input[type="range"] { width: 100%; padding: 0; }
+/* The title scales with the screen. */
+h1 { font-size: clamp(2rem, 6vw, 3.3rem); line-height: 1.1; margin: 2.5rem 0 1rem; text-wrap: balance; }
+/* Section titles carry a mint rule. */
+h2 { font-size: clamp(1.5rem, 4vw, 2rem); margin: 4rem 0 1.2rem; padding-left: .9rem; border-left: 4px solid var(--mint); }
+/* The lead is larger, because many readers stop there. */
+header p { font-size: 1.2rem; color: var(--soft); max-width: 44rem; }
+/* Drawings never grow past the column. */
+header svg, img { display: block; width: 100%; height: auto; margin-top: 1.5rem; border-radius: 1.1rem; }
+/* Figures share one frame. */
+figure { margin: 0 0 2.5rem; padding: 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 1.1rem; }
+/* Captions are softer than the figure. */
+figcaption, caption { color: var(--soft); padding: .8rem .2rem 0; text-align: left; }
+/* Wide content scrolls inside its own box, never the page. */
+.scroll { overflow-x: auto; }
+/* Under this width the text in a figure would be too small to read. */
+.scroll > svg { display: block; width: 100%; min-width: 40rem; height: auto; margin-inline: auto; }
+/* Lists that are not sentences lose their bullets. */
+.cards, .list { list-style: none; padding: 0; margin: 0; }
+/* Cards fill the row and wrap when there is no room. */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; }
+/* Each card has the same frame as a figure. */
+.cards li, .list li, .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 1rem; padding: 1.1rem; }
+/* The number is the first thing to see. */
+.cards strong { display: block; font-size: 1.9rem; line-height: 1.2; color: var(--mint); }
+/* The meaning goes on its own line. */
+.cards span { display: block; }
+/* The source is small but still readable. */
+small { color: var(--soft); font-size: .875rem; }
+/* Air between the items of a list. */
+.list li { margin-bottom: .7rem; }
+/* Tables use the full column. */
+table { width: 100%; border-collapse: collapse; margin-bottom: 2rem; font-variant-numeric: tabular-nums; }
+/* A thin line between rows guides the eye. */
+th, td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--line); }
+/* A number must never break in the middle; a wide table scrolls instead. */
+th, td { overflow-wrap: normal; }
+/* Header cells are softer than the data. */
+th { color: var(--soft); font-weight: 600; }
+/* One closed block per file. */
+details { background: var(--panel); border: 1px solid var(--line); border-radius: 1rem; margin-bottom: .8rem; }
+/* The whole row of the file name can be pressed. */
+summary { cursor: pointer; padding: .9rem 1.1rem; font-family: ui-monospace, Menlo, Consolas, monospace; }
+/* Code scrolls inside its block; the left space holds the line numbers. */
+.code { margin: 0; padding: .5rem 1rem 1rem 3.6rem; overflow: auto; max-height: 32rem; color: var(--soft); }
+/* Code keeps its spaces and does not wrap. */
+.code code { white-space: pre; font: .92rem/1.6 ui-monospace, Menlo, Consolas, monospace; color: var(--ink); }
+/* The selected line is lit, for the mouse and for the keyboard. */
+.code li:hover, .code li:focus { background: #22303a; outline: none; }
+/* The explanation stays in sight while the code scrolls. */
+.why { position: sticky; top: 4rem; z-index: 5; margin: 0 0 1rem; padding: .9rem 1.1rem; min-height: 5.2rem; background: #12241d; border: 1px solid var(--mint); border-radius: 1rem; }
+/* The simulator puts controls and result side by side when there is room. */
+.panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.5rem; }
+/* A label sits over its field, so both fit on a phone. */
+.panel label { display: block; margin-bottom: 1rem; }
+/* The value of a slider is easy to find. */
+output { font-weight: 700; color: var(--mint); font-variant-numeric: tabular-nums; }
+/* The footer is quiet. */
+footer { margin-block: 5rem 3rem; color: var(--soft); border-top: 1px solid var(--line); padding-top: 1.5rem; }
+/* Readers who ask for less motion get no smooth scrolling either. */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style></head><body>
+<a class="skip" href="#summary">Ir para o conteúdo</a><div class="progress" aria-hidden="true"></div>
+<nav aria-label="Seções"><a href="#summary">Resumo</a><a href="#design">Como funciona</a><a href="#simulator">Experimente: um desconto que vende e perde</a><a href="#code">O código, linha por linha</a><a href="#results">Resultados</a><a href="#decisions">Decisões</a><a href="#limits">Limites</a><a id="language" href="../index.html" hreflang="en-GB" lang="en-GB">English</a><button type="button" id="motion" data-stop="Parar animação" data-start="Animar" aria-pressed="false">Parar animação</button></nav>
+<header><h1>Qual desconto compensa?</h1><p>Um desconto quase sempre vende mais. Este caso mostra como descobrir se ele também ganha mais: um teste com plano, uma métrica que inclui o custo e uma regra que ninguém dobra olhando antes da hora.</p><a href="https://github.com/sophie-pyxis/case-promotion-experiment">Abrir o repositório</a><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 534" width="760" role="img" aria-labelledby="hero-t hero-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="hero-t">A barraca mais cheia nem sempre é a que ganha mais</title>
+<desc id="hero-d">Duas barracas de feira ao anoitecer. A da direita tem fila e perde moedas por um buraco no balcão. As moedas das duas vão para uma balança atrás de uma cortina vermelha, sob um relógio.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="534" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">A barraca mais cheia nem sempre é a que ganha mais</text>
+<g transform="translate(0 54)">
+<defs>
+<linearGradient id="h-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1030"/>
+<stop offset=".45" stop-color="#3b1d5e"/><stop offset=".72" stop-color="#b0406b"/><stop offset="1" stop-color="#f59e5b"/></linearGradient>
+<linearGradient id="h-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1633"/><stop offset="1" stop-color="#0b0d0e"/></linearGradient>
+<linearGradient id="h-cloth" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5b0f2c"/><stop offset=".12" stop-color="#b3264f"/>
+<stop offset=".25" stop-color="#6d1235"/><stop offset=".4" stop-color="#c92f5b"/><stop offset=".5" stop-color="#6d1235"/>
+<stop offset=".62" stop-color="#c92f5b"/><stop offset=".76" stop-color="#6d1235"/><stop offset=".9" stop-color="#b3264f"/><stop offset="1" stop-color="#5b0f2c"/></linearGradient>
+<linearGradient id="h-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#facc15"/><stop offset="1" stop-color="#a16207"/></linearGradient>
+<radialGradient id="h-lamp"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset=".25" stop-color="#ffc45e" stop-opacity=".45"/><stop offset="1" stop-color="#ffc45e" stop-opacity="0"/></radialGradient>
+<radialGradient id="h-sun"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".9"/><stop offset="1" stop-color="#ff9e5b" stop-opacity="0"/></radialGradient>
+<clipPath id="h-frame"><rect width="760" height="430" rx="14"/></clipPath></defs><g clip-path="url(#h-frame)"><rect width="760" height="430" fill="url(#h-sky)"/><ellipse cx="380" cy="300" rx="330" ry="120" fill="url(#h-sun)"/>
+<path d="M0 262C90 214 160 246 240 226S400 246 500 216S680 240 760 208V320H0Z" fill="#4a1f55" opacity=".75"/>
+<path d="M0 300V262h34v-22l22-16 22 16v30h40v-44h40v44h26v-26l26-18 26 18v34h330v-40l24-18 24 18v18h34v-36h44v36h22v-20l24-16 22 14V300Z" fill="#24112f"/>
+<g fill="#ffcf70"><rect class="twinkle" x="50" y="248" width="7" height="9"/><rect x="126" y="236" width="7" height="9"/><rect class="twinkle" x="142" y="252" width="7" height="9"/>
+<rect x="206" y="252" width="7" height="9"/><rect x="590" y="248" width="7" height="9"/><rect class="twinkle" x="660" y="238" width="7" height="9"/><rect x="674" y="252" width="7" height="9"/></g>
+<circle cx="118" cy="62" r="25" fill="#fff1cf"/><circle cx="129" cy="54" r="22" fill="#151339"/>
+<path d="M0 318H760V430H0Z" fill="url(#h-ground)"/>
+<g stroke="#6b3a63" stroke-opacity=".45" fill="none"><path d="M0 346H760M0 374H760M0 404H760M60 318L-40 430M160 318L90 430M260 318L222 430M360 318L352 430M460 318L486 430M560 318L618 430M660 318L752 430"/></g><circle class="" style="animation-delay:-0s" cx="184" cy="25" r="1.1" fill="#fff"/><circle class="twinkle" style="animation-delay:-1s" cx="123" cy="19" r="1.1" fill="#fff"/><circle class="" style="animation-delay:-2s" cx="691" cy="138" r="1.5" fill="#fff"/><circle class="twinkle" style="animation-delay:-3s" cx="173" cy="95" r="0.9" fill="#fff"/><circle class="" style="animation-delay:-4s" cx="136" cy="25" r="0.9" fill="#fff"/><circle class="twinkle" style="animation-delay:-5s" cx="698" cy="142" r="1.6" fill="#fff"/><circle class="" style="animation-delay:-6s" cx="604" cy="39" r="1.0" fill="#fff"/><circle class="twinkle" style="animation-delay:-0s" cx="474" cy="127" r="1.6" fill="#fff"/><circle class="" style="animation-delay:-1s" cx="663" cy="22" r="1.3" fill="#fff"/><circle class="twinkle" style="animation-delay:-2s" cx="508" cy="90" r="0.8" fill="#fff"/><circle class="" style="animation-delay:-3s" cx="360" cy="22" r="1.7" fill="#fff"/><circle class="twinkle" style="animation-delay:-4s" cx="652" cy="97" r="1.0" fill="#fff"/><circle class="" style="animation-delay:-5s" cx="684" cy="101" r="1.7" fill="#fff"/><circle class="twinkle" style="animation-delay:-6s" cx="639" cy="90" r="1.1" fill="#fff"/><circle class="" style="animation-delay:-0s" cx="454" cy="78" r="0.8" fill="#fff"/><circle class="twinkle" style="animation-delay:-1s" cx="235" cy="140" r="0.7" fill="#fff"/><circle class="" style="animation-delay:-2s" cx="42" cy="109" r="0.9" fill="#fff"/><circle class="twinkle" style="animation-delay:-3s" cx="406" cy="84" r="1.0" fill="#fff"/><circle class="" style="animation-delay:-4s" cx="750" cy="40" r="1.1" fill="#fff"/><circle class="twinkle" style="animation-delay:-5s" cx="159" cy="110" r="0.9" fill="#fff"/><circle class="" style="animation-delay:-6s" cx="273" cy="129" r="1.0" fill="#fff"/><circle class="twinkle" style="animation-delay:-0s" cx="424" cy="154" r="0.7" fill="#fff"/><circle class="" style="animation-delay:-1s" cx="54" cy="45" r="1.5" fill="#fff"/><circle class="twinkle" style="animation-delay:-2s" cx="466" cy="46" r="1.0" fill="#fff"/><circle class="" style="animation-delay:-3s" cx="140" cy="82" r="0.7" fill="#fff"/><circle class="twinkle" style="animation-delay:-4s" cx="527" cy="153" r="1.7" fill="#fff"/><circle class="" style="animation-delay:-5s" cx="555" cy="163" r="0.6" fill="#fff"/><circle class="twinkle" style="animation-delay:-6s" cx="223" cy="164" r="1.5" fill="#fff"/><circle class="" style="animation-delay:-0s" cx="313" cy="161" r="1.3" fill="#fff"/><circle class="twinkle" style="animation-delay:-1s" cx="617" cy="56" r="0.8" fill="#fff"/><circle class="" style="animation-delay:-2s" cx="338" cy="30" r="1.1" fill="#fff"/><circle class="twinkle" style="animation-delay:-3s" cx="724" cy="62" r="0.6" fill="#fff"/><circle class="" style="animation-delay:-4s" cx="41" cy="35" r="1.5" fill="#fff"/><circle class="twinkle" style="animation-delay:-5s" cx="278" cy="55" r="0.7" fill="#fff"/><circle class="" style="animation-delay:-6s" cx="738" cy="77" r="0.8" fill="#fff"/><circle class="twinkle" style="animation-delay:-0s" cx="52" cy="17" r="0.8" fill="#fff"/><circle class="" style="animation-delay:-1s" cx="512" cy="32" r="0.6" fill="#fff"/><circle class="twinkle" style="animation-delay:-2s" cx="373" cy="48" r="1.8" fill="#fff"/><circle class="" style="animation-delay:-3s" cx="99" cy="94" r="1.5" fill="#fff"/><circle class="twinkle" style="animation-delay:-4s" cx="313" cy="168" r="1.2" fill="#fff"/><circle class="" style="animation-delay:-5s" cx="188" cy="75" r="0.6" fill="#fff"/><circle class="twinkle" style="animation-delay:-6s" cx="321" cy="48" r="1.7" fill="#fff"/><circle class="" style="animation-delay:-0s" cx="626" cy="89" r="0.6" fill="#fff"/><circle class="twinkle" style="animation-delay:-1s" cx="197" cy="47" r="0.8" fill="#fff"/><circle class="" style="animation-delay:-2s" cx="180" cy="149" r="0.8" fill="#fff"/><circle class="twinkle" style="animation-delay:-3s" cx="46" cy="158" r="1.3" fill="#fff"/><circle class="" style="animation-delay:-4s" cx="745" cy="73" r="1.7" fill="#fff"/><circle class="twinkle" style="animation-delay:-5s" cx="495" cy="136" r="1.5" fill="#fff"/><circle class="" style="animation-delay:-6s" cx="376" cy="23" r="0.9" fill="#fff"/><circle class="twinkle" style="animation-delay:-0s" cx="658" cy="154" r="1.7" fill="#fff"/><circle class="" style="animation-delay:-1s" cx="258" cy="114" r="1.6" fill="#fff"/><circle class="twinkle" style="animation-delay:-2s" cx="486" cy="140" r="1.2" fill="#fff"/><circle class="" style="animation-delay:-3s" cx="495" cy="119" r="0.9" fill="#fff"/><circle class="twinkle" style="animation-delay:-4s" cx="695" cy="163" r="0.7" fill="#fff"/><circle class="" style="animation-delay:-5s" cx="730" cy="164" r="1.4" fill="#fff"/><circle class="twinkle" style="animation-delay:-6s" cx="41" cy="154" r="0.8" fill="#fff"/><circle class="" style="animation-delay:-0s" cx="729" cy="116" r="0.7" fill="#fff"/><circle class="twinkle" style="animation-delay:-1s" cx="132" cy="111" r="1.3" fill="#fff"/><circle class="" style="animation-delay:-2s" cx="563" cy="158" r="0.9" fill="#fff"/><circle class="twinkle" style="animation-delay:-3s" cx="10" cy="157" r="0.6" fill="#fff"/><circle class="" style="animation-delay:-4s" cx="660" cy="27" r="1.6" fill="#fff"/><circle class="twinkle" style="animation-delay:-5s" cx="591" cy="150" r="1.3" fill="#fff"/><circle class="" style="animation-delay:-6s" cx="662" cy="41" r="1.4" fill="#fff"/><circle class="twinkle" style="animation-delay:-0s" cx="254" cy="152" r="1.5" fill="#fff"/><circle class="" style="animation-delay:-1s" cx="359" cy="93" r="0.6" fill="#fff"/><circle class="twinkle" style="animation-delay:-2s" cx="33" cy="104" r="1.2" fill="#fff"/><circle class="" style="animation-delay:-3s" cx="651" cy="107" r="0.8" fill="#fff"/><circle class="twinkle" style="animation-delay:-4s" cx="278" cy="132" r="1.2" fill="#fff"/><circle class="" style="animation-delay:-5s" cx="16" cy="144" r="1.6" fill="#fff"/><circle class="twinkle" style="animation-delay:-6s" cx="71" cy="96" r="1.1" fill="#fff"/><path d="M130 92C170 118 230 124 268 98M494 98C532 124 592 118 632 92" fill="none" stroke="#1b0d22" stroke-width="2"/><g class="float" style="animation-delay:-0.0s"><circle cx="170" cy="112" r="17" fill="url(#h-lamp)"/><ellipse cx="170" cy="112" rx="7" ry="8.500" fill="#ff9e5b"/></g><g class="float" style="animation-delay:-0.7s"><circle cx="210" cy="119" r="17" fill="url(#h-lamp)"/><ellipse cx="210" cy="119" rx="7" ry="8.500" fill="#ffd166"/></g><g class="float" style="animation-delay:-1.4s"><circle cx="250" cy="112" r="17" fill="url(#h-lamp)"/><ellipse cx="250" cy="112" rx="7" ry="8.500" fill="#f472b6"/></g><g class="float" style="animation-delay:-2.1s"><circle cx="512" cy="112" r="17" fill="url(#h-lamp)"/><ellipse cx="512" cy="112" rx="7" ry="8.500" fill="#f472b6"/></g><g class="float" style="animation-delay:-2.8s"><circle cx="552" cy="119" r="17" fill="url(#h-lamp)"/><ellipse cx="552" cy="119" rx="7" ry="8.500" fill="#ffd166"/></g><g class="float" style="animation-delay:-3.5s"><circle cx="592" cy="112" r="17" fill="url(#h-lamp)"/><ellipse cx="592" cy="112" rx="7" ry="8.500" fill="#ff9e5b"/></g><g><rect x="286" y="122" width="188" height="206" fill="#1b0d22"/><ellipse cx="380" cy="230" rx="110" ry="96" fill="url(#h-lamp)" opacity=".55"/>
+<g fill="none" stroke="url(#h-gold)" stroke-width="5" stroke-linecap="round"><path d="M380 168V312M350 316H410"/><path d="M322 196L438 184"/></g>
+<g fill="none" stroke="#e8c35a" stroke-width="1.6"><path d="M322 196L304 250M322 196L340 250M438 184L420 238M438 184L456 238"/></g>
+<path d="M300 250H344C340 268 304 268 300 250ZM416 238H460C456 256 420 256 416 238Z" fill="url(#h-gold)"/><circle cx="380" cy="166" r="8" fill="url(#h-gold)"/>
+<path class="float" style="animation-duration:9s" d="M284 118H476V300C460 316 448 300 432 314S404 302 388 316S356 302 340 315S304 302 284 314Z" fill="url(#h-cloth)" opacity=".86"/>
+<path d="M276 104H484V126C470 142 457 142 443 126C430 142 416 142 402 126C388 142 372 142 358 126C344 142 330 142 317 126C303 142 290 142 276 126Z" fill="#8c1b40" stroke="#f4c95d" stroke-width="2"/>
+<rect x="270" y="98" width="10" height="230" rx="4" fill="#5a2f1f"/><rect x="480" y="98" width="10" height="230" rx="4" fill="#5a2f1f"/><rect x="262" y="92" width="236" height="12" rx="6" fill="#7a4327"/>
+<circle cx="380" cy="66" r="30" fill="#1b0d22" stroke="url(#h-gold)" stroke-width="5"/><circle class="twinkle" cx="380" cy="66" r="24" fill="#ffe9a8" opacity=".16"/>
+<path d="M380 66V47M380 66L369 54" stroke="#ffe9a8" stroke-width="3.4" stroke-linecap="round"/>
+<g fill="#facc15"><circle cx="380" cy="43" r="2"/><circle cx="403" cy="66" r="2"/><circle cx="380" cy="89" r="2"/><circle cx="357" cy="66" r="2"/></g></g><g transform="translate(12 0)"><ellipse cx="90" cy="226" rx="100" ry="76" fill="url(#h-lamp)" opacity=".6"/><path d="M20 190V322M160 190V322" stroke="#5a2f1f" stroke-width="7"/><rect x="8" y="254" width="164" height="66" rx="5" fill="#7a4327"/><path d="M8 272H172M50 254V320M92 254V320M134 254V320" stroke="#4d2817" stroke-width="2"/><circle cx="30" cy="250" r="7.5" fill="#fb923c" stroke="#1b0d22" stroke-width="1"/><circle cx="42" cy="243" r="7.5" fill="#fb923c" stroke="#1b0d22" stroke-width="1"/><circle cx="54" cy="236" r="7.5" fill="#fb923c" stroke="#1b0d22" stroke-width="1"/><circle cx="66" cy="250" r="7.5" fill="#fb923c" stroke="#1b0d22" stroke-width="1"/><circle cx="78" cy="243" r="7.5" fill="#fb923c" stroke="#1b0d22" stroke-width="1"/><circle cx="90" cy="236" r="7.5" fill="#fb923c" stroke="#1b0d22" stroke-width="1"/><circle cx="102" cy="250" r="7.5" fill="#fb923c" stroke="#1b0d22" stroke-width="1"/><circle cx="114" cy="243" r="7.5" fill="#fb923c" stroke="#1b0d22" stroke-width="1"/><circle cx="126" cy="236" r="7.5" fill="#fb923c" stroke="#1b0d22" stroke-width="1"/><circle cx="138" cy="250" r="7.5" fill="#fb923c" stroke="#1b0d22" stroke-width="1"/><circle cx="150" cy="243" r="7.5" fill="#fb923c" stroke="#1b0d22" stroke-width="1"/><path d="M22 148L10 190a10 10 0 0 0 20 0L39 148Z" fill="#6ee7b7"/><path d="M39 148L30 190a10 10 0 0 0 20 0L56 148Z" fill="#f7f3e8"/><path d="M56 148L50 190a10 10 0 0 0 20 0L73 148Z" fill="#6ee7b7"/><path d="M73 148L70 190a10 10 0 0 0 20 0L90 148Z" fill="#f7f3e8"/><path d="M90 148L90 190a10 10 0 0 0 20 0L107 148Z" fill="#6ee7b7"/><path d="M107 148L110 190a10 10 0 0 0 20 0L124 148Z" fill="#f7f3e8"/><path d="M124 148L130 190a10 10 0 0 0 20 0L141 148Z" fill="#6ee7b7"/><path d="M141 148L150 190a10 10 0 0 0 20 0L158 148Z" fill="#f7f3e8"/><rect x="18" y="142" width="144" height="8" rx="4" fill="#f7e3c0"/><circle class="twinkle" cx="90" cy="212" r="26" fill="url(#h-lamp)"/><circle cx="90" cy="212" r="5" fill="#fff3c4"/></g><g transform="translate(552 0)"><ellipse cx="90" cy="226" rx="100" ry="76" fill="url(#h-lamp)" opacity=".6"/><path d="M20 190V322M160 190V322" stroke="#5a2f1f" stroke-width="7"/><rect x="8" y="254" width="164" height="66" rx="5" fill="#7a4327"/><path d="M8 272H172M50 254V320M92 254V320M134 254V320" stroke="#4d2817" stroke-width="2"/><circle cx="30" cy="250" r="7.5" fill="#bef264" stroke="#1b0d22" stroke-width="1"/><circle cx="42" cy="243" r="7.5" fill="#bef264" stroke="#1b0d22" stroke-width="1"/><circle cx="54" cy="236" r="7.5" fill="#bef264" stroke="#1b0d22" stroke-width="1"/><circle cx="66" cy="250" r="7.5" fill="#bef264" stroke="#1b0d22" stroke-width="1"/><circle cx="78" cy="243" r="7.5" fill="#bef264" stroke="#1b0d22" stroke-width="1"/><circle cx="90" cy="236" r="7.5" fill="#bef264" stroke="#1b0d22" stroke-width="1"/><circle cx="102" cy="250" r="7.5" fill="#bef264" stroke="#1b0d22" stroke-width="1"/><circle cx="114" cy="243" r="7.5" fill="#bef264" stroke="#1b0d22" stroke-width="1"/><circle cx="126" cy="236" r="7.5" fill="#bef264" stroke="#1b0d22" stroke-width="1"/><circle cx="138" cy="250" r="7.5" fill="#bef264" stroke="#1b0d22" stroke-width="1"/><circle cx="150" cy="243" r="7.5" fill="#bef264" stroke="#1b0d22" stroke-width="1"/><path d="M22 148L10 190a10 10 0 0 0 20 0L39 148Z" fill="#f472b6"/><path d="M39 148L30 190a10 10 0 0 0 20 0L56 148Z" fill="#fff1cf"/><path d="M56 148L50 190a10 10 0 0 0 20 0L73 148Z" fill="#f472b6"/><path d="M73 148L70 190a10 10 0 0 0 20 0L90 148Z" fill="#fff1cf"/><path d="M90 148L90 190a10 10 0 0 0 20 0L107 148Z" fill="#f472b6"/><path d="M107 148L110 190a10 10 0 0 0 20 0L124 148Z" fill="#fff1cf"/><path d="M124 148L130 190a10 10 0 0 0 20 0L141 148Z" fill="#f472b6"/><path d="M141 148L150 190a10 10 0 0 0 20 0L158 148Z" fill="#fff1cf"/><rect x="18" y="142" width="144" height="8" rx="4" fill="#f7e3c0"/><circle class="twinkle" cx="90" cy="212" r="26" fill="url(#h-lamp)"/><circle cx="90" cy="212" r="5" fill="#fff3c4"/></g><ellipse cx="588" cy="288" rx="12" ry="6.5" fill="#0b0d0e" stroke="#f87171" stroke-width="2"/><ellipse cx="520" cy="392" rx="8" ry="3.2" fill="url(#h-gold)" opacity=".85"/><ellipse cx="536" cy="399" rx="8" ry="3.2" fill="url(#h-gold)" opacity=".85"/><ellipse cx="506" cy="401" rx="8" ry="3.2" fill="url(#h-gold)" opacity=".85"/><ellipse cx="524" cy="407" rx="8" ry="3.2" fill="url(#h-gold)" opacity=".85"/><ellipse cx="545" cy="390" rx="8" ry="3.2" fill="url(#h-gold)" opacity=".85"/><ellipse cx="494" cy="393" rx="8" ry="3.2" fill="url(#h-gold)" opacity=".85"/><ellipse cx="538" cy="410" rx="8" ry="3.2" fill="url(#h-gold)" opacity=".85"/><g transform="translate(118 352) scale(1.05)"><circle cx="0" cy="-44" r="9" fill="#1a0f2b"/><path d="M-13 0C-15 -22 -10 -34 0 -34S15 -22 13 0Z" fill="#1a0f2b"/></g><g transform="translate(560 350) scale(1.05)"><circle cx="0" cy="-44" r="9" fill="#2b1640"/><path d="M-13 0C-15 -22 -10 -34 0 -34S15 -22 13 0Z" fill="#2b1640"/></g><g transform="translate(587 362) scale(1.2)"><circle cx="0" cy="-44" r="9" fill="#1a0f2b"/><path d="M-13 0C-15 -22 -10 -34 0 -34S15 -22 13 0Z" fill="#1a0f2b"/></g><g transform="translate(614 350) scale(1.05)"><circle cx="0" cy="-44" r="9" fill="#2b1640"/><path d="M-13 0C-15 -22 -10 -34 0 -34S15 -22 13 0Z" fill="#2b1640"/></g><g transform="translate(641 362) scale(1.2)"><circle cx="0" cy="-44" r="9" fill="#1a0f2b"/><path d="M-13 0C-15 -22 -10 -34 0 -34S15 -22 13 0Z" fill="#1a0f2b"/></g><g transform="translate(668 350) scale(1.05)"><circle cx="0" cy="-44" r="9" fill="#2b1640"/><path d="M-13 0C-15 -22 -10 -34 0 -34S15 -22 13 0Z" fill="#2b1640"/></g><g transform="translate(695 362) scale(1.2)"><circle cx="0" cy="-44" r="9" fill="#1a0f2b"/><path d="M-13 0C-15 -22 -10 -34 0 -34S15 -22 13 0Z" fill="#1a0f2b"/></g><g class="dot"><circle r="6.5" fill="url(#h-gold)" stroke="#8a5a00"/><path d="M-2.5 -3v6M2 -3v6" stroke="#8a5a00" stroke-width="1.2"/><animateMotion dur="6s" begin="-0.00s" repeatCount="indefinite" path="M176 236C216 176 262 168 314 176"/></g><g class="dot"><circle r="6.5" fill="url(#h-gold)" stroke="#8a5a00"/><path d="M-2.5 -3v6M2 -3v6" stroke="#8a5a00" stroke-width="1.2"/><animateMotion dur="6s" begin="-1.20s" repeatCount="indefinite" path="M176 236C216 176 262 168 314 176"/></g><g class="dot"><circle r="6.5" fill="url(#h-gold)" stroke="#8a5a00"/><path d="M-2.5 -3v6M2 -3v6" stroke="#8a5a00" stroke-width="1.2"/><animateMotion dur="6s" begin="-2.40s" repeatCount="indefinite" path="M176 236C216 176 262 168 314 176"/></g><g class="dot"><circle r="6.5" fill="url(#h-gold)" stroke="#8a5a00"/><path d="M-2.5 -3v6M2 -3v6" stroke="#8a5a00" stroke-width="1.2"/><animateMotion dur="6s" begin="-3.60s" repeatCount="indefinite" path="M176 236C216 176 262 168 314 176"/></g><g class="dot"><circle r="6.5" fill="url(#h-gold)" stroke="#8a5a00"/><path d="M-2.5 -3v6M2 -3v6" stroke="#8a5a00" stroke-width="1.2"/><animateMotion dur="6s" begin="-4.80s" repeatCount="indefinite" path="M176 236C216 176 262 168 314 176"/></g><g class="dot"><circle r="6.5" fill="url(#h-gold)" stroke="#8a5a00"/><path d="M-2.5 -3v6M2 -3v6" stroke="#8a5a00" stroke-width="1.2"/><animateMotion dur="6s" begin="-0.00s" repeatCount="indefinite" path="M586 236C546 172 500 160 446 168"/></g><g class="dot"><circle r="6.5" fill="url(#h-gold)" stroke="#8a5a00"/><path d="M-2.5 -3v6M2 -3v6" stroke="#8a5a00" stroke-width="1.2"/><animateMotion dur="6s" begin="-0.67s" repeatCount="indefinite" path="M586 236C546 172 500 160 446 168"/></g><g class="dot"><circle r="6.5" fill="url(#h-gold)" stroke="#8a5a00"/><path d="M-2.5 -3v6M2 -3v6" stroke="#8a5a00" stroke-width="1.2"/><animateMotion dur="6s" begin="-1.33s" repeatCount="indefinite" path="M586 236C546 172 500 160 446 168"/></g><g class="dot"><circle r="6.5" fill="url(#h-gold)" stroke="#8a5a00"/><path d="M-2.5 -3v6M2 -3v6" stroke="#8a5a00" stroke-width="1.2"/><animateMotion dur="6s" begin="-2.00s" repeatCount="indefinite" path="M586 236C546 172 500 160 446 168"/></g><g class="dot"><circle r="6.5" fill="url(#h-gold)" stroke="#8a5a00"/><path d="M-2.5 -3v6M2 -3v6" stroke="#8a5a00" stroke-width="1.2"/><animateMotion dur="6s" begin="-2.67s" repeatCount="indefinite" path="M586 236C546 172 500 160 446 168"/></g><g class="dot"><circle r="6.5" fill="url(#h-gold)" stroke="#8a5a00"/><path d="M-2.5 -3v6M2 -3v6" stroke="#8a5a00" stroke-width="1.2"/><animateMotion dur="6s" begin="-3.33s" repeatCount="indefinite" path="M586 236C546 172 500 160 446 168"/></g><g class="dot"><circle r="6.5" fill="url(#h-gold)" stroke="#8a5a00"/><path d="M-2.5 -3v6M2 -3v6" stroke="#8a5a00" stroke-width="1.2"/><animateMotion dur="6s" begin="-4.00s" repeatCount="indefinite" path="M586 236C546 172 500 160 446 168"/></g><g class="dot"><circle r="6.5" fill="url(#h-gold)" stroke="#8a5a00"/><path d="M-2.5 -3v6M2 -3v6" stroke="#8a5a00" stroke-width="1.2"/><animateMotion dur="6s" begin="-4.67s" repeatCount="indefinite" path="M586 236C546 172 500 160 446 168"/></g><g class="dot"><circle r="6.5" fill="url(#h-gold)" stroke="#8a5a00"/><path d="M-2.5 -3v6M2 -3v6" stroke="#8a5a00" stroke-width="1.2"/><animateMotion dur="6s" begin="-5.33s" repeatCount="indefinite" path="M586 236C546 172 500 160 446 168"/></g><g class="dot"><circle r="6.5" fill="url(#h-gold)" stroke="#8a5a00"/><path d="M-2.5 -3v6M2 -3v6" stroke="#8a5a00" stroke-width="1.2"/><animateMotion dur="3.6s" begin="-0.00s" repeatCount="indefinite" path="M588 286C560 306 534 340 522 392"/></g><g class="dot"><circle r="6.5" fill="url(#h-gold)" stroke="#8a5a00"/><path d="M-2.5 -3v6M2 -3v6" stroke="#8a5a00" stroke-width="1.2"/><animateMotion dur="3.6s" begin="-0.72s" repeatCount="indefinite" path="M588 286C560 306 534 340 522 392"/></g><g class="dot"><circle r="6.5" fill="url(#h-gold)" stroke="#8a5a00"/><path d="M-2.5 -3v6M2 -3v6" stroke="#8a5a00" stroke-width="1.2"/><animateMotion dur="3.6s" begin="-1.44s" repeatCount="indefinite" path="M588 286C560 306 534 340 522 392"/></g><g class="dot"><circle r="6.5" fill="url(#h-gold)" stroke="#8a5a00"/><path d="M-2.5 -3v6M2 -3v6" stroke="#8a5a00" stroke-width="1.2"/><animateMotion dur="3.6s" begin="-2.16s" repeatCount="indefinite" path="M588 286C560 306 534 340 522 392"/></g><g class="dot"><circle r="6.5" fill="url(#h-gold)" stroke="#8a5a00"/><path d="M-2.5 -3v6M2 -3v6" stroke="#8a5a00" stroke-width="1.2"/><animateMotion dur="3.6s" begin="-2.88s" repeatCount="indefinite" path="M588 286C560 306 534 340 522 392"/></g></g>
+</g>
+<line x1="20" y1="498" x2="740" y2="498" stroke="#2a3036"/>
+<text x="20" y="518" font-size="13" fill="#b9c3ca">Cena. As duas barracas só diferem no preço. A cortina esconde a balança até a hora de fechar.</text>
+</svg>
+</header>
+<main><section id="summary"><h2>Resumo</h2><ul class="cards"><li><strong>99,8%</strong><span>dos testes simulados: o gráfico de vendas escolhe um desconto que perde margem</span><small>1.000 experimentos, validation.rule</small></li><li><strong>91,9%</strong><span>dos mesmos testes: a regra lança o único desconto que compensa</span><small>os mesmos 1.000 experimentos</small></li><li><strong>24,0%</strong><span>de falsos achados depois de vinte olhadas com o limite comum; a promessa é 5%</span><small>10.000 testes sem efeito</small></li><li><strong>17.356</strong><span>anunciantes por braço em vez de 30.054, graças à margem anterior ao teste</span><small>plan.toml</small></li></ul></section><section id="design"><h2>Como funciona</h2><figure><div class="scroll" tabindex="0" role="group" aria-label="Todo desconto enche a loja. Só um deixa mais dinheiro nela."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 436" width="760" role="img" aria-labelledby="trap-t trap-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="trap-t">Todo desconto aumenta a receita, mas só o de 10% aumenta a margem: +1,70 por anunciante</title>
+<desc id="trap-d">A receita sobe com 10%, 20% e 30% de desconto. A margem sobe com 10%, fica perto de zero com 20% e cai com 30%.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="436" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">Todo desconto aumenta a receita, mas só o de 10% aumenta a margem: +1,70</text>
+<text x="20" y="58" font-size="18" font-weight="700" fill="#f2f4f3">por anunciante</text>
+<g transform="translate(0 78)">
+<line x1="330.0" y1="4" x2="330.0" y2="262" stroke="#b9c3ca" stroke-dasharray="3 4"/>
+<text x="24" y="46" font-size="17" font-weight="700" fill="#f2f4f3" text-anchor="start">10% off</text>
+<rect class="breathe" x="330" y="14" width="278.16" height="22" rx="4" fill="#facc15" fill-opacity=".88"/>
+<text x="616.16" y="30" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">+7,32</text>
+<rect class="breathe" x="330" y="44" width="64.752" height="22" rx="4" fill="#6ee7b7" fill-opacity=".88"/>
+<text x="402.752" y="60" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">+1,70</text>
+<text x="24" y="134" font-size="17" font-weight="700" fill="#f2f4f3" text-anchor="start">20% off</text>
+<rect class="breathe" x="330" y="102" width="328.32" height="22" rx="4" fill="#facc15" fill-opacity=".88"/>
+<text x="666.32" y="118" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">+8,64</text>
+<rect class="breathe" x="326.352" y="132" width="3.648" height="22" rx="4" fill="#f87171" fill-opacity=".88"/>
+<text x="318.352" y="148" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="end">−0,10</text>
+<text x="24" y="222" font-size="17" font-weight="700" fill="#f2f4f3" text-anchor="start">30% off</text>
+<rect class="breathe" x="330" y="190" width="313.728" height="22" rx="4" fill="#facc15" fill-opacity=".88"/>
+<text x="651.728" y="206" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">+8,26</text>
+<rect class="breathe" x="207.412" y="220" width="122.588" height="22" rx="4" fill="#f87171" fill-opacity=".88"/>
+<text x="199.412" y="236" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="end">−3,23</text>
+</g>
+<line x1="20" y1="382" x2="740" y2="382" stroke="#2a3036"/>
+<text x="20" y="402" font-size="13" fill="#b9c3ca">Gráfico dos efeitos verdadeiros. Dourado é a receita líquida durante a oferta. Verde ou vermelho é a margem em 28</text>
+<text x="20" y="420" font-size="13" fill="#b9c3ca">dias. À direita da linha há ganho.</text>
+</svg>
+</div><figcaption>Todo desconto enche a loja. Só um deixa mais dinheiro nela.</figcaption></figure><figure><div class="scroll" tabindex="0" role="group" aria-label="O desconto também vai para pedidos que viriam a preço cheio, e parte dos pedidos novos faz falta depois."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 358" width="760" role="img" aria-labelledby="causes-t causes-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="causes-t">20% off ganha +6,72 em pedidos novos e devolve tudo</title>
+<desc id="causes-d">Pedidos novos trazem margem. O desconto em pedidos que viriam de qualquer jeito e os pedidos só antecipados tiram tudo de volta.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="358" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">20% off ganha +6,72 em pedidos novos e devolve tudo</text>
+<g transform="translate(0 54)">
+<line x1="380.0" y1="4" x2="380.0" y2="222" stroke="#b9c3ca" stroke-dasharray="3 4"/>
+<text x="24" y="34" font-size="14" font-weight="400" fill="#b9c3ca" text-anchor="start">Margem dos pedidos extras</text>
+<rect class="breathe" x="380" y="14" width="268.8" height="30" rx="4" fill="#6ee7b7"/>
+<text x="514.4" y="34" font-size="14" font-weight="700" fill="#0b0d0e" text-anchor="middle">+6,72</text>
+<text x="24" y="88" font-size="14" font-weight="400" fill="#b9c3ca" text-anchor="start">Desconto em pedidos que já viriam</text>
+<rect class="breathe" x="456.8" y="68" width="192" height="30" rx="4" fill="#f87171"/>
+<text x="552.8" y="88" font-size="14" font-weight="700" fill="#0b0d0e" text-anchor="middle">−4,80</text>
+<text x="24" y="142" font-size="14" font-weight="400" fill="#b9c3ca" text-anchor="start">Pedidos apenas antecipados</text>
+<rect class="breathe" x="376.16" y="122" width="80.64" height="30" rx="4" fill="#fb923c"/>
+<text x="416.48" y="142" font-size="14" font-weight="700" fill="#0b0d0e" text-anchor="middle">−2,02</text>
+<text x="24" y="196" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">O que sobra</text>
+<rect class="breathe" x="376.16" y="180" width="3.84" height="22" rx="4" fill="#f87171" fill-opacity=".88"/>
+<text x="368.16" y="196" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="end">−0,10</text>
+</g>
+<line x1="20" y1="304" x2="740" y2="304" stroke="#2a3036"/>
+<text x="20" y="324" font-size="13" fill="#b9c3ca">Gráfico de cascata. Cada barra começa onde a de cima terminou. A última barra é o que sobra por anunciante em 28</text>
+<text x="20" y="342" font-size="13" fill="#b9c3ca">dias.</text>
+</svg>
+</div><figcaption>O desconto também vai para pedidos que viriam a preço cheio, e parte dos pedidos novos faz falta depois.</figcaption></figure><figure><div class="scroll" tabindex="0" role="group" aria-label="A pergunta não é &quot;está acima de zero?&quot;, e sim &quot;está acima do que custa manter o desconto?&quot;."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 384" width="760" role="img" aria-labelledby="verdicts-t verdicts-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="verdicts-t">Só 10% off tem ganho provado: pelo menos +0,41 de margem por anunciante</title>
+<desc id="verdicts-d">O intervalo de 10% fica acima do menor ganho útil, 0,25. O intervalo de 20% contém esse valor. O intervalo de 30% fica bem abaixo.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="384" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">Só 10% off tem ganho provado: pelo menos +0,41 de margem por anunciante</text>
+<g transform="translate(0 54)">
+<line x1="135" y1="20" x2="135" y2="210" stroke="#2a3036"/>
+<line x1="209" y1="20" x2="209" y2="210" stroke="#2a3036"/>
+<line x1="283" y1="20" x2="283" y2="210" stroke="#2a3036"/>
+<line x1="357" y1="20" x2="357" y2="210" stroke="#2a3036"/>
+<line x1="431" y1="20" x2="431" y2="210" stroke="#2a3036"/>
+<line x1="505" y1="20" x2="505" y2="210" stroke="#2a3036"/>
+<line x1="579" y1="20" x2="579" y2="210" stroke="#2a3036"/>
+<line x1="653" y1="20" x2="653" y2="210" stroke="#2a3036"/>
+<text x="135" y="230" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="middle">−5</text>
+<text x="209" y="230" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="middle">−4</text>
+<text x="283" y="230" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="middle">−3</text>
+<text x="357" y="230" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="middle">−2</text>
+<text x="431" y="230" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="middle">−1</text>
+<text x="505" y="230" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="middle">0</text>
+<text x="579" y="230" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="middle">+1</text>
+<text x="653" y="230" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="middle">+2</text>
+<line x1="523.5" y1="20" x2="523.5" y2="210" stroke="#facc15" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="531.5" y="14" font-size="13" font-weight="700" fill="#facc15" text-anchor="start">menor ganho útil, +0,25</text>
+<text x="20" y="50" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">10% off</text>
+<text x="20" y="69" font-size="13" font-weight="400" fill="#6ee7b7" text-anchor="start">vale a pena</text>
+<rect class="breathe" x="535.481" y="45" width="138.432" height="14" rx="7" fill="#6ee7b7" fill-opacity=".55"/>
+<circle cx="604.7" cy="52" r="7" fill="#6ee7b7" stroke="#0b0d0e" stroke-width="2"/>
+<text x="20" y="110" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">20% off</text>
+<text x="20" y="129" font-size="13" font-weight="400" fill="#a1a1aa" text-anchor="start">em aberto</text>
+<rect class="breathe" x="413.632" y="105" width="130.788" height="14" rx="7" fill="#a1a1aa" fill-opacity=".55"/>
+<circle cx="479.026" cy="112" r="7" fill="#a1a1aa" stroke="#0b0d0e" stroke-width="2"/>
+<text x="20" y="170" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">30% off</text>
+<text x="20" y="189" font-size="13" font-weight="400" fill="#f87171" text-anchor="start">não vale a pena</text>
+<rect class="breathe" x="151.413" y="165" width="125.593" height="14" rx="7" fill="#f87171" fill-opacity=".55"/>
+<circle cx="214.21" cy="172" r="7" fill="#f87171" stroke="#0b0d0e" stroke-width="2"/>
+<text x="380" y="254" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="middle">Margem de 28 dias por anunciante, contra o preço cheio</text>
+</g>
+<line x1="20" y1="330" x2="740" y2="330" stroke="#2a3036"/>
+<text x="20" y="350" font-size="13" fill="#b9c3ca">Gráfico de estimativas com intervalos. O ponto é a estimativa; a barra é o que os dados ainda permitem. Barra toda</text>
+<text x="20" y="368" font-size="13" fill="#b9c3ca">à direita da linha dourada: lançar.</text>
+</svg>
+</div><figcaption>A pergunta não é &quot;está acima de zero?&quot;, e sim &quot;está acima do que custa manter o desconto?&quot;.</figcaption></figure><figure><div class="scroll" tabindex="0" role="group" aria-label="Um cálculo exato e uma simulação concordam. O limite comum só é honesto para uma única olhada."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 456" width="760" role="img" aria-labelledby="peeking-t peeking-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="peeking-t">Vinte olhadas levam um risco de 5% a 24,0%; os limites do plano o mantêm em 4,7%</title>
+<desc id="peeking-d">A chance de um falso achado sobe de 5% com uma olhada para 28% com trinta. Os limites do plano ficam parados em 5%.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="456" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">Vinte olhadas levam um risco de 5% a 24,0%; os limites do plano o mantêm em</text>
+<text x="20" y="58" font-size="18" font-weight="700" fill="#f2f4f3">4,7%</text>
+<g transform="translate(0 78)">
+<line x1="70" y1="254" x2="720" y2="254" stroke="#2a3036"/>
+<line x1="70" y1="217.333" x2="720" y2="217.333" stroke="#2a3036"/>
+<line x1="70" y1="180.667" x2="720" y2="180.667" stroke="#2a3036"/>
+<line x1="70" y1="144" x2="720" y2="144" stroke="#2a3036"/>
+<line x1="70" y1="107.333" x2="720" y2="107.333" stroke="#2a3036"/>
+<line x1="70" y1="70.6667" x2="720" y2="70.6667" stroke="#2a3036"/>
+<line x1="70" y1="34" x2="720" y2="34" stroke="#2a3036"/>
+<text x="62" y="258.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">0%</text>
+<text x="62" y="221.833" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">5%</text>
+<text x="62" y="185.167" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">10%</text>
+<text x="62" y="148.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">15%</text>
+<text x="62" y="111.833" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">20%</text>
+<text x="62" y="75.1667" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">25%</text>
+<text x="62" y="38.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">30%</text>
+<text x="70" y="274" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="middle">1</text>
+<text x="159.655" y="274" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="middle">5</text>
+<text x="271.724" y="274" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="middle">10</text>
+<text x="383.793" y="274" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="middle">15</text>
+<text x="495.862" y="274" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="middle">20</text>
+<text x="607.931" y="274" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="middle">25</text>
+<text x="720" y="274" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="middle">30</text>
+<text x="395" y="296" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="middle">Vezes que o time olha o resultado</text>
+<text x="30" y="22" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">Testes com falso achado</text>
+<path d="M70.0 217.3L92.4 193.1L114.8 175.3L137.2 161.5L159.7 150.1L182.1 140.5L204.5 132.1L226.9 124.7L249.3 118.2L271.7 112.2L294.1 106.8L316.6 101.8L339.0 97.2L361.4 93.0L383.8 88.9L406.2 85.2L428.6 81.7L451.0 78.4L473.4 75.2L495.9 72.2L518.3 69.3L540.7 66.6L563.1 64.1L585.5 61.6L607.9 59.2L630.3 56.9L652.8 54.7L675.2 52.6L697.6 50.5L720.0 48.5" fill="none" stroke="#f87171" stroke-width="2.6"/>
+<circle class="dot" r="4.2" fill="#f87171" aria-hidden="true"><animateMotion dur="7.00s" begin="-0.00s" repeatCount="indefinite" path="M70.0 217.3L92.4 193.1L114.8 175.3L137.2 161.5L159.7 150.1L182.1 140.5L204.5 132.1L226.9 124.7L249.3 118.2L271.7 112.2L294.1 106.8L316.6 101.8L339.0 97.2L361.4 93.0L383.8 88.9L406.2 85.2L428.6 81.7L451.0 78.4L473.4 75.2L495.9 72.2L518.3 69.3L540.7 66.6L563.1 64.1L585.5 61.6L607.9 59.2L630.3 56.9L652.8 54.7L675.2 52.6L697.6 50.5L720.0 48.5"/></circle>
+<path d="M70.0 217.3L720.0 217.3" fill="none" stroke="#6ee7b7" stroke-width="2.6"/>
+<circle class="dot" r="4.2" fill="#6ee7b7" aria-hidden="true"><animateMotion dur="7.00s" begin="-0.00s" repeatCount="indefinite" path="M70.0 217.3L720.0 217.3"/></circle>
+<circle cx="70.0" cy="220.0" r="6.5" fill="#0b0d0e" stroke="#f87171" stroke-width="3"/>
+<circle cx="159.7" cy="153.1" r="6.5" fill="#0b0d0e" stroke="#f87171" stroke-width="3"/>
+<circle cx="495.9" cy="78.0" r="6.5" fill="#0b0d0e" stroke="#f87171" stroke-width="3"/>
+<circle cx="495.9" cy="219.2" r="6.5" fill="#0b0d0e" stroke="#6ee7b7" stroke-width="3"/>
+<text x="300" y="56" font-size="13.5" font-weight="700" fill="#f87171" text-anchor="start">o limite comum, toda vez</text>
+<text x="500" y="206" font-size="13.5" font-weight="700" fill="#6ee7b7" text-anchor="start">limites do plano</text>
+</g>
+<line x1="20" y1="402" x2="740" y2="402" stroke="#2a3036"/>
+<text x="20" y="422" font-size="13" fill="#b9c3ca">Gráfico de valores exatos com pontos simulados. Vermelho: cada olhada usa o limite comum de 95%. Verde: limites</text>
+<text x="20" y="440" font-size="13" fill="#b9c3ca">do plano. Círculos: 10.000 testes simulados sem efeito real.</text>
+</svg>
+</div><figcaption>Um cálculo exato e uma simulação concordam. O limite comum só é honesto para uma única olhada.</figcaption></figure><figure><div class="scroll" tabindex="0" role="group" aria-label="Cada erro é comum, cada um parece profissional e cada um tem um remédio de poucas linhas."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 398" width="760" role="img" aria-labelledby="habits-t habits-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="habits-t">Procure em vinte segmentos e você acha um vencedor em 65,0% das vezes, sem existir nenhum</title>
+<desc id="habits-d">Três erros levam os falsos achados para entre 15% e 65%. Cada remédio traz a taxa de volta a cerca de 5%.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="398" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">Procure em vinte segmentos e você acha um vencedor em 65,0% das vezes,</text>
+<text x="20" y="58" font-size="18" font-weight="700" fill="#f2f4f3">sem existir nenhum</text>
+<g transform="translate(0 78)">
+<text x="20" y="26" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">Vinte olhadas, limite comum</text>
+<rect class="breathe" x="230" y="10" width="144" height="22" rx="5" fill="#f87171" fill-opacity="0.85"/>
+<text x="382" y="26" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">24,0%</text>
+<text x="20" y="60" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">Vinte olhadas, com plano</text>
+<rect class="breathe" x="230" y="44" width="28.44" height="22" rx="5" fill="#6ee7b7" fill-opacity="0.85"/>
+<text x="266.44" y="60" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">4,7%</text>
+<text x="20" y="110" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">Semanas como pessoas</text>
+<rect class="breathe" x="230" y="94" width="89.52" height="22" rx="5" fill="#f87171" fill-opacity="0.85"/>
+<text x="327.52" y="110" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">14,9%</text>
+<text x="20" y="144" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">Uma linha por anunciante</text>
+<rect class="breathe" x="230" y="128" width="31.62" height="22" rx="5" fill="#6ee7b7" fill-opacity="0.85"/>
+<text x="269.62" y="144" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">5,3%</text>
+<text x="20" y="194" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">O melhor de 20 segmentos</text>
+<rect class="breathe" x="230" y="178" width="390" height="22" rx="5" fill="#f87171" fill-opacity="0.85"/>
+<text x="628" y="194" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">65,0%</text>
+<text x="20" y="228" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">Com a correção de Holm</text>
+<rect class="breathe" x="230" y="212" width="27.6" height="22" rx="5" fill="#6ee7b7" fill-opacity="0.85"/>
+<text x="265.6" y="228" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">4,6%</text>
+</g>
+<line x1="20" y1="344" x2="740" y2="344" stroke="#2a3036"/>
+<text x="20" y="364" font-size="13" fill="#b9c3ca">Gráfico de taxas de erro simuladas. Cada par é um erro (vermelho) e seu remédio (verde). Nenhum teste tem efeito</text>
+<text x="20" y="382" font-size="13" fill="#b9c3ca">real, então 5% é a promessa.</text>
+</svg>
+</div><figcaption>Cada erro é comum, cada um parece profissional e cada um tem um remédio de poucas linhas.</figcaption></figure><figure><div class="scroll" tabindex="0" role="group" aria-label="O CUPED é seguro porque o passado não conhece o futuro. Sem isso, ele falha sem nenhum aviso."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 476" width="760" role="img" aria-labelledby="covariate-t covariate-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="covariate-t">Uma covariável medida durante a oferta transforma um ganho de +1,70 em −4,19</title>
+<desc id="covariate-d">A margem anterior à oferta tira ruído e preserva o efeito. A receita durante a oferta tira o efeito junto.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="476" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">Uma covariável medida durante a oferta transforma um ganho de +1,70 em</text>
+<text x="20" y="58" font-size="18" font-weight="700" fill="#f2f4f3">−4,19</text>
+<g transform="translate(0 78)">
+<rect x="10" y="6" width="360" height="316" rx="16" fill="#6ee7b7" fill-opacity="0.05" stroke="#6ee7b7" stroke-opacity="0.55" stroke-dasharray="5 5"/>
+<rect x="390" y="6" width="360" height="316" rx="16" fill="#f87171" fill-opacity="0.05" stroke="#f87171" stroke-opacity="0.55" stroke-dasharray="5 5"/>
+<path d="M190 116L190 144" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(190 144) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.00s" repeatCount="indefinite" path="M190 116L190 144"/></circle>
+<path d="M190 210L190 240" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(190 240) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.40s" repeatCount="indefinite" path="M190 210L190 240"/></circle>
+<path d="M570 116L570 144" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(570 144) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.80s" repeatCount="indefinite" path="M570 116L570 144"/></circle>
+<path d="M570 210L570 240" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(570 240) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-1.20s" repeatCount="indefinite" path="M570 210L570 240"/></circle>
+<text x="26" y="30" font-size="13.5" font-weight="700" fill="#6ee7b7" text-anchor="start">Medida antes da oferta</text>
+<text x="406" y="30" font-size="13.5" font-weight="700" fill="#f87171" text-anchor="start">Medida durante a oferta</text>
+<g class="wave" style="animation-delay:0.45s">
+<rect x="50" y="50" width="280" height="66" rx="12" fill="#14181b"/>
+<rect x="50" y="50" width="280" height="66" rx="12" fill="#38bdf8" fill-opacity="0.13" stroke="#38bdf8" stroke-width="1.4"/>
+<rect x="56" y="60" width="4" height="46" rx="2" fill="#38bdf8"/>
+</g>
+<text x="70" y="70.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Margem dos 56 dias anteriores</text>
+<text x="70" y="89.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">igual em todos os braços, salvo o</text>
+<text x="70" y="106.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">acaso</text>
+<g class="wave" style="animation-delay:0.9s">
+<rect x="430" y="50" width="280" height="66" rx="12" fill="#14181b"/>
+<rect x="430" y="50" width="280" height="66" rx="12" fill="#38bdf8" fill-opacity="0.13" stroke="#38bdf8" stroke-width="1.4"/>
+<rect x="436" y="60" width="4" height="46" rx="2" fill="#38bdf8"/>
+</g>
+<text x="450" y="79" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Receita durante a oferta</text>
+<text x="450" y="98" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">maior por causa do desconto</text>
+<g class="wave" style="animation-delay:1.35s">
+<rect x="50" y="144" width="280" height="66" rx="12" fill="#14181b"/>
+<rect x="50" y="144" width="280" height="66" rx="12" fill="#c084fc" fill-opacity="0.13" stroke="#c084fc" stroke-width="1.4"/>
+<rect x="56" y="154" width="4" height="46" rx="2" fill="#c084fc"/>
+</g>
+<text x="70" y="173" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">CUPED</text>
+<text x="70" y="192" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">remove 45,1% da variância</text>
+<g class="wave" style="animation-delay:1.8s">
+<rect x="430" y="144" width="280" height="66" rx="12" fill="#14181b"/>
+<rect x="430" y="144" width="280" height="66" rx="12" fill="#c084fc" fill-opacity="0.13" stroke="#c084fc" stroke-width="1.4"/>
+<rect x="436" y="154" width="4" height="46" rx="2" fill="#c084fc"/>
+</g>
+<text x="450" y="173" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">A mesma fórmula</text>
+<text x="450" y="192" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">remove o efeito também</text>
+<g class="wave" style="animation-delay:2.25s">
+<rect x="50" y="240" width="280" height="70" rx="12" fill="#14181b"/>
+<rect x="50" y="240" width="280" height="70" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="1.4"/>
+<rect x="56" y="250" width="4" height="50" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="70" y="271" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Estimativa +1,71</text>
+<text x="70" y="290" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">verdade dentro do intervalo: 94,8%</text>
+<path transform="translate(299 250) scale(.85)" d="M4 13l5 5L20 6" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.7s">
+<rect x="430" y="240" width="280" height="70" rx="12" fill="#14181b"/>
+<rect x="430" y="240" width="280" height="70" rx="12" fill="#f87171" fill-opacity="0.13" stroke="#f87171" stroke-width="1.4"/>
+<rect x="436" y="250" width="4" height="50" rx="2" fill="#f87171"/>
+</g>
+<text x="450" y="271" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Estimativa −4,19</text>
+<text x="450" y="290" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">verdade dentro do intervalo: 0,0%</text>
+<path transform="translate(679 250) scale(.85)" d="M12 3l10 18H2zM12 10v5M12 18h.01" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<line x1="20" y1="422" x2="740" y2="422" stroke="#2a3036"/>
+<text x="20" y="442" font-size="13" fill="#b9c3ca">Antes e depois. Esquerda: uso correto do passado. Direita: a mesma fórmula com um número que a própria oferta</text>
+<text x="20" y="460" font-size="13" fill="#b9c3ca">mudou.</text>
+</svg>
+</div><figcaption>O CUPED é seguro porque o passado não conhece o futuro. Sem isso, ele falha sem nenhum aviso.</figcaption></figure><figure><div class="scroll" tabindex="0" role="group" aria-label="A regra foi escrita antes de o primeiro anunciante entrar."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 550" width="760" role="img" aria-labelledby="rule-t rule-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="rule-t">Três perguntas em ordem fixa levam a uma instrução</title>
+<desc id="rule-d">A divisão é justa? Todos os descontos estão decididos, ou é a última olhada? Algum intervalo está acima do ganho mínimo? Se houver vários, vence o menor desconto, a não ser que um maior seja provado melhor.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="550" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">Três perguntas em ordem fixa levam a uma instrução</text>
+<g transform="translate(0 54)">
+<path d="M200 88L200 134" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(200 134) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.00s" repeatCount="indefinite" path="M200 88L200 134"/></circle>
+<path d="M200 208L200 254" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(200 254) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.40s" repeatCount="indefinite" path="M200 208L200 254"/></circle>
+<path d="M200 328L200 366" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(200 366) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.80s" repeatCount="indefinite" path="M200 328L200 366"/></circle>
+<path d="M360 51L510 51" fill="none" stroke="#f87171" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(510 51) rotate(0)" fill="#f87171"/>
+<circle class="dot" r="4.2" fill="#f87171" aria-hidden="true"><animateMotion dur="2.14s" begin="-1.20s" repeatCount="indefinite" path="M360 51L510 51"/></circle>
+<path d="M360 171L510 171" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(510 171) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="2.14s" begin="-1.60s" repeatCount="indefinite" path="M360 171L510 171"/></circle>
+<path d="M360 291L510 291" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(510 291) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="2.14s" begin="-2.00s" repeatCount="indefinite" path="M360 291L510 291"/></circle>
+<g class="wave" style="animation-delay:0.45s">
+<rect x="40" y="14" width="320" height="74" rx="12" fill="#14181b"/>
+<rect x="40" y="14" width="320" height="74" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="1.4"/>
+<rect x="46" y="24" width="4" height="54" rx="2" fill="#bef264"/>
+</g>
+<text x="60" y="47" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">A divisão é justa?</text>
+<text x="60" y="66" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">probabilidade acima de 0,001</text>
+<path transform="translate(329 24) scale(.85)" d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5zM8 12l3 3 5-6" fill="none" stroke="#bef264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:0.9s">
+<rect x="40" y="134" width="320" height="74" rx="12" fill="#14181b"/>
+<rect x="40" y="134" width="320" height="74" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="1.4"/>
+<rect x="46" y="144" width="4" height="54" rx="2" fill="#bef264"/>
+</g>
+<text x="60" y="167" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Todo desconto está decidido?</text>
+<text x="60" y="186" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">ou é a última olhada</text>
+<path transform="translate(329 144) scale(.85)" d="M12 3a9 9 0 1 0 .01 0M12 7v5l4 3" fill="none" stroke="#bef264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.35s">
+<rect x="40" y="254" width="320" height="74" rx="12" fill="#14181b"/>
+<rect x="40" y="254" width="320" height="74" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="1.4"/>
+<rect x="46" y="264" width="4" height="54" rx="2" fill="#bef264"/>
+</g>
+<text x="60" y="287" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Há intervalo acima do mínimo?</text>
+<text x="60" y="306" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">a barra inteira, não só o ponto</text>
+<path transform="translate(329 264) scale(.85)" d="M3 21h18M6 21v-7M11 21V9M16 21v-9M20 21V4" fill="none" stroke="#bef264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.8s">
+<rect x="40" y="366" width="320" height="70" rx="12" fill="#14181b"/>
+<rect x="40" y="366" width="320" height="70" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="2.6"/>
+<rect x="46" y="376" width="4" height="50" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="60" y="397" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Lançar o menor desconto provado</text>
+<text x="60" y="416" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">um maior precisa ser provado melhor</text>
+<g class="wave" style="animation-delay:2.25s">
+<rect x="510" y="14" width="230" height="74" rx="12" fill="#14181b"/>
+<rect x="510" y="14" width="230" height="74" rx="12" fill="#f87171" fill-opacity="0.13" stroke="#f87171" stroke-width="1.4"/>
+<rect x="516" y="24" width="4" height="54" rx="2" fill="#f87171"/>
+</g>
+<text x="530" y="47" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Recusar</text>
+<text x="530" y="66" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">conserte os dados primeiro</text>
+<path transform="translate(709 24) scale(.85)" d="M12 3l10 18H2zM12 10v5M12 18h.01" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.7s">
+<rect x="510" y="134" width="230" height="74" rx="12" fill="#14181b"/>
+<rect x="510" y="134" width="230" height="74" rx="12" fill="#c084fc" fill-opacity="0.13" stroke="#c084fc" stroke-width="1.4"/>
+<rect x="516" y="144" width="4" height="54" rx="2" fill="#c084fc"/>
+</g>
+<text x="530" y="167" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Continuar</text>
+<text x="530" y="186" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">feche o dashboard</text>
+<path transform="translate(709 144) scale(.85)" d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:3.15s">
+<rect x="510" y="254" width="230" height="74" rx="12" fill="#14181b"/>
+<rect x="510" y="254" width="230" height="74" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="516" y="264" width="4" height="54" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="530" y="278.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Manter o preço cheio</text>
+<text x="530" y="297.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">o desconto é que precisa se</text>
+<text x="530" y="314.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">provar</text>
+<path transform="translate(709 264) scale(.85)" d="M4 13l5 5L20 6" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="207" y="101" width="33.71" height="20" rx="6" fill="#0b0d0e"/>
+<text x="223.855" y="115.5" font-size="13" fill="#f2f4f3" text-anchor="middle">sim</text>
+<rect x="207" y="221" width="33.71" height="20" rx="6" fill="#0b0d0e"/>
+<text x="223.855" y="235.5" font-size="13" fill="#f2f4f3" text-anchor="middle">sim</text>
+<rect x="207" y="337" width="33.71" height="20" rx="6" fill="#0b0d0e"/>
+<text x="223.855" y="351.5" font-size="13" fill="#f2f4f3" text-anchor="middle">sim</text>
+<rect x="417.885" y="26" width="34.23" height="20" rx="6" fill="#0b0d0e"/>
+<text x="435" y="40.5" font-size="13" fill="#f2f4f3" text-anchor="middle">não</text>
+<rect x="417.885" y="146" width="34.23" height="20" rx="6" fill="#0b0d0e"/>
+<text x="435" y="160.5" font-size="13" fill="#f2f4f3" text-anchor="middle">não</text>
+<rect x="417.885" y="266" width="34.23" height="20" rx="6" fill="#0b0d0e"/>
+<text x="435" y="280.5" font-size="13" fill="#f2f4f3" text-anchor="middle">não</text>
+</g>
+<line x1="20" y1="514" x2="740" y2="514" stroke="#2a3036"/>
+<text x="20" y="534" font-size="13" fill="#b9c3ca">Diagrama de decisão. Comece no alto. Caixas verde-limão são perguntas; as caixas da direita são respostas.</text>
+</svg>
+</div><figcaption>A regra foi escrita antes de o primeiro anunciante entrar.</figcaption></figure><figure><div class="scroll" tabindex="0" role="group" aria-label="Entre duas olhadas, os resultados ficam fechados."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 522" width="760" role="img" aria-labelledby="states-t states-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="states-t">Um teste tem três jeitos de terminar, e perder a paciência não é um deles</title>
+<desc id="states-d">De planejado para em andamento e para uma olhada. A olhada volta ao andamento, ou termina em lançar, preço cheio ou recusado.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="522" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">Um teste tem três jeitos de terminar, e perder a paciência não é um deles</text>
+<g transform="translate(0 54)">
+<path d="M240 55L500 55" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(500 55) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="3.71s" begin="-0.00s" repeatCount="indefinite" path="M240 55L500 55"/></circle>
+<path d="M610 90L610 214.72L490 214.72" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(490 214.72) rotate(180)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="3.50s" begin="-0.40s" repeatCount="indefinite" path="M610 90L610 214.72L490 214.72"/></circle>
+<path d="M380 160L380 79.5L500 79.5" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(500 79.5) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="2.86s" begin="-0.80s" repeatCount="indefinite" path="M380 160L380 79.5L500 79.5"/></circle>
+<path d="M270 198L125 198L125 310" fill="none" stroke="#f87171" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(125 310) rotate(90)" fill="#f87171"/>
+<circle class="dot" r="4.2" fill="#f87171" aria-hidden="true"><animateMotion dur="3.67s" begin="-1.20s" repeatCount="indefinite" path="M270 198L125 198L125 310"/></circle>
+<path d="M380 236L380 310" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(380 310) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-1.60s" repeatCount="indefinite" path="M380 236L380 310"/></circle>
+<path d="M457 236L457 274L635 274L635 310" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(635 310) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="3.60s" begin="-2.00s" repeatCount="indefinite" path="M457 236L457 274L635 274L635 310"/></circle>
+<g class="wave" style="animation-delay:0.45s">
+<rect x="40" y="20" width="200" height="70" rx="12" fill="#14181b"/>
+<rect x="40" y="20" width="200" height="70" rx="12" fill="#facc15" fill-opacity="0.13" stroke="#facc15" stroke-width="1.4"/>
+<rect x="46" y="30" width="4" height="50" rx="2" fill="#facc15"/>
+</g>
+<text x="60" y="51" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Planejado</text>
+<text x="60" y="70" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">regras e tamanho fixados</text>
+<path transform="translate(209 30) scale(.85)" d="M5 2h10l4 4v16H5zM15 2v4h4M8 11h8M8 15h8M8 19h5" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:0.9s">
+<rect x="500" y="20" width="220" height="70" rx="12" fill="#14181b"/>
+<rect x="500" y="20" width="220" height="70" rx="12" fill="#c084fc" fill-opacity="0.13" stroke="#c084fc" stroke-width="1.4"/>
+<rect x="506" y="30" width="4" height="50" rx="2" fill="#c084fc"/>
+</g>
+<text x="520" y="51" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Em andamento</text>
+<text x="520" y="70" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">resultados fechados</text>
+<path transform="translate(689 30) scale(.85)" d="M12 3a9 9 0 1 0 .01 0M12 7v5l4 3" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.35s">
+<rect x="270" y="160" width="220" height="76" rx="12" fill="#14181b"/>
+<rect x="270" y="160" width="220" height="76" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="2.6"/>
+<rect x="276" y="170" width="4" height="56" rx="2" fill="#bef264"/>
+</g>
+<text x="290" y="194" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Olhada planejada</text>
+<text x="290" y="213" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">divisão antes, efeitos depois</text>
+<path transform="translate(459 170) scale(.85)" d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5zM8 12l3 3 5-6" fill="none" stroke="#bef264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.8s">
+<rect x="20" y="310" width="210" height="74" rx="12" fill="#14181b"/>
+<rect x="20" y="310" width="210" height="74" rx="12" fill="#f87171" fill-opacity="0.13" stroke="#f87171" stroke-width="1.4"/>
+<rect x="26" y="320" width="4" height="54" rx="2" fill="#f87171"/>
+</g>
+<text x="40" y="334.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Recusado</text>
+<text x="40" y="353.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">ache os anunciantes</text>
+<text x="40" y="370.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">perdidos</text>
+<path transform="translate(199 320) scale(.85)" d="M12 3l10 18H2zM12 10v5M12 18h.01" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.25s">
+<rect x="275" y="310" width="210" height="74" rx="12" fill="#14181b"/>
+<rect x="275" y="310" width="210" height="74" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="1.4"/>
+<rect x="281" y="320" width="4" height="54" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="295" y="343" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Lançar</text>
+<text x="295" y="362" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">o menor desconto provado</text>
+<path transform="translate(454 320) scale(.85)" d="M4 13l5 5L20 6" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.7s">
+<rect x="530" y="310" width="210" height="74" rx="12" fill="#14181b"/>
+<rect x="530" y="310" width="210" height="74" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="536" y="320" width="4" height="54" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="550" y="333.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Manter o preço</text>
+<text x="550" y="352.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">cheio</text>
+<text x="550" y="371.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">nenhum desconto provado</text>
+<path transform="translate(709 320) scale(.85)" d="M4 13l5 5L20 6" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="303.615" y="30" width="132.77" height="20" rx="6" fill="#0b0d0e"/>
+<text x="370" y="44.5" font-size="13" fill="#f2f4f3" text-anchor="middle">primeiro anunciante</text>
+<rect x="617" y="142.36" width="105.47" height="20" rx="6" fill="#0b0d0e"/>
+<text x="669.735" y="156.86" font-size="13" fill="#f2f4f3" text-anchor="middle">grupo completo</text>
+<rect x="404.165" y="84.5" width="71.67" height="20" rx="6" fill="#0b0d0e"/>
+<text x="440" y="99" font-size="13" fill="#f2f4f3" text-anchor="middle">em aberto</text>
+<rect x="145.675" y="173" width="103.65" height="20" rx="6" fill="#0b0d0e"/>
+<text x="197.5" y="187.5" font-size="13" fill="#f2f4f3" text-anchor="middle">divisão injusta</text>
+<rect x="387" y="263" width="60.62" height="20" rx="6" fill="#0b0d0e"/>
+<text x="417.31" y="277.5" font-size="13" fill="#f2f4f3" text-anchor="middle">provado</text>
+<rect x="495.15" y="249" width="101.7" height="20" rx="6" fill="#0b0d0e"/>
+<text x="546" y="263.5" font-size="13" fill="#f2f4f3" text-anchor="middle">fim, sem prova</text>
+</g>
+<line x1="20" y1="468" x2="740" y2="468" stroke="#2a3036"/>
+<text x="20" y="488" font-size="13" fill="#b9c3ca">Diagrama de estados. Caixas são estados; setas são os únicos movimentos permitidos. A última olhada sempre</text>
+<text x="20" y="506" font-size="13" fill="#b9c3ca">encerra o teste.</text>
+</svg>
+</div><figcaption>Entre duas olhadas, os resultados ficam fechados.</figcaption></figure><figure><div class="scroll" tabindex="0" role="group" aria-label="Pessoas decidem as regras; o código as aplica."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 606" width="760" role="img" aria-labelledby="sequence-t sequence-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="sequence-t">Todas as regras são fixadas antes do dia 1 de 77, e ninguém lê nada entre duas olhadas</title>
+<desc id="sequence-d">O time escreve o plano. A loja pede um braço para cada anunciante. Anunciantes completos chegam à regra, que confere a divisão, tira ruído, compara e devolve uma instrução.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="606" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">Todas as regras são fixadas antes do dia 1 de 77, e ninguém lê nada entre</text>
+<text x="20" y="58" font-size="18" font-weight="700" fill="#f2f4f3">duas olhadas</text>
+<g transform="translate(0 78)">
+<line x1="95" y1="46" x2="95" y2="452" stroke="#f472b6" stroke-opacity=".45" stroke-dasharray="3 5"/>
+<line x1="285" y1="46" x2="285" y2="452" stroke="#c084fc" stroke-opacity=".45" stroke-dasharray="3 5"/>
+<line x1="475" y1="46" x2="475" y2="452" stroke="#6ee7b7" stroke-opacity=".45" stroke-dasharray="3 5"/>
+<line x1="665" y1="46" x2="665" y2="452" stroke="#38bdf8" stroke-opacity=".45" stroke-dasharray="3 5"/>
+<path d="M95 98L475 98" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(475 98) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="5.43s" begin="-0.00s" repeatCount="indefinite" path="M95 98L475 98"/></circle>
+<path d="M285 190L665 190" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(665 190) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="5.43s" begin="-0.40s" repeatCount="indefinite" path="M285 190L665 190"/></circle>
+<path d="M665 236L475 236" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(475 236) rotate(180)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="2.71s" begin="-0.80s" repeatCount="indefinite" path="M665 236L475 236"/></circle>
+<path d="M475 374L95 374" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(95 374) rotate(180)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="5.43s" begin="-1.20s" repeatCount="indefinite" path="M475 374L95 374"/></circle>
+<path d="M475 420L95 420" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(95 420) rotate(180)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="5.43s" begin="-1.60s" repeatCount="indefinite" path="M475 420L95 420"/></circle>
+<g class="wave" style="animation-delay:0.45s">
+<rect x="10" y="0" width="170" height="46" rx="12" fill="#14181b"/>
+<rect x="10" y="0" width="170" height="46" rx="12" fill="#f472b6" fill-opacity="0.13" stroke="#f472b6" stroke-width="1.4"/>
+<rect x="16" y="10" width="4" height="26" rx="2" fill="#f472b6"/>
+</g>
+<text x="30" y="27.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Time de preços</text>
+<g class="wave" style="animation-delay:0.9s">
+<rect x="200" y="0" width="170" height="46" rx="12" fill="#14181b"/>
+<rect x="200" y="0" width="170" height="46" rx="12" fill="#c084fc" fill-opacity="0.13" stroke="#c084fc" stroke-width="1.4"/>
+<rect x="206" y="10" width="4" height="26" rx="2" fill="#c084fc"/>
+</g>
+<text x="220" y="27.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Loja</text>
+<g class="wave" style="animation-delay:1.35s">
+<rect x="390" y="0" width="170" height="46" rx="12" fill="#14181b"/>
+<rect x="390" y="0" width="170" height="46" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="1.4"/>
+<rect x="396" y="10" width="4" height="26" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="410" y="27.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Regra de decisão</text>
+<g class="wave" style="animation-delay:1.8s">
+<rect x="580" y="0" width="170" height="46" rx="12" fill="#14181b"/>
+<rect x="580" y="0" width="170" height="46" rx="12" fill="#38bdf8" fill-opacity="0.13" stroke="#38bdf8" stroke-width="1.4"/>
+<rect x="586" y="10" width="4" height="26" rx="2" fill="#38bdf8"/>
+</g>
+<text x="600" y="27.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Dados de margem</text>
+<rect class="breathe" x="168.985" y="124" width="232.03" height="28" rx="8" fill="#14181b" stroke="#bef264"/>
+<text x="285" y="142.5" font-size="13" font-weight="400" fill="#f2f4f3" text-anchor="middle">hash do anunciante define o braço</text>
+<rect class="breathe" x="409.685" y="262" width="130.63" height="28" rx="8" fill="#14181b" stroke="#bef264"/>
+<text x="475" y="280.5" font-size="13" font-weight="400" fill="#f2f4f3" text-anchor="middle">a divisão é justa?</text>
+<rect class="breathe" x="402.08" y="308" width="145.84" height="28" rx="8" fill="#14181b" stroke="#bef264"/>
+<text x="475" y="326.5" font-size="13" font-weight="400" fill="#f2f4f3" text-anchor="middle">tirar ruído, comparar</text>
+<rect x="144.385" y="73" width="281.23" height="20" rx="6" fill="#0b0d0e"/>
+<text x="285" y="87.5" font-size="13" fill="#f2f4f3" text-anchor="middle">plan.toml: tamanho, olhadas, ganho mínimo</text>
+<rect x="362.53" y="165" width="224.94" height="20" rx="6" fill="#0b0d0e"/>
+<text x="475" y="179.5" font-size="13" fill="#f2f4f3" text-anchor="middle">pedidos, preço e custo por 28 dias</text>
+<rect x="511.48" y="211" width="117.04" height="20" rx="6" fill="#0b0d0e"/>
+<text x="570" y="225.5" font-size="13" fill="#f2f4f3" text-anchor="middle">linhas completas</text>
+<rect x="171.165" y="349" width="227.67" height="20" rx="6" fill="#0b0d0e"/>
+<text x="285" y="363.5" font-size="13" fill="#f2f4f3" text-anchor="middle">continuar: espere a próxima olhada</text>
+<rect x="169.8" y="395" width="230.4" height="20" rx="6" fill="#0b0d0e"/>
+<text x="285" y="409.5" font-size="13" fill="#f2f4f3" text-anchor="middle">lançar 10% ou manter o preço cheio</text>
+</g>
+<line x1="20" y1="570" x2="740" y2="570" stroke="#2a3036"/>
+<text x="20" y="590" font-size="13" fill="#b9c3ca">Sequência. Leia de cima para baixo. Setas cheias são ações; setas tracejadas são respostas.</text>
+</svg>
+</div><figcaption>Pessoas decidem as regras; o código as aplica.</figcaption></figure><figure><div class="scroll" tabindex="0" role="group" aria-label="Finanças está no desenho porque a margem precisa de um custo que o relatório de vendas não traz."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 494" width="760" role="img" aria-labelledby="context-t context-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="context-t">Uma regra fica entre o gráfico de vendas e a tabela de preços</title>
+<desc id="context-d">O time de preços escreve o plano e recebe uma instrução. A loja fornece as linhas. Finanças é dona do custo.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="494" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">Uma regra fica entre o gráfico de vendas e a tabela de preços</text>
+<g transform="translate(0 54)">
+<path d="M325 88L324.8 158" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(324.8 158) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.00s" repeatCount="indefinite" path="M325 88L324.8 158"/></circle>
+<path d="M440 158L440 123L439.4 123L439.4 88" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(439.4 88) rotate(-90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.40s" repeatCount="indefinite" path="M440 158L440 123L439.4 123L439.4 88"/></circle>
+<path d="M260 187.4L152 187.4L152 304" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(152 304) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="3.21s" begin="-0.80s" repeatCount="indefinite" path="M260 187.4L152 187.4L152 304"/></circle>
+<path d="M240 341L332 341L332 242" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(332 242) rotate(-90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="2.73s" begin="-1.20s" repeatCount="indefinite" path="M240 341L332 341L332 242"/></circle>
+<path d="M630 304L630 200L500 200" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(500 200) rotate(180)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="3.34s" begin="-1.60s" repeatCount="indefinite" path="M630 304L630 200L500 200"/></circle>
+<g class="wave" style="animation-delay:0.45s">
+<rect x="270" y="14" width="220" height="74" rx="12" fill="#14181b"/>
+<rect x="270" y="14" width="220" height="74" rx="12" fill="#f472b6" fill-opacity="0.13" stroke="#f472b6" stroke-width="1.4"/>
+<rect x="276" y="24" width="4" height="54" rx="2" fill="#f472b6"/>
+</g>
+<text x="290" y="47" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Time de preços</text>
+<text x="290" y="66" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">dono da decisão</text>
+<path transform="translate(459 24) scale(.85)" d="M12 4a4 4 0 1 0 .01 0M4 21c0-5 4-7 8-7s8 2 8 7" fill="none" stroke="#f472b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:0.9s">
+<rect x="260" y="158" width="240" height="84" rx="12" fill="#14181b"/>
+<rect x="260" y="158" width="240" height="84" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="2.6"/>
+<rect x="266" y="168" width="4" height="64" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="280" y="186.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Experimento de</text>
+<text x="280" y="205.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">promoção</text>
+<text x="280" y="224.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">plano, checagens e regra</text>
+<path transform="translate(469 168) scale(.85)" d="M5 5l14 2-7 12zM5 3a2 2 0 1 0 .01 0M19 5a2 2 0 1 0 .01 0M12 17a2 2 0 1 0 .01 0" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.35s">
+<rect x="20" y="304" width="220" height="74" rx="12" fill="#14181b"/>
+<rect x="20" y="304" width="220" height="74" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="26" y="314" width="4" height="54" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="40" y="328.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Loja online</text>
+<text x="40" y="347.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">mostra preços, registra</text>
+<text x="40" y="364.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">pedidos</text>
+<path transform="translate(209 314) scale(.85)" d="M3 4h18v16H3zM3 9h18M6 6.5h.01M9 6.5h.01" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.8s">
+<rect x="520" y="304" width="220" height="74" rx="12" fill="#14181b"/>
+<rect x="520" y="304" width="220" height="74" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="526" y="314" width="4" height="54" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="540" y="337" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Finanças</text>
+<text x="540" y="356" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">dona do custo por pedido</text>
+<path transform="translate(709 314) scale(.85)" d="M3 21h18M6 21v-7M11 21V9M16 21v-9M20 21V4" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="173.04" y="113" width="144.86" height="20" rx="6" fill="#0b0d0e"/>
+<text x="245.47" y="127.5" font-size="13" fill="#f2f4f3" text-anchor="middle">plano antes do início</text>
+<rect x="447" y="130.5" width="98.06" height="20" rx="6" fill="#0b0d0e"/>
+<text x="496.03" y="145" font-size="13" fill="#f2f4f3" text-anchor="middle">uma instrução</text>
+<rect x="159" y="259.7" width="140.7" height="20" rx="6" fill="#0b0d0e"/>
+<text x="229.35" y="274.2" font-size="13" fill="#f2f4f3" text-anchor="middle">braço por anunciante</text>
+<rect x="339" y="301.5" width="166.57" height="20" rx="6" fill="#0b0d0e"/>
+<text x="422.285" y="316" font-size="13" fill="#f2f4f3" text-anchor="middle">uma linha por anunciante</text>
+<rect x="507.845" y="175" width="114.31" height="20" rx="6" fill="#0b0d0e"/>
+<text x="565" y="189.5" font-size="13" fill="#f2f4f3" text-anchor="middle">custo de atender</text>
+</g>
+<line x1="20" y1="458" x2="740" y2="458" stroke="#2a3036"/>
+<text x="20" y="478" font-size="13" fill="#b9c3ca">Contexto (C4, nível 1). Rosa são pessoas, cinza está fora deste projeto, verde é o que este projeto constrói.</text>
+</svg>
+</div><figcaption>Finanças está no desenho porque a margem precisa de um custo que o relatório de vendas não traz.</figcaption></figure><figure><div class="scroll" tabindex="0" role="group" aria-label="A simulação testa a função que decide, não uma cópia dela."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 592" width="760" role="img" aria-labelledby="modules-t modules-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="modules-t">A mesma regra serve ao estudo, às mil simulações e ao seu próprio arquivo</title>
+<desc id="modules-d">Main, demo e validation chamam decide. Decide usa data, estimate e plan. Plan usa sequential.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="592" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">A mesma regra serve ao estudo, às mil simulações e ao seu próprio arquivo</text>
+<g transform="translate(0 54)">
+<path d="M130 84L130 175.9L270 175.9" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(270 175.9) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="3.31s" begin="-0.00s" repeatCount="indefinite" path="M130 84L130 175.9L270 175.9"/></circle>
+<path d="M380 84L380 150" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(380 150) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.40s" repeatCount="indefinite" path="M380 84L380 150"/></circle>
+<path d="M630 84L630 175.9L490 175.9" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(490 175.9) rotate(180)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="3.31s" begin="-0.80s" repeatCount="indefinite" path="M630 84L630 175.9L490 175.9"/></circle>
+<path d="M314 224L314 252L130 252L130 280" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(130 280) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="3.43s" begin="-1.20s" repeatCount="indefinite" path="M314 224L314 252L130 252L130 280"/></circle>
+<path d="M380 224L380 280" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(380 280) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-1.60s" repeatCount="indefinite" path="M380 224L380 280"/></circle>
+<path d="M446 224L446 252L630 252L630 280" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(630 280) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="3.43s" begin="-2.00s" repeatCount="indefinite" path="M446 224L446 252L630 252L630 280"/></circle>
+<path d="M630 354L630 390" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(630 390) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-2.40s" repeatCount="indefinite" path="M630 354L630 390"/></circle>
+<path d="M130 390L130 354" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(130 354) rotate(-90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-2.80s" repeatCount="indefinite" path="M130 390L130 354"/></circle>
+<g class="wave" style="animation-delay:0.45s">
+<rect x="20" y="14" width="220" height="70" rx="12" fill="#14181b"/>
+<rect x="20" y="14" width="220" height="70" rx="12" fill="#c084fc" fill-opacity="0.13" stroke="#c084fc" stroke-width="1.4"/>
+<rect x="26" y="24" width="4" height="50" rx="2" fill="#c084fc"/>
+</g>
+<text x="40" y="45" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">__main__.py</text>
+<text x="40" y="64" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">relatório para pessoas</text>
+<path transform="translate(209 24) scale(.85)" d="M3 4h18v16H3zM3 9h18M6 6.5h.01M9 6.5h.01" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:0.9s">
+<rect x="270" y="14" width="220" height="70" rx="12" fill="#14181b"/>
+<rect x="270" y="14" width="220" height="70" rx="12" fill="#c084fc" fill-opacity="0.13" stroke="#c084fc" stroke-width="1.4"/>
+<rect x="276" y="24" width="4" height="50" rx="2" fill="#c084fc"/>
+</g>
+<text x="290" y="45" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">demo.py</text>
+<text x="290" y="64" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">grava results.json</text>
+<path transform="translate(459 24) scale(.85)" d="M3 21h18M6 21v-7M11 21V9M16 21v-9M20 21V4" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.35s">
+<rect x="520" y="14" width="220" height="70" rx="12" fill="#14181b"/>
+<rect x="520" y="14" width="220" height="70" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="1.4"/>
+<rect x="526" y="24" width="4" height="50" rx="2" fill="#bef264"/>
+</g>
+<text x="540" y="45" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">validation.py</text>
+<text x="540" y="64" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">o método está certo?</text>
+<path transform="translate(709 24) scale(.85)" d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5zM8 12l3 3 5-6" fill="none" stroke="#bef264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.8s">
+<rect x="270" y="150" width="220" height="74" rx="12" fill="#14181b"/>
+<rect x="270" y="150" width="220" height="74" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="2.6"/>
+<rect x="276" y="160" width="4" height="54" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="290" y="183" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">decide.py</text>
+<text x="290" y="202" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">olhadas e instrução</text>
+<path transform="translate(459 160) scale(.85)" d="M5 5l14 2-7 12zM5 3a2 2 0 1 0 .01 0M19 5a2 2 0 1 0 .01 0M12 17a2 2 0 1 0 .01 0" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.25s">
+<rect x="20" y="280" width="220" height="74" rx="12" fill="#14181b"/>
+<rect x="20" y="280" width="220" height="74" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="1.4"/>
+<rect x="26" y="290" width="4" height="54" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="40" y="313" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">data.py</text>
+<text x="40" y="332" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">linhas e divisão</text>
+<path transform="translate(209 290) scale(.85)" d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5zM8 12l3 3 5-6" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.7s">
+<rect x="270" y="280" width="220" height="74" rx="12" fill="#14181b"/>
+<rect x="270" y="280" width="220" height="74" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="1.4"/>
+<rect x="276" y="290" width="4" height="54" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="290" y="313" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">estimate.py</text>
+<text x="290" y="332" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">CUPED e intervalos</text>
+<path transform="translate(459 290) scale(.85)" d="M3 21h18M6 21v-7M11 21V9M16 21v-9M20 21V4" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:3.15s">
+<rect x="520" y="280" width="220" height="74" rx="12" fill="#14181b"/>
+<rect x="520" y="280" width="220" height="74" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="1.4"/>
+<rect x="526" y="290" width="4" height="54" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="540" y="313" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">plan.py</text>
+<text x="540" y="332" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">tamanho, olhadas, dias</text>
+<path transform="translate(709 290) scale(.85)" d="M5 2h10l4 4v16H5zM15 2v4h4M8 11h8M8 15h8M8 19h5" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:3.6s">
+<rect x="520" y="390" width="220" height="70" rx="12" fill="#14181b"/>
+<rect x="520" y="390" width="220" height="70" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="1.4"/>
+<rect x="526" y="400" width="4" height="50" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="540" y="421" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">sequential.py</text>
+<text x="540" y="440" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">limites de cada olhada</text>
+<path transform="translate(709 400) scale(.85)" d="M12 3a9 9 0 1 0 .01 0M12 7v5l4 3" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:4.05s">
+<rect x="20" y="390" width="220" height="70" rx="12" fill="#14181b"/>
+<rect x="20" y="390" width="220" height="70" rx="12" fill="#fb923c" fill-opacity="0.13" stroke="#fb923c" stroke-width="1.4"/>
+<rect x="26" y="400" width="4" height="50" rx="2" fill="#fb923c"/>
+</g>
+<text x="40" y="412.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">market.py</text>
+<text x="40" y="431.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">mercado com verdade</text>
+<text x="40" y="448.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">conhecida</text>
+<path transform="translate(209 400) scale(.85)" d="M12 3a9 9 0 1 0 .01 0M3 12h18M12 3c-6 6-6 12 0 18M12 3c6 6 6 12 0 18" fill="none" stroke="#fb923c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="387" y="107" width="39.3" height="20" rx="6" fill="#0b0d0e"/>
+<text x="406.65" y="121.5" font-size="13" fill="#f2f4f3" text-anchor="middle">run()</text>
+<rect x="387" y="257" width="71.67" height="20" rx="6" fill="#0b0d0e"/>
+<text x="422.835" y="271.5" font-size="13" fill="#f2f4f3" text-anchor="middle">compare()</text>
+<rect x="568.49" y="362" width="54.51" height="20" rx="6" fill="#0b0d0e"/>
+<text x="595.745" y="376.5" font-size="13" fill="#f2f4f3" text-anchor="middle">limits()</text>
+<rect x="137" y="362" width="49.96" height="20" rx="6" fill="#0b0d0e"/>
+<text x="161.98" y="376.5" font-size="13" fill="#f2f4f3" text-anchor="middle">linhas</text>
+</g>
+<line x1="20" y1="538" x2="740" y2="538" stroke="#2a3036"/>
+<text x="20" y="558" font-size="13" fill="#b9c3ca">Componentes (C4, nível 3). Setas cheias mostram quem chama quem; a tracejada traz linhas simuladas. Módulos</text>
+<text x="20" y="576" font-size="13" fill="#b9c3ca">verdes não precisam de rede nem de relógio.</text>
+</svg>
+</div><figcaption>A simulação testa a função que decide, não uma cópia dela.</figcaption></figure><figure><div class="scroll" tabindex="0" role="group" aria-label="O contrato da entrada é curto, e cada coluna tem uma checagem."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 532" width="760" role="img" aria-labelledby="model-t model-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="model-t">Um anunciante é uma linha, porque o sorteio foi aplicado a anunciantes</title>
+<desc id="model-d">Uma linha de entrada tem anunciante, dia, desconto, margem, margem anterior e o dia em que ela fecha. Linhas e plano geram uma decisão.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="532" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">Um anunciante é uma linha, porque o sorteio foi aplicado a anunciantes</text>
+<g transform="translate(0 54)">
+<path d="M191 202L191 228L266 228L266 254" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(266 254) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.81s" begin="-0.00s" repeatCount="indefinite" path="M191 202L191 228L266 228L266 254"/></circle>
+<path d="M572 202L572 228L494 228L494 254" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(494 254) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.86s" begin="-0.40s" repeatCount="indefinite" path="M572 202L572 228L494 228L494 254"/></circle>
+<rect x="16" y="14" width="350" height="188" rx="12" fill="#14181b" stroke="#38bdf8" stroke-width="1.4"/>
+<rect class="wave" x="16" y="14" width="350" height="32" rx="12" fill="#38bdf8" fill-opacity="0.2"/>
+<text x="30" y="35" font-size="14.5" font-weight="700" fill="#f2f4f3" text-anchor="start">rows.csv</text>
+<text x="30" y="67" font-size="13" font-weight="700" fill="#38bdf8" text-anchor="start">advertiser</text>
+<text x="352" y="67" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">única, uma linha</text>
+<text x="30" y="91" font-size="13" font-weight="700" fill="#38bdf8" text-anchor="start">day</text>
+<text x="352" y="91" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">dia de entrada</text>
+<text x="30" y="115" font-size="13" font-weight="700" fill="#38bdf8" text-anchor="start">discount</text>
+<text x="352" y="115" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">fração sorteada</text>
+<text x="30" y="139" font-size="13" font-weight="700" fill="#38bdf8" text-anchor="start">margin</text>
+<text x="352" y="139" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">28 dias, 0 sem pedido</text>
+<text x="30" y="163" font-size="13" font-weight="700" fill="#38bdf8" text-anchor="start">margin_before</text>
+<text x="352" y="163" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">56 dias antes</text>
+<text x="30" y="187" font-size="13" font-weight="700" fill="#38bdf8" text-anchor="start">before_until</text>
+<text x="352" y="187" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">tem de ser antes de day</text>
+<rect x="400" y="14" width="344" height="188" rx="12" fill="#14181b" stroke="#facc15" stroke-width="1.4"/>
+<rect class="wave" x="400" y="14" width="344" height="32" rx="12" fill="#facc15" fill-opacity="0.2"/>
+<text x="414" y="35" font-size="14.5" font-weight="700" fill="#f2f4f3" text-anchor="start">plan.toml</text>
+<text x="414" y="67" font-size="13" font-weight="700" fill="#facc15" text-anchor="start">arms</text>
+<text x="730" y="67" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">0, 10, 20, 30%</text>
+<text x="414" y="91" font-size="13" font-weight="700" fill="#facc15" text-anchor="start">alpha, power</text>
+<text x="730" y="91" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">5%, 80%</text>
+<text x="414" y="115" font-size="13" font-weight="700" fill="#facc15" text-anchor="start">minimum_effect</text>
+<text x="730" y="115" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">+0,25</text>
+<text x="414" y="139" font-size="13" font-weight="700" fill="#facc15" text-anchor="start">target_effect</text>
+<text x="730" y="139" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">+1,50</text>
+<text x="414" y="163" font-size="13" font-weight="700" fill="#facc15" text-anchor="start">looks</text>
+<text x="730" y="163" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">5</text>
+<text x="414" y="187" font-size="13" font-weight="700" fill="#facc15" text-anchor="start">salt</text>
+<text x="730" y="187" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">nova a cada teste</text>
+<rect x="190" y="254" width="380" height="140" rx="12" fill="#14181b" stroke="#6ee7b7" stroke-width="1.4"/>
+<rect class="wave" x="190" y="254" width="380" height="32" rx="12" fill="#6ee7b7" fill-opacity="0.2"/>
+<text x="204" y="275" font-size="14.5" font-weight="700" fill="#f2f4f3" text-anchor="start">Decision</text>
+<text x="204" y="307" font-size="13" font-weight="700" fill="#6ee7b7" text-anchor="start">action, discount</text>
+<text x="556" y="307" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">a instrução</text>
+<text x="204" y="331" font-size="13" font-weight="700" fill="#6ee7b7" text-anchor="start">look, read</text>
+<text x="556" y="331" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">onde parou</text>
+<text x="204" y="355" font-size="13" font-weight="700" fill="#6ee7b7" text-anchor="start">split</text>
+<text x="556" y="355" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">probabilidade da divisão</text>
+<text x="204" y="379" font-size="13" font-weight="700" fill="#6ee7b7" text-anchor="start">arms</text>
+<text x="556" y="379" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="end">estimativa, intervalo, veredito</text>
+</g>
+<line x1="20" y1="478" x2="740" y2="478" stroke="#2a3036"/>
+<text x="20" y="498" font-size="13" fill="#b9c3ca">Modelo de dados. À esquerda está o nome da coluna; à direita, o significado. Os pontos vão da entrada para a</text>
+<text x="20" y="516" font-size="13" fill="#b9c3ca">saída.</text>
+</svg>
+</div><figcaption>O contrato da entrada é curto, e cada coluna tem uma checagem.</figcaption></figure><figure><div class="scroll" tabindex="0" role="group" aria-label="Uma recusa custa um dia. Um lançamento errado custa margem todos os dias."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 504" width="760" role="img" aria-labelledby="failures-t failures-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="failures-t">Quatro falhas que antes davam uma resposta confiante agora param com um motivo</title>
+<desc id="failures-d">Um braço vazio, um valor ausente, um anunciante repetido e uma covariável tardia são recusados, cada um com seu conserto.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="504" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">Quatro falhas que antes davam uma resposta confiante agora param com um</text>
+<text x="20" y="58" font-size="18" font-weight="700" fill="#f2f4f3">motivo</text>
+<g transform="translate(0 78)">
+<path d="M222 46L276 46" fill="none" stroke="#f87171" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(276 46) rotate(0)" fill="#f87171"/>
+<circle class="dot" r="4.2" fill="#f87171" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.00s" repeatCount="indefinite" path="M222 46L276 46"/></circle>
+<path d="M484 46L538 46" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(538 46) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.40s" repeatCount="indefinite" path="M484 46L538 46"/></circle>
+<path d="M222 138L276 138" fill="none" stroke="#f87171" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(276 138) rotate(0)" fill="#f87171"/>
+<circle class="dot" r="4.2" fill="#f87171" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.80s" repeatCount="indefinite" path="M222 138L276 138"/></circle>
+<path d="M484 138L538 138" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(538 138) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-1.20s" repeatCount="indefinite" path="M484 138L538 138"/></circle>
+<path d="M222 230L276 230" fill="none" stroke="#f87171" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(276 230) rotate(0)" fill="#f87171"/>
+<circle class="dot" r="4.2" fill="#f87171" aria-hidden="true"><animateMotion dur="1.80s" begin="-1.60s" repeatCount="indefinite" path="M222 230L276 230"/></circle>
+<path d="M484 230L538 230" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(538 230) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-2.00s" repeatCount="indefinite" path="M484 230L538 230"/></circle>
+<path d="M222 322L276 322" fill="none" stroke="#f87171" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(276 322) rotate(0)" fill="#f87171"/>
+<circle class="dot" r="4.2" fill="#f87171" aria-hidden="true"><animateMotion dur="1.80s" begin="-2.40s" repeatCount="indefinite" path="M222 322L276 322"/></circle>
+<path d="M484 322L538 322" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(538 322) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-2.80s" repeatCount="indefinite" path="M484 322L538 322"/></circle>
+<g class="wave" style="animation-delay:0.45s">
+<rect x="14" y="10" width="208" height="72" rx="12" fill="#14181b"/>
+<rect x="14" y="10" width="208" height="72" rx="12" fill="#f87171" fill-opacity="0.13" stroke="#f87171" stroke-width="1.4"/>
+<rect x="20" y="20" width="4" height="52" rx="2" fill="#f87171"/>
+</g>
+<text x="34" y="41" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Um braço está</text>
+<text x="34" y="60" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">vazio</text>
+<path transform="translate(191 20) scale(.85)" d="M12 3l10 18H2zM12 10v5M12 18h.01" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:0.9s">
+<rect x="276" y="10" width="208" height="72" rx="12" fill="#14181b"/>
+<rect x="276" y="10" width="208" height="72" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="1.4"/>
+<rect x="282" y="20" width="4" height="52" rx="2" fill="#bef264"/>
+</g>
+<text x="296" y="42" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">BalanceError</text>
+<text x="296" y="61" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">braços desiguais</text>
+<path transform="translate(453 20) scale(.85)" d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5zM8 12l3 3 5-6" fill="none" stroke="#bef264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.35s">
+<rect x="538" y="10" width="208" height="72" rx="12" fill="#14181b"/>
+<rect x="538" y="10" width="208" height="72" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="1.4"/>
+<rect x="544" y="20" width="4" height="52" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="558" y="42" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Conserto</text>
+<text x="558" y="61" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">arrume o sorteio e recomece</text>
+<path transform="translate(715 20) scale(.85)" d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.8s">
+<rect x="14" y="102" width="208" height="72" rx="12" fill="#14181b"/>
+<rect x="14" y="102" width="208" height="72" rx="12" fill="#f87171" fill-opacity="0.13" stroke="#f87171" stroke-width="1.4"/>
+<rect x="20" y="112" width="4" height="52" rx="2" fill="#f87171"/>
+</g>
+<text x="34" y="142.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Falta uma margem</text>
+<path transform="translate(191 112) scale(.85)" d="M12 3l10 18H2zM12 10v5M12 18h.01" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.25s">
+<rect x="276" y="102" width="208" height="72" rx="12" fill="#14181b"/>
+<rect x="276" y="102" width="208" height="72" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="1.4"/>
+<rect x="282" y="112" width="4" height="52" rx="2" fill="#bef264"/>
+</g>
+<text x="296" y="134" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">DataError</text>
+<text x="296" y="153" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">números ausentes</text>
+<path transform="translate(453 112) scale(.85)" d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5zM8 12l3 3 5-6" fill="none" stroke="#bef264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.7s">
+<rect x="538" y="102" width="208" height="72" rx="12" fill="#14181b"/>
+<rect x="538" y="102" width="208" height="72" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="1.4"/>
+<rect x="544" y="112" width="4" height="52" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="558" y="134" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Conserto</text>
+<text x="558" y="153" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">ache os pedidos perdidos</text>
+<path transform="translate(715 112) scale(.85)" d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:3.15s">
+<rect x="14" y="194" width="208" height="72" rx="12" fill="#14181b"/>
+<rect x="14" y="194" width="208" height="72" rx="12" fill="#f87171" fill-opacity="0.13" stroke="#f87171" stroke-width="1.4"/>
+<rect x="20" y="204" width="4" height="52" rx="2" fill="#f87171"/>
+</g>
+<text x="34" y="225" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Um anunciante se</text>
+<text x="34" y="244" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">repete</text>
+<path transform="translate(191 204) scale(.85)" d="M12 3l10 18H2zM12 10v5M12 18h.01" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:3.6s">
+<rect x="276" y="194" width="208" height="72" rx="12" fill="#14181b"/>
+<rect x="276" y="194" width="208" height="72" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="1.4"/>
+<rect x="282" y="204" width="4" height="52" rx="2" fill="#bef264"/>
+</g>
+<text x="296" y="226" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">DataError</text>
+<text x="296" y="245" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">linhas repetidas</text>
+<path transform="translate(453 204) scale(.85)" d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5zM8 12l3 3 5-6" fill="none" stroke="#bef264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:4.05s">
+<rect x="538" y="194" width="208" height="72" rx="12" fill="#14181b"/>
+<rect x="538" y="194" width="208" height="72" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="1.4"/>
+<rect x="544" y="204" width="4" height="52" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="558" y="217.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Conserto</text>
+<text x="558" y="236.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">some em uma linha para</text>
+<text x="558" y="253.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">cada</text>
+<path transform="translate(715 204) scale(.85)" d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:4.5s">
+<rect x="14" y="286" width="208" height="72" rx="12" fill="#14181b"/>
+<rect x="14" y="286" width="208" height="72" rx="12" fill="#f87171" fill-opacity="0.13" stroke="#f87171" stroke-width="1.4"/>
+<rect x="20" y="296" width="4" height="52" rx="2" fill="#f87171"/>
+</g>
+<text x="34" y="317" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Passado fecha</text>
+<text x="34" y="336" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">após a entrada</text>
+<path transform="translate(191 296) scale(.85)" d="M12 3l10 18H2zM12 10v5M12 18h.01" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:4.95s">
+<rect x="276" y="286" width="208" height="72" rx="12" fill="#14181b"/>
+<rect x="276" y="286" width="208" height="72" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="1.4"/>
+<rect x="282" y="296" width="4" height="52" rx="2" fill="#bef264"/>
+</g>
+<text x="296" y="318" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">DataError</text>
+<text x="296" y="337" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">depois da entrada</text>
+<path transform="translate(453 296) scale(.85)" d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5zM8 12l3 3 5-6" fill="none" stroke="#bef264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:5.4s">
+<rect x="538" y="286" width="208" height="72" rx="12" fill="#14181b"/>
+<rect x="538" y="286" width="208" height="72" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="1.4"/>
+<rect x="544" y="296" width="4" height="52" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="558" y="309.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Conserto</text>
+<text x="558" y="328.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">feche o passado antes do</text>
+<text x="558" y="345.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">dia 1</text>
+<path transform="translate(715 296) scale(.85)" d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<line x1="20" y1="468" x2="740" y2="468" stroke="#2a3036"/>
+<text x="20" y="488" font-size="13" fill="#b9c3ca">Falha e recuperação. Esquerda: a falha. Meio: o que é dito. Direita: como consertar.</text>
+</svg>
+</div><figcaption>Uma recusa custa um dia. Um lançamento errado custa margem todos os dias.</figcaption></figure><figure><img loading="lazy" src="../img/dev/limits-by-hand.jpeg" alt="Uma mão levanta o papel no ponto em que os limites mudam. Na carta de controle, como no teste, os limites mudam por um motivo combinado antes."><figcaption>Uma mão levanta o papel no ponto em que os limites mudam. Na carta de controle, como no teste, os limites mudam por um motivo combinado antes. <a href="https://dev.to/sophie-pyxis/six-sigma-o-que-um-grafico-de-controle-revela-quando-a-media-parece-estavel-3klg">Ler o artigo</a></figcaption></figure></section><section id="simulator"><h2>Experimente: um desconto que vende e perde</h2><p>Mude as premissas de um teste com um desconto contra o preço cheio. Os controles são o negócio. A resposta mostra o que diz o gráfico de vendas, o que diz a margem e quanto custa descobrir. O teclado também funciona: use Tab até um controle e depois as setas.</p>
+<div class="panel">
+<form id="premises" onsubmit="return false">
+<label>Pedidos por 100 anunciantes em 14 dias, a preço cheio: <output for="baseline"></output><input type="range" id="baseline" min="10" max="150" step="5" value="60"></label>
+<label>Desconto: <output for="discount"></output><input type="range" id="discount" min="5" max="40" step="5" value="20"></label>
+<label>Pedidos extras enquanto o desconto está aberto: <output for="lift"></output><input type="range" id="lift" min="0" max="150" step="5" value="70"></label>
+<label>Margem a preço cheio: <output for="margin"></output><input type="range" id="margin" min="15" max="90" step="5" value="60"></label>
+<label>Pedidos extras que foram apenas antecipados: <output for="borrowed"></output><input type="range" id="borrowed" min="0" max="80" step="5" value="20"></label>
+<label>Anunciantes que entram por dia: <output for="traffic"></output><input type="range" id="traffic" min="100" max="5000" step="100" value="1500"></label>
+<label>Vezes que o time olha o resultado: <output for="looks"></output><input type="range" id="looks" min="1" max="30" step="1" value="20"></label>
+</form>
+<div>
+<p id="verdict" role="status" aria-live="polite"></p>
+<table><caption>Mudança por anunciante, em dinheiro</caption><tbody id="causes"></tbody></table>
+<table><caption>O preço de uma resposta</caption><tbody id="price"></tbody></table>
+</div>
+</div>
+<script type="application/json" id="looks-table">[[1, 0.05, 1.0, 2.80159], [2, 0.0831, 1.0037, 2.8068], [3, 0.1073, 1.0128, 2.81945], [4, 0.1262, 1.0196, 2.82896], [5, 0.1417, 1.0247, 2.836], [6, 0.1548, 1.0286, 2.84136], [7, 0.1662, 1.0316, 2.84555], [8, 0.1763, 1.0341, 2.84892], [9, 0.1852, 1.0361, 2.85169], [10, 0.1934, 1.0378, 2.854], [11, 0.2007, 1.0392, 2.85596], [12, 0.2075, 1.0404, 2.85765], [13, 0.2138, 1.0415, 2.85911], [14, 0.2196, 1.0424, 2.8604], [15, 0.2251, 1.0433, 2.86154], [16, 0.2302, 1.044, 2.86255], [17, 0.235, 1.0447, 2.86346], [18, 0.2395, 1.0453, 2.86428], [19, 0.2438, 1.0458, 2.86502], [20, 0.2479, 1.0463, 2.8657], [21, 0.2518, 1.0467, 2.86632], [22, 0.2555, 1.0472, 2.86689], [23, 0.259, 1.0475, 2.86742], [24, 0.2624, 1.0479, 2.8679], [25, 0.2657, 1.0482, 2.86836], [26, 0.2688, 1.0485, 2.86878], [27, 0.2718, 1.0488, 2.86917], [28, 0.2747, 1.0491, 2.86953], [29, 0.2775, 1.0493, 2.86988], [30, 0.2802, 1.0496, 2.8702]]</script>
+<p><small>Premissas: pedido médio de 40 a preço de tabela; dois braços iguais; erro de 5%; poder de 80%; o desconto precisa ganhar mais de 0,25 por anunciante; a margem passada é usada para tirar ruído. O erro por número de olhadas vem do Python, por integração numérica. Um teste compara todas as outras fórmulas com o Python.</small></p>
+</section><section id="code"><h2>O código, linha por linha</h2><p class="why" role="status" aria-live="polite">Abra um arquivo e aponte para uma linha, ou use as setas do teclado.</p><details><summary>plan.toml</summary><ol class="code"><li tabindex="-1" data-why="Descontos a comparar, como fração do preço de tabela; 0.0 é o controle e precisa estar presente." value="6"><code>arms = [0.0, 0.1, 0.2, 0.3]</code></li><li tabindex="-1" data-why="Risco de qualquer veredito errado, somando todos os braços e todas as olhadas." value="8"><code>alpha = 0.05</code></li><li tabindex="-1" data-why="Chance de provar um desconto que de fato ganha target_effect." value="10"><code>power = 0.80</code></li><li tabindex="-1" data-why="Margem por anunciante que um desconto precisa superar para pagar a própria operação." value="12"><code>minimum_effect = 0.25</code></li><li tabindex="-1" data-why="O ganho que seria uma pena não ver; ele define o tamanho do teste." value="14"><code>target_effect = 1.50</code></li><li tabindex="-1" data-why="Quantas vezes o time pode ler o resultado; menos olhadas pedem menos anunciantes." value="16"><code>looks = 5</code></li><li tabindex="-1" data-why="Dispersão da margem de 28 dias por anunciante, medida no histórico antes do teste." value="18"><code>deviation = 47.0</code></li><li tabindex="-1" data-why="Ligação entre a margem passada e a margem de 28 dias, medida no mesmo histórico." value="20"><code>correlation = 0.65</code></li><li tabindex="-1" data-why="Anunciantes que entram no teste em um dia normal." value="22"><code>daily_traffic = 1500</code></li><li tabindex="-1" data-why="Dias até um anunciante ficar completo: 14 com a oferta e 14 depois dela." value="24"><code>follow_up_days = 28</code></li><li tabindex="-1" data-why="Trocar esta palavra sorteia todos de novo; cada teste novo precisa de uma palavra nova." value="26"><code>salt = &quot;discount-2026-12&quot;</code></li></ol></details><details><summary>src/promotion/plan.py</summary><ol class="code"><li tabindex="-1" data-why="Permite que as anotações citem tipos definidos mais abaixo no arquivo." value="13"><code>from __future__ import annotations</code></li><li tabindex="-1" data-why="A impressão digital é um hash padrão." value="16"><code>import hashlib</code></li><li tabindex="-1" data-why="Arredondar para cima e tirar raiz quadrada." value="19"><code>import math</code></li><li tabindex="-1" data-why="TOML é legível para pessoas e já vem com o Python." value="22"><code>import tomllib</code></li><li tabindex="-1" data-why="Dataclasses não conferem nada sozinhas; quem confere é o __post_init__." value="25"><code>from dataclasses import dataclass</code></li><li tabindex="-1" data-why="Os limites custam o bastante para calcular uma vez só por plano." value="28"><code>from functools import cached_property</code></li><li tabindex="-1" data-why="Caminhos funcionam igual em todos os sistemas." value="31"><code>from pathlib import Path</code></li><li tabindex="-1" data-why="O erro que este módulo levanta." value="34"><code>from promotion.errors import PlanError</code></li><li tabindex="-1" data-why="As duas funções que transformam olhadas em limites e tamanho." value="37"><code>from promotion.sequential import drift_for, limits</code></li><li tabindex="-1" data-why="Congelado: ninguém muda a trave depois de ver o placar." value="41"><code>@dataclass(frozen=True)</code></li><li tabindex="-1" data-why="Congelado: ninguém muda a trave depois de ver o placar." value="42"><code>class Plan:</code></li><li tabindex="-1" data-why="Descontos a comparar, com 0.0 como controle." value="46"><code>    arms: tuple[float, ...]</code></li><li tabindex="-1" data-why="Risco total de um veredito errado." value="48"><code>    alpha: float</code></li><li tabindex="-1" data-why="Chance de provar um desconto que ganha target_effect." value="50"><code>    power: float</code></li><li tabindex="-1" data-why="Margem por anunciante que um desconto precisa superar." value="52"><code>    minimum_effect: float</code></li><li tabindex="-1" data-why="O ganho que o teste precisa conseguir enxergar." value="54"><code>    target_effect: float</code></li><li tabindex="-1" data-why="Número de vezes que o resultado pode ser lido." value="56"><code>    looks: int</code></li><li tabindex="-1" data-why="Desvio-padrão da métrica no histórico." value="58"><code>    deviation: float</code></li><li tabindex="-1" data-why="Correlação da métrica com a margem passada no histórico." value="60"><code>    correlation: float</code></li><li tabindex="-1" data-why="Anunciantes que entram por dia." value="62"><code>    daily_traffic: int</code></li><li tabindex="-1" data-why="Dias até um anunciante ficar completo." value="64"><code>    follow_up_days: int</code></li><li tabindex="-1" data-why="Palavra-semente do sorteio." value="66"><code>    salt: str</code></li><li tabindex="-1" data-why="Hash do arquivo; vazio quando o plano foi criado no código." value="68"><code>    fingerprint: str = &quot;&quot;</code></li><li tabindex="-1" data-why="Um plano ruim precisa falhar agora, não depois de dois meses de descontos." value="71"><code>    def __post_init__(self) -&gt; None:</code></li><li tabindex="-1" data-why="Cada regra traz as palavras que o leitor vai ver." value="74"><code>        rules = {</code></li><li tabindex="-1" data-why="Toda comparação é feita contra o preço cheio." value="76"><code>            &quot;arms need 0.0 as control and at least one discount&quot;: 0.0 in self.arms and len(self.arms) &gt; 1,</code></li><li tabindex="-1" data-why="Um braço repetido seria comparado com ele mesmo." value="78"><code>            &quot;arms must differ and lie between 0 and 1&quot;: len(set(self.arms)) == len(self.arms)</code></li><li tabindex="-1" data-why="Um desconto de 100% não tem receita; acima disso, a loja paga o cliente." value="80"><code>            and all(0 &lt;= arm &lt; 1 for arm in self.arms),</code></li><li tabindex="-1" data-why="Fora destas faixas, as fórmulas não têm sentido." value="82"><code>            &quot;alpha and power must lie between 0 and 1&quot;: 0 &lt; self.alpha &lt; 1 and self.alpha &lt; self.power &lt; 1,</code></li><li tabindex="-1" data-why="Sem distância entre os dois, a amostra seria infinita." value="84"><code>            &quot;target_effect must be larger than minimum_effect&quot;: self.target_effect &gt; self.minimum_effect,</code></li><li tabindex="-1" data-why="Sem olhada não há resultado." value="86"><code>            &quot;looks must be 1 or more&quot;: self.looks &gt;= 1,</code></li><li tabindex="-1" data-why="Dispersão zero prometeria um teste sem anunciantes." value="88"><code>            &quot;deviation must be positive&quot;: self.deviation &gt; 0,</code></li><li tabindex="-1" data-why="Uma ligação perfeita não existe e eliminaria todo o ruído." value="90"><code>            &quot;correlation must lie between -1 and 1&quot;: -1 &lt; self.correlation &lt; 1,</code></li><li tabindex="-1" data-why="Sem tráfego o teste nunca termina." value="92"><code>            &quot;daily_traffic must be positive&quot;: self.daily_traffic &gt; 0,</code></li><li tabindex="-1" data-why="Tempo de espera negativo é erro de digitação." value="94"><code>            &quot;follow_up_days must not be negative&quot;: self.follow_up_days &gt;= 0,</code></li><li tabindex="-1" data-why="Junta todas as regras quebradas, para o autor corrigir de uma vez." value="97"><code>        broken = [words for words, holds in rules.items() if not holds]</code></li><li tabindex="-1" data-why="Uma regra quebrada já basta para parar." value="99"><code>        if broken:</code></li><li tabindex="-1" data-why="Junta as mensagens em uma linha." value="101"><code>            raise PlanError(&quot;; &quot;.join(broken))</code></li><li tabindex="-1" data-why="O controle não é candidato." value="104"><code>    @property</code></li><li tabindex="-1" data-why="O controle não é candidato." value="105"><code>    def discounts(self) -&gt; tuple[float, ...]:</code></li><li tabindex="-1" data-why="O menor desconto vem primeiro, porque ele vence o empate." value="108"><code>        return tuple(sorted(arm for arm in self.arms if arm &gt; 0))</code></li><li tabindex="-1" data-why="As olhadas são igualmente espaçadas em anunciantes, não em dias." value="111"><code>    @property</code></li><li tabindex="-1" data-why="As olhadas são igualmente espaçadas em anunciantes, não em dias." value="112"><code>    def fractions(self) -&gt; tuple[float, ...]:</code></li><li tabindex="-1" data-why="A última olhada sempre vê tudo." value="115"><code>        return tuple((k + 1) / self.looks for k in range(self.looks))</code></li><li tabindex="-1" data-why="Três descontos são três chances de se enganar." value="118"><code>    @property</code></li><li tabindex="-1" data-why="Três descontos são três chances de se enganar." value="119"><code>    def alpha_per_arm(self) -&gt; float:</code></li><li tabindex="-1" data-why="Dividir é simples e vale para qualquer relação entre os braços." value="122"><code>        return self.alpha / len(self.discounts)</code></li><li tabindex="-1" data-why="Os limites são a regra de parada, então pertencem ao plano." value="125"><code>    @cached_property</code></li><li tabindex="-1" data-why="Os limites são a regra de parada, então pertencem ao plano." value="126"><code>    def critical(self) -&gt; tuple[float, ...]:</code></li><li tabindex="-1" data-why="Calculado só a partir do plano, antes de qualquer dado." value="129"><code>        return tuple(limits(self.fractions, self.alpha_per_arm))</code></li><li tabindex="-1" data-why="A distância que a verdade precisa ter do limiar, em erros-padrão no final." value="132"><code>    @cached_property</code></li><li tabindex="-1" data-why="A distância que a verdade precisa ter do limiar, em erros-padrão no final." value="133"><code>    def drift(self) -&gt; float:</code></li><li tabindex="-1" data-why="Isto já inclui o preço de olhar mais de uma vez." value="136"><code>        return drift_for(self.power, self.critical, self.fractions)</code></li><li tabindex="-1" data-why="Conhecer o passado de cada anunciante elimina parte do ruído." value="139"><code>    @property</code></li><li tabindex="-1" data-why="Conhecer o passado de cada anunciante elimina parte do ruído." value="140"><code>    def noise(self) -&gt; float:</code></li><li tabindex="-1" data-why="A parte explicada pelo passado é a correlação ao quadrado." value="143"><code>        return self.deviation * math.sqrt(1 - self.correlation**2)</code></li><li tabindex="-1" data-why="O tamanho vem da pergunta; nunca é um número redondo de que alguém gostou." value="146"><code>    @property</code></li><li tabindex="-1" data-why="O tamanho vem da pergunta; nunca é um número redondo de que alguém gostou." value="147"><code>    def per_arm(self) -&gt; int:</code></li><li tabindex="-1" data-why="O teste precisa separar o alvo do mínimo, não do zero." value="150"><code>        distance = self.target_effect - self.minimum_effect</code></li><li tabindex="-1" data-why="Dois braços somam seus ruídos, e daí vem o fator dois." value="152"><code>        return math.ceil(2 * (self.drift * self.noise / distance) ** 2)</code></li><li tabindex="-1" data-why="O teste inteiro, com o controle." value="155"><code>    @property</code></li><li tabindex="-1" data-why="O teste inteiro, com o controle." value="156"><code>    def total(self) -&gt; int:</code></li><li tabindex="-1" data-why="Braços iguais mantêm o sorteio simples." value="159"><code>        return self.per_arm * len(self.arms)</code></li><li tabindex="-1" data-why="A pergunta de um diretor com um número fixo de pessoas." value="162"><code>    def detectable(self, per_arm: int) -&gt; float:</code></li><li tabindex="-1" data-why="A fórmula do tamanho da amostra, resolvida para o efeito." value="165"><code>        return self.minimum_effect + self.drift * self.noise * math.sqrt(2 / per_arm)</code></li><li tabindex="-1" data-why="O calendário inclui a espera pelo último anunciante." value="168"><code>    @property</code></li><li tabindex="-1" data-why="O calendário inclui a espera pelo último anunciante." value="169"><code>    def days(self) -&gt; int:</code></li><li tabindex="-1" data-why="As pessoas entram durante estes dias." value="172"><code>        entering = math.ceil(self.total / self.daily_traffic)</code></li><li tabindex="-1" data-why="Semanas inteiras dão o mesmo peso a cada dia da semana." value="174"><code>        return math.ceil(entering / 7) * 7 + self.follow_up_days</code></li><li tabindex="-1" data-why="Arquivos vêm de pessoas, então as mensagens precisam ajudar." value="178"><code>def load(path: Path) -&gt; Plan:</code></li><li tabindex="-1" data-why="Os fins de linha são igualados, ou o Windows mudaria a impressão digital." value="181"><code>    text = path.read_text(encoding=&quot;utf-8&quot;).replace(&quot;\r\n&quot;, &quot;\n&quot;)</code></li><li tabindex="-1" data-why="Um arquivo quebrado e uma chave errada recebem o mesmo erro com nome." value="183"><code>    try:</code></li><li tabindex="-1" data-why="O leitor conhece números, listas e textos." value="185"><code>        fields = tomllib.loads(text)</code></li><li tabindex="-1" data-why="Uma tupla não pode ser alterada depois de carregada." value="187"><code>        arms = tuple(float(arm) for arm in fields.pop(&quot;arms&quot;))</code></li><li tabindex="-1" data-why="Doze sinais bastam para comparar a olho." value="189"><code>        return Plan(arms=arms, fingerprint=hashlib.sha256(text.encode()).hexdigest()[:12], **fields)</code></li><li tabindex="-1" data-why="Chaves ausentes, chaves desconhecidas e sintaxe quebrada caem aqui." value="191"><code>    except (KeyError, TypeError, tomllib.TOMLDecodeError) as problem:</code></li><li tabindex="-1" data-why="Guarda a causa para quem for depurar." value="193"><code>        raise PlanError(f&quot;{path.name} is not a valid plan: {problem}&quot;) from problem</code></li></ol></details><details><summary>src/promotion/decide.py</summary><ol class="code"><li tabindex="-1" data-why="Permite que as anotações citem tipos definidos mais abaixo no arquivo." value="13"><code>from __future__ import annotations</code></li><li tabindex="-1" data-why="Dataclasses dão nome às partes da resposta." value="16"><code>from dataclasses import dataclass</code></li><li tabindex="-1" data-why="Nomes em vez de palavras soltas evitam erros de digitação." value="19"><code>from enum import StrEnum</code></li><li tabindex="-1" data-why="A porta de entrada e as linhas conferidas." value="22"><code>from promotion.data import Observations, check_balance</code></li><li tabindex="-1" data-why="Uma recusa com nome para um teste com poucas linhas." value="25"><code>from promotion.errors import DataError</code></li><li tabindex="-1" data-why="Os dois passos da estimativa." value="28"><code>from promotion.estimate import Effect, adjust, compare</code></li><li tabindex="-1" data-why="O tipo das colunas numéricas." value="31"><code>from promotion.market import Floats</code></li><li tabindex="-1" data-why="As regras fixadas antes do início." value="34"><code>from promotion.plan import Plan</code></li><li tabindex="-1" data-why="Três respostas por desconto: &quot;não provado&quot; é diferente de &quot;provado inútil&quot;." value="38"><code>class Verdict(StrEnum):</code></li><li tabindex="-1" data-why="O intervalo inteiro está acima do efeito mínimo." value="42"><code>    WORTH = &quot;worth it&quot;</code></li><li tabindex="-1" data-why="O intervalo inteiro está abaixo do efeito mínimo." value="44"><code>    NOT_WORTH = &quot;not worth it&quot;</code></li><li tabindex="-1" data-why="O intervalo contém o efeito mínimo." value="46"><code>    OPEN = &quot;still open&quot;</code></li><li tabindex="-1" data-why="O que o negócio faz em seguida." value="50"><code>class Action(StrEnum):</code></li><li tabindex="-1" data-why="Não leia mais nada até a próxima olhada planejada." value="54"><code>    CONTINUE = &quot;continue the test&quot;</code></li><li tabindex="-1" data-why="Um desconto está provado." value="56"><code>    LAUNCH = &quot;launch&quot;</code></li><li tabindex="-1" data-why="Nenhum desconto está provado, então nada muda." value="58"><code>    KEEP = &quot;keep full price&quot;</code></li><li tabindex="-1" data-why="Uma linha do relatório." value="62"><code>@dataclass(frozen=True)</code></li><li tabindex="-1" data-why="Uma linha do relatório." value="63"><code>class Arm:</code></li><li tabindex="-1" data-why="O desconto como fração do preço de tabela." value="67"><code>    discount: float</code></li><li tabindex="-1" data-why="Diferença na margem de 28 dias por anunciante." value="69"><code>    effect: Effect</code></li><li tabindex="-1" data-why="Ponta de baixo do intervalo nesta olhada." value="71"><code>    low: float</code></li><li tabindex="-1" data-why="Ponta de cima do intervalo nesta olhada." value="73"><code>    high: float</code></li><li tabindex="-1" data-why="O que o intervalo significa segundo o plano." value="75"><code>    verdict: Verdict</code></li><li tabindex="-1" data-why="A resposta inteira, pronta para imprimir ou guardar." value="79"><code>@dataclass(frozen=True)</code></li><li tabindex="-1" data-why="A resposta inteira, pronta para imprimir ou guardar." value="80"><code>class Decision:</code></li><li tabindex="-1" data-why="O que fazer." value="84"><code>    action: Action</code></li><li tabindex="-1" data-why="O desconto a usar daqui em diante; 0.0 é o preço cheio." value="86"><code>    discount: float</code></li><li tabindex="-1" data-why="Número da olhada que deu a resposta." value="88"><code>    look: int</code></li><li tabindex="-1" data-why="Anunciantes que foram lidos." value="90"><code>    read: int</code></li><li tabindex="-1" data-why="Probabilidade da divisão entre os braços." value="92"><code>    split: float</code></li><li tabindex="-1" data-why="Um resultado por desconto, do menor para o maior." value="94"><code>    arms: tuple[Arm, ...]</code></li><li tabindex="-1" data-why="A regra compara o intervalo com o menor ganho útil, não com zero." value="98"><code>def judge(low: float, high: float, minimum: float) -&gt; Verdict:</code></li><li tabindex="-1" data-why="Até o pior efeito plausível se paga." value="101"><code>    if low &gt; minimum:</code></li><li tabindex="-1" data-why="Provado pela estatística e grande o bastante para importar." value="103"><code>        return Verdict.WORTH</code></li><li tabindex="-1" data-why="Nem o melhor efeito plausível se paga." value="105"><code>    if high &lt; minimum:</code></li><li tabindex="-1" data-why="Isto também é conhecimento: o desconto pode ser encerrado." value="107"><code>        return Verdict.NOT_WORTH</code></li><li tabindex="-1" data-why="Os dois ainda são possíveis." value="109"><code>    return Verdict.OPEN</code></li><li tabindex="-1" data-why="Vários descontos podem valer a pena, e a melhor estimativa entre eles pode ser sorte." value="113"><code>def choose(proven: list[float], adjusted: dict[float, Floats], critical: float) -&gt; float:</code></li><li tabindex="-1" data-why="Começa pelo desconto que abre mão de menos." value="116"><code>    best = proven[0]</code></li><li tabindex="-1" data-why="Descontos maiores precisam merecer o lugar." value="118"><code>    for rival in proven[1:]:</code></li><li tabindex="-1" data-why="Uma comparação direta; dois intervalos separados não respondem isto." value="120"><code>        low, _ = compare(adjusted[rival], adjusted[best]).interval(critical)</code></li><li tabindex="-1" data-why="Só uma vantagem provada justifica um desconto maior." value="122"><code>        if low &gt; 0:</code></li><li tabindex="-1" data-why="O rival passa a ser o que precisa ser batido." value="124"><code>            best = rival</code></li><li tabindex="-1" data-why="Um único desconto vai para a loja." value="126"><code>    return best</code></li><li tabindex="-1" data-why="Uma olhada nos dados, com o limite que pertence a ela." value="130"><code>def read_look(plan: Plan, seen: Observations, look: int) -&gt; Decision:</code></li><li tabindex="-1" data-why="Uma divisão quebrada para tudo antes de calcular qualquer efeito." value="133"><code>    split = check_balance(seen.arm, plan.arms)</code></li><li tabindex="-1" data-why="Primeiro o controle, depois os descontos do menor para o maior." value="135"><code>    order = (0.0, *plan.discounts)</code></li><li tabindex="-1" data-why="O passado elimina parte do ruído em todos os braços de uma vez." value="137"><code>    adjusted = dict(zip(order, adjust([seen.of(arm) for arm in order]), strict=True))</code></li><li tabindex="-1" data-why="As primeiras olhadas exigem evidência muito mais forte que a última." value="139"><code>    critical = plan.critical[look - 1]</code></li><li tabindex="-1" data-why="Os resultados se acumulam aqui." value="141"><code>    arms: list[Arm] = []</code></li><li tabindex="-1" data-why="Cada desconto é comparado com o preço cheio." value="143"><code>    for discount in plan.discounts:</code></li><li tabindex="-1" data-why="Positivo significa que o desconto ganha mais margem." value="145"><code>        effect = compare(adjusted[discount], adjusted[0.0])</code></li><li tabindex="-1" data-why="Este intervalo vale para todas as olhadas juntas." value="147"><code>        low, high = effect.interval(critical)</code></li><li tabindex="-1" data-why="O veredito depende só do intervalo." value="149"><code>        arms.append(Arm(discount, effect, low, high, judge(low, high, plan.minimum_effect)))</code></li><li tabindex="-1" data-why="Os descontos que passaram." value="151"><code>    proven = [arm.discount for arm in arms if arm.verdict is Verdict.WORTH]</code></li><li tabindex="-1" data-why="Uma pergunta em aberto e uma olhada restante querem dizer: espere." value="153"><code>    waiting = look &lt; plan.looks and any(arm.verdict is Verdict.OPEN for arm in arms)</code></li><li tabindex="-1" data-why="A ordem dos testes é a regra: esperar, lançar ou não mudar nada." value="155"><code>    action = Action.CONTINUE if waiting else Action.LAUNCH if proven else Action.KEEP</code></li><li tabindex="-1" data-why="O preço cheio fica até um desconto merecer a mudança." value="157"><code>    discount = choose(proven, adjusted, critical) if action is Action.LAUNCH else 0.0</code></li><li tabindex="-1" data-why="Tudo de que o relatório precisa." value="159"><code>    return Decision(action, discount, look, len(seen.arm), split, tuple(arms))</code></li><li tabindex="-1" data-why="O laço que um dashboard deveria rodar em vez de mostrar um p-valor ao vivo." value="163"><code>def run(plan: Plan, observations: Observations) -&gt; Decision:</code></li><li tabindex="-1" data-why="Linhas depois do tamanho planejado são ignoradas: somar gente até dar certo também é espiar." value="166"><code>    sizes = [round(plan.total * fraction) for fraction in plan.fractions]</code></li><li tabindex="-1" data-why="Só podem ser abertas as olhadas que já têm todos os seus anunciantes." value="168"><code>    ready = [(look, size) for look, size in enumerate(sizes, start=1) if size &lt;= len(observations.arm)]</code></li><li tabindex="-1" data-why="Antes da primeira olhada não há nada para ler." value="170"><code>    if not ready:</code></li><li tabindex="-1" data-why="Diz ao time quando voltar." value="172"><code>        raise DataError(f&quot;the first look needs {sizes[0]} complete advertisers, there are {len(observations.arm)}&quot;)</code></li><li tabindex="-1" data-why="Olhadas em ordem de tempo." value="174"><code>    for look, size in ready:</code></li><li tabindex="-1" data-why="Cada olhada vê todos os que estão completos até ali." value="176"><code>        decision = read_look(plan, observations.first(size), look)</code></li><li tabindex="-1" data-why="Uma resposta final encerra o teste e poupa os anunciantes restantes." value="178"><code>        if decision.action is not Action.CONTINUE:</code></li><li tabindex="-1" data-why="As olhadas seguintes nunca são abertas." value="180"><code>            break</code></li><li tabindex="-1" data-why="A resposta final, ou o estado na última olhada possível." value="182"><code>    return decision</code></li></ol></details><details><summary>src/promotion/estimate.py</summary><ol class="code"><li tabindex="-1" data-why="Permite sintaxe moderna nas anotações em todas as versões suportadas." value="11"><code>from __future__ import annotations</code></li><li tabindex="-1" data-why="Raiz quadrada para o erro-padrão." value="14"><code>import math</code></li><li tabindex="-1" data-why="Sequence aceita qualquer lista ordenada de probabilidades." value="17"><code>from collections.abc import Sequence</code></li><li tabindex="-1" data-why="NamedTuple mantém o resultado leve." value="20"><code>from typing import NamedTuple</code></li><li tabindex="-1" data-why="Médias e variâncias." value="23"><code>import numpy as np</code></li><li tabindex="-1" data-why="Uma recusa com nome em vez de um &quot;not a number&quot; silencioso." value="26"><code>from promotion.errors import DataError</code></li><li tabindex="-1" data-why="O tipo das colunas numéricas." value="29"><code>from promotion.market import Floats</code></li><li tabindex="-1" data-why="A estimativa nunca viaja sem o seu erro." value="33"><code>class Effect(NamedTuple):</code></li><li tabindex="-1" data-why="Melhor estimativa, em dinheiro por anunciante." value="37"><code>    difference: float</code></li><li tabindex="-1" data-why="Erro-padrão dessa estimativa." value="39"><code>    error: float</code></li><li tabindex="-1" data-why="A largura depende do plano, então o valor crítico vem de fora." value="42"><code>    def interval(self, critical: float) -&gt; tuple[float, float]:</code></li><li tabindex="-1" data-why="A mesma distância dos dois lados." value="45"><code>        return self.difference - critical * self.error, self.difference + critical * self.error</code></li><li tabindex="-1" data-why="As variâncias podem diferir, porque um desconto muda a dispersão além da média." value="49"><code>def compare(treated: Floats, control: Floats) -&gt; Effect:</code></li><li tabindex="-1" data-why="Com uma linha só não há dispersão para medir." value="52"><code>    if min(len(treated), len(control)) &lt; 2:</code></li><li tabindex="-1" data-why="Recusa em vez de devolver &quot;not a number&quot;." value="54"><code>        raise DataError(&quot;each arm needs at least two advertisers&quot;)</code></li><li tabindex="-1" data-why="ddof=1 corrige o fato de a média ser estimada com as mesmas linhas." value="56"><code>    variance = treated.var(ddof=1) / len(treated) + control.var(ddof=1) / len(control)</code></li><li tabindex="-1" data-why="Tratado menos controle em todo este projeto." value="58"><code>    return Effect(float(treated.mean() - control.mean()), math.sqrt(variance))</code></li><li tabindex="-1" data-why="CUPED: experimentos controlados que usam dados anteriores ao experimento." value="62"><code>def adjust(groups: list[tuple[Floats, Floats]]) -&gt; list[Floats]:</code></li><li tabindex="-1" data-why="Dispersão do passado dentro dos braços, nunca entre eles." value="69"><code>    spread = sum(float(np.sum((before - before.mean()) ** 2)) for _, before in groups)</code></li><li tabindex="-1" data-why="Um passado sem variação não explica nada." value="71"><code>    if spread == 0:</code></li><li tabindex="-1" data-why="Devolve os valores intactos." value="73"><code>        return [value for value, _ in groups]</code></li><li tabindex="-1" data-why="Como o valor e o passado variam juntos dentro dos braços." value="75"><code>    shared = sum(float(np.sum((value - value.mean()) * (before - before.mean()))) for value, before in groups)</code></li><li tabindex="-1" data-why="Uma inclinação para todos os braços, para nenhum ter vantagem própria." value="77"><code>    slope = shared / spread</code></li><li tabindex="-1" data-why="A média comum mantém os valores ajustados na escala original." value="79"><code>    centre = float(np.mean(np.concatenate([before for _, before in groups])))</code></li><li tabindex="-1" data-why="Anunciantes com passado forte são rebaixados; os outros sobem." value="81"><code>    return [value - slope * (before - centre) for value, before in groups]</code></li><li tabindex="-1" data-why="Muitos segmentos são muitas chances de achar um vencedor que não existe." value="85"><code>def holm(probabilities: Sequence[float], alpha: float = 0.05) -&gt; list[bool]:</code></li><li tabindex="-1" data-why="O achado mais forte é julgado primeiro." value="88"><code>    order = sorted(range(len(probabilities)), key=lambda index: probabilities[index])</code></li><li tabindex="-1" data-why="No início nada está provado." value="90"><code>    proven = [False] * len(probabilities)</code></li><li tabindex="-1" data-why="Anda do mais forte para o mais fraco." value="92"><code>    for rank, index in enumerate(order):</code></li><li tabindex="-1" data-why="O limite afrouxa à medida que restam menos candidatos." value="94"><code>        if probabilities[index] &gt; alpha / (len(probabilities) - rank):</code></li><li tabindex="-1" data-why="A primeira falha interrompe a caminhada, ou achados fracos entrariam junto." value="96"><code>            break</code></li><li tabindex="-1" data-why="Este sobreviveu." value="98"><code>        proven[index] = True</code></li><li tabindex="-1" data-why="A mesma ordem da entrada." value="100"><code>    return proven</code></li></ol></details><details><summary>src/promotion/sequential.py</summary><ol class="code"><li tabindex="-1" data-why="Permite que as anotações citem tipos definidos mais abaixo no arquivo." value="16"><code>from __future__ import annotations</code></li><li tabindex="-1" data-why="Logaritmos e raízes quadradas para números isolados." value="19"><code>import math</code></li><li tabindex="-1" data-why="Sequence aceita listas e tuplas de olhadas." value="22"><code>from collections.abc import Sequence</code></li><li tabindex="-1" data-why="partial fixa alguns argumentos de uma função, para o buscador de raízes ver só um." value="25"><code>from functools import partial</code></li><li tabindex="-1" data-why="Arrays guardam a densidade do passeio." value="28"><code>import numpy as np</code></li><li tabindex="-1" data-why="Acha o ponto em que uma função vale zero, dentro de um intervalo conhecido." value="31"><code>from scipy.optimize import brentq</code></li><li tabindex="-1" data-why="Densidade normal (pdf), área à esquerda (cdf) e à direita (sf), e a inversa dela (isf)." value="34"><code>from scipy.stats import norm</code></li><li tabindex="-1" data-why="O tipo de array é o mesmo do mercado." value="37"><code>from promotion.market import Floats</code></li><li tabindex="-1" data-why="Pontos da integral por olhada; os limites publicados são reproduzidos com três casas." value="40"><code>NODES, WEIGHTS = np.polynomial.legendre.leggauss(96)</code></li><li tabindex="-1" data-why="O estado do passeio entre duas olhadas: lugares e a probabilidade de cada um." value="44"><code>type Walk = tuple[Floats, Floats]</code></li><li tabindex="-1" data-why="Antes da primeira olhada toda a evidência está no zero, com probabilidade um." value="46"><code>START: Walk = (np.zeros(1), np.ones(1))</code></li><li tabindex="-1" data-why="Uma olhada pergunta quanta probabilidade sai por cada lado." value="50"><code>def _leaving(walk: Walk, edge: float, gap: float, drift: float) -&gt; tuple[float, float]:</code></li><li tabindex="-1" data-why="Onde o passeio está agora, e com que peso." value="53"><code>    places, mass = walk</code></li><li tabindex="-1" data-why="Entre olhadas o passeio anda, em média, o valor da deriva." value="55"><code>    centre = places + drift * gap</code></li><li tabindex="-1" data-why="O ruído cresce com a raiz quadrada da informação nova." value="57"><code>    scale = math.sqrt(gap)</code></li><li tabindex="-1" data-why="Probabilidade acima da borda superior, a partir de cada lugar." value="59"><code>    above = float(mass @ norm.sf((edge - centre) / scale))</code></li><li tabindex="-1" data-why="Probabilidade abaixo da borda inferior, a partir de cada lugar." value="61"><code>    below = float(mass @ norm.cdf((-edge - centre) / scale))</code></li><li tabindex="-1" data-why="Quem chama decide se os dois lados contam." value="63"><code>    return above, below</code></li><li tabindex="-1" data-why="Os caminhos que não saíram seguem para a próxima olhada." value="67"><code>def _staying(walk: Walk, edge: float, gap: float, drift: float) -&gt; Walk:</code></li><li tabindex="-1" data-why="Onde o passeio estava, e com que peso." value="70"><code>    places, mass = walk</code></li><li tabindex="-1" data-why="Novos lugares cobrem a zona aberta; Gauss-Legendre escolhe os melhores pontos para uma integral." value="72"><code>    fresh = edge * NODES</code></li><li tabindex="-1" data-why="Ruído somado desde a última olhada." value="74"><code>    scale = math.sqrt(gap)</code></li><li tabindex="-1" data-why="Todo lugar novo é alcançado a partir de todo lugar antigo." value="76"><code>    steps = norm.pdf((fresh[:, None] - places - drift * gap) / scale) / scale</code></li><li tabindex="-1" data-why="Peso de cada lugar novo: peso da integração vezes a densidade." value="78"><code>    return fresh, edge * WEIGHTS * (steps @ mass)</code></li><li tabindex="-1" data-why="As olhadas são frações da informação planejada, então a unidade não importa." value="82"><code>def _gaps(fractions: Sequence[float]) -&gt; list[float]:</code></li><li tabindex="-1" data-why="O primeiro passo parte de informação zero." value="85"><code>    gaps = [float(b - a) for a, b in zip([0.0, *fractions], fractions, strict=False)]</code></li><li tabindex="-1" data-why="Uma olhada sem dados novos dividiria por zero logo abaixo." value="87"><code>    if not gaps or min(gaps) &lt;= 0 or fractions[-1] &gt; 1 + 1e-9:</code></li><li tabindex="-1" data-why="Diz como é uma lista válida." value="89"><code>        raise ValueError(&quot;looks must grow and end at or before 1.0&quot;)</code></li><li tabindex="-1" data-why="Um passo por olhada." value="91"><code>    return gaps</code></li><li tabindex="-1" data-why="A pergunta central do projeto: com que frequência o acaso cruza a linha?" value="95"><code>def crossing(limits: Sequence[float], fractions: Sequence[float], drift: float = 0.0) -&gt; tuple[Floats, Floats]:</code></li><li tabindex="-1" data-why="Toda a probabilidade começa com evidência zero." value="98"><code>    walk = START</code></li><li tabindex="-1" data-why="Probabilidades por olhada, primeiro o lado de cima." value="100"><code>    above, below = [], []</code></li><li tabindex="-1" data-why="Percorre as olhadas em ordem de tempo." value="102"><code>    for limit, fraction, gap in zip(limits, fractions, _gaps(fractions), strict=True):</code></li><li tabindex="-1" data-why="O passeio vive na escala da soma, então o limite z muda de escala." value="104"><code>        edge = limit * math.sqrt(fraction)</code></li><li tabindex="-1" data-why="O que sai agora é contado uma vez, no primeiro cruzamento." value="106"><code>        up, down = _leaving(walk, edge, gap, drift)</code></li><li tabindex="-1" data-why="Guarda o lado de cima: uma vitória." value="108"><code>        above.append(up)</code></li><li tabindex="-1" data-why="Guarda o lado de baixo: uma derrota." value="110"><code>        below.append(down)</code></li><li tabindex="-1" data-why="Só os caminhos que ficaram dentro continuam." value="112"><code>        walk = _staying(walk, edge, gap, drift)</code></li><li tabindex="-1" data-why="Arrays, para quem chama poder somar ou acumular." value="114"><code>    return np.array(above), np.array(below)</code></li><li tabindex="-1" data-why="O que acontece com um time que usa 1,96 toda vez que abre o dashboard." value="118"><code>def false_alarm(looks: int, alpha: float = 0.05) -&gt; float:</code></li><li tabindex="-1" data-why="Olhadas a distâncias iguais, o hábito comum." value="121"><code>    fractions = [(k + 1) / looks for k in range(looks)]</code></li><li tabindex="-1" data-why="O limite que só está certo para uma olhada." value="123"><code>    limits = [float(norm.isf(alpha / 2))] * looks</code></li><li tabindex="-1" data-why="Qualquer cruzamento, de qualquer lado, em qualquer olhada, é alarme falso." value="125"><code>    return float(sum(map(np.sum, crossing(limits, fractions))))</code></li><li tabindex="-1" data-why="A função de gasto diz quanto erro pode ter sido usado até cada momento." value="129"><code>def spent(fraction: float, alpha: float) -&gt; float:</code></li><li tabindex="-1" data-why="Metade do erro é de cada lado: vitórias e derrotas." value="132"><code>    side = alpha / 2</code></li><li tabindex="-1" data-why="A versão de Lan e DeMets da regra de O&#x27;Brien-Fleming, para um lado." value="134"><code>    one_side = 2 * norm.sf(norm.isf(side / 2) / math.sqrt(min(fraction, 1.0)))</code></li><li tabindex="-1" data-why="Os dois lados juntos, como nas tabelas publicadas." value="136"><code>    return float(2 * one_side)</code></li><li tabindex="-1" data-why="A busca por um limite precisa saber quão longe um palpite está." value="140"><code>def _excess(walk: Walk, root: float, gap: float, budget: float, limit: float) -&gt; float:</code></li><li tabindex="-1" data-why="Os dois lados contam, porque o teste é bilateral." value="143"><code>    return sum(_leaving(walk, limit * root, gap, 0.0)) - budget</code></li><li tabindex="-1" data-why="Os limites vêm só do plano; os dados não podem influenciá-los." value="147"><code>def limits(fractions: Sequence[float], alpha: float) -&gt; list[float]:</code></li><li tabindex="-1" data-why="Toda a probabilidade começa com evidência zero." value="150"><code>    walk = START</code></li><li tabindex="-1" data-why="Os limites achados até aqui." value="152"><code>    found: list[float] = []</code></li><li tabindex="-1" data-why="Erro gasto até a olhada anterior." value="154"><code>    used = 0.0</code></li><li tabindex="-1" data-why="Cada limite depende só das olhadas anteriores." value="156"><code>    for fraction, gap in zip(fractions, _gaps(fractions), strict=True):</code></li><li tabindex="-1" data-why="O erro que pode ser gasto nesta olhada." value="158"><code>        budget = spent(fraction, alpha) - used</code></li><li tabindex="-1" data-why="Da escala z para a escala do passeio." value="160"><code>        root = math.sqrt(fraction)</code></li><li tabindex="-1" data-why="A função cujo zero é o limite; os valores desta olhada são fixados com partial." value="162"><code>        excess = partial(_excess, walk, root, gap, budget)</code></li><li tabindex="-1" data-why="Limites entre 0,5 e 38 cobrem qualquer plano; além de 38 a cauda normal é zero." value="164"><code>        limit = float(brentq(excess, 0.5, 38.0, xtol=1e-9))</code></li><li tabindex="-1" data-why="Guarda para quem chamou." value="166"><code>        found.append(limit)</code></li><li tabindex="-1" data-why="Os caminhos de dentro seguem." value="168"><code>        walk = _staying(walk, limit * root, gap, 0.0)</code></li><li tabindex="-1" data-why="A função de gasto já guarda o total acumulado." value="170"><code>        used += budget</code></li><li tabindex="-1" data-why="Um limite por olhada." value="172"><code>    return found</code></li><li tabindex="-1" data-why="Olhar muitas vezes custa anunciantes; isto diz quantos." value="176"><code>def drift_for(power: float, limits_: Sequence[float], fractions: Sequence[float]) -&gt; float:</code></li><li tabindex="-1" data-why="A chance de vencer cresce com a deriva, então há uma única solução." value="180"><code>    def missing(drift: float) -&gt; float:</code></li><li tabindex="-1" data-why="Só o lado de cima é vitória." value="183"><code>        return float(np.sum(crossing(limits_, fractions, drift)[0])) - power</code></li><li tabindex="-1" data-why="Uma deriva de 15 está muito além de qualquer plano útil." value="186"><code>    return float(brentq(missing, 0.0, 15.0, xtol=1e-9))</code></li><li tabindex="-1" data-why="A alternativa sem número fixo de olhadas." value="190"><code>def always_valid(error: float, alpha: float, expected: float) -&gt; float:</code></li><li tabindex="-1" data-why="Informação atual, medida em unidades do efeito esperado." value="196"><code>    ratio = (expected / error) ** 2</code></li><li tabindex="-1" data-why="Fronteira de mistura normal: mais larga que 1,96 erros, mas válida para sempre." value="198"><code>    return error * math.sqrt((ratio + 1) / ratio * (math.log(ratio + 1) + 2 * math.log(1 / alpha)))</code></li></ol></details></section><section id="results"><h2>Resultados</h2><div class="scroll" tabindex="0" role="group" aria-label="Um experimento, dinheiro por anunciante contra o preço cheio"><table><caption>Um experimento, dinheiro por anunciante contra o preço cheio</caption><thead><tr><th scope="col">Desconto</th><th scope="col">Gráfico de vendas, receita</th><th scope="col">Margem, estimativa</th><th scope="col">Intervalo para todas as olhadas</th><th scope="col">Margem, verdade</th><th scope="col">Veredito</th></tr></thead><tbody><tr><td>10%</td><td>+7,12</td><td>+1,35</td><td>+0,41 … +2,28</td><td>+1,70</td><td>vale a pena</td></tr><tr><td>20%</td><td>+7,82</td><td>−0,35</td><td>−1,23 … +0,53</td><td>−0,10</td><td>em aberto</td></tr><tr><td>30%</td><td>+8,24</td><td>−3,93</td><td>−4,78 … −3,08</td><td>−3,23</td><td>não vale a pena</td></tr></tbody></table></div><div class="scroll" tabindex="0" role="group" aria-label="O método, conferido contra uma verdade conhecida"><table><caption>O método, conferido contra uma verdade conhecida</caption><thead><tr><th scope="col">Pergunta</th><th scope="col">Promessa ou teoria</th><th scope="col">Medido, com erro de simulação</th></tr></thead><tbody><tr><td>Falso achado, uma olhada</td><td>5%</td><td>4,6% ± 0,21</td></tr><tr><td>Falso achado, vinte olhadas com o limite comum</td><td>24,8%</td><td>24,0% ± 0,43</td></tr><tr><td>Falso achado, vinte olhadas planejadas</td><td>5%</td><td>4,7% ± 0,21</td></tr><tr><td>Falso achado, intervalo sempre válido</td><td>no máximo 5%</td><td>1,4% ± 0,12</td></tr><tr><td>O intervalo contém a verdade, com CUPED</td><td>95%</td><td>94,8% ± 0,35</td></tr><tr><td>O intervalo contém a verdade, covariável medida tarde demais</td><td>95%</td><td>0,0% ± 0,00</td></tr><tr><td>Um desconto no ganho-alvo é provado</td><td>80%</td><td>81,8% ± 1,22</td></tr><tr><td>Algum intervalo da regra completa está errado</td><td>no máximo 5%</td><td>3,9% ± 0,61</td></tr><tr><td>Falso achado, semanas contadas como pessoas</td><td>5%</td><td>14,9% ± 0,56</td></tr><tr><td>Falso vencedor entre vinte segmentos</td><td>5%</td><td>65,0% ± 1,07</td></tr><tr><td>Falso vencedor entre vinte segmentos, Holm</td><td>no máximo 5%</td><td>4,6% ± 0,47</td></tr><tr><td>A regra lança 10%, o único desconto bom</td><td>o máximo possível</td><td>91,9% ± 0,86</td></tr><tr><td>Um teste justo é recusado pela checagem da divisão</td><td>abaixo de 0,5%</td><td>0,2% ± 0,14</td></tr></tbody></table></div></section><section id="decisions"><h2>Decisões</h2><ul class="list"><li><a href="https://github.com/sophie-pyxis/case-promotion-experiment/blob/main/docs/adr/0001-experiment-first.md">0001</a> <b>Decidir com um experimento.</b> Dados de campanha medem quem recebeu a oferta.</li><li><a href="https://github.com/sophie-pyxis/case-promotion-experiment/blob/main/docs/adr/0004-margin-over-28-days.md">0004</a> <b>Medir a margem de 28 dias.</b> A receita esconde o custo, o presente e os pedidos antecipados.</li><li><a href="https://github.com/sophie-pyxis/case-promotion-experiment/blob/main/docs/adr/0005-planned-looks.md">0005</a> <b>Planejar as olhadas e gastar o erro aos poucos.</b> Olhar à vontade transforma 5% em um quarto.</li><li><a href="https://github.com/sophie-pyxis/case-promotion-experiment/blob/main/docs/adr/0006-minimum-gain-and-ties.md">0006</a> <b>Superar um ganho mínimo, não o zero.</b> Um ganho provado ainda pode ser pequeno demais.</li><li><a href="https://github.com/sophie-pyxis/case-promotion-experiment/blob/main/docs/adr/0007-past-margin-as-covariate.md">0007</a> <b>Usar o passado, fechado antes da entrada.</b> Economiza 42% dos anunciantes.</li><li><a href="https://github.com/sophie-pyxis/case-promotion-experiment/blob/main/docs/adr/0008-small-toolbox.md">0008</a> <b>NumPy e SciPy, uma página estática.</b> Cada ferramenta a mais não tinha pergunta para responder.</li></ul></section><section id="limits"><h2>Limites</h2><ul class="list"><li>O mercado é sintético. A lição é o método; o tamanho dos efeitos é uma premissa.</li><li>A métrica cobre 28 dias. Clientes que aprendem a esperar o desconto pedem um teste mais longo, ou um grupo que nunca recebe oferta.</li><li>Os anunciantes são tratados como independentes. Se disputam os mesmos compradores, o sorteio precisa ser por mercado.</li><li>Os intervalos usam a aproximação normal. Ela foi conferida a partir de 1.000 anunciantes por braço, não para amostras minúsculas.</li><li>Parar cedo exige um veredito para cada desconto. Neste mercado o de 20% fica em aberto, então o teste costuma ir até o fim.</li><li>Depois de uma parada antecipada, a estimativa é, em média, alta demais. O intervalo continua válido; o ponto não.</li><li>Preços diferentes para clientes parecidos precisam passar pelo jurídico e pela comunicação. Este projeto não cobre isso.</li></ul></section></main>
+<footer>Um estudo de caso para mentoria, por Sophie Pyxis. Dados sintéticos ou públicos. Sem vínculo com nenhuma empresa.</footer>
+<script>// Shared behaviour of the page: motion switch, reading progress, menu and explained code.
+// Called once by docs/index.html. It changes the page and returns nothing.
+//   load -> read the motion setting -> watch scroll -> watch pointer and keys in the code
+
+// A strict block keeps names out of the global space, where the simulator lives.
+(() => {
+  // The body carries the class that stops every animation.
+  const body = document.body;
+  // The switch in the menu.
+  const motion = document.getElementById("motion");
+  // Start still when the system asks for less motion.
+  let still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // One function writes the state, so button and class never disagree.
+  const showMotion = () => {
+    // The style sheets inside the figures react to this class.
+    body.classList.toggle("still", still);
+    // Screen readers announce the state of the switch.
+    motion.setAttribute("aria-pressed", String(still));
+    // The words say what the next press does.
+    motion.textContent = still ? motion.dataset.start : motion.dataset.stop;
+  };
+  // A press flips the state.
+  motion.addEventListener("click", () => {
+    // Change the value first.
+    still = !still;
+    // Then show it.
+    showMotion();
+  });
+  // Apply the starting state.
+  showMotion();
+
+  // The bar at the top of the page.
+  const bar = document.querySelector(".progress");
+  // Menu links, paired with their sections below.
+  const links = [...document.querySelectorAll('nav a[href^="#"]')];
+  // The link to the other language.
+  const language = document.getElementById("language");
+  // Update both reading aids together.
+  const showPlace = () => {
+    // How far the page can scroll.
+    const room = document.documentElement.scrollHeight - innerHeight;
+    // A scale is cheaper to draw than a width.
+    bar.style.transform = `scaleX(${room > 0 ? scrollY / room : 0})`;
+    // The current section is the last one whose top has passed the menu.
+    const current = links.filter((link) => document.querySelector(link.hash).getBoundingClientRect().top < 140).pop();
+    // A change of language keeps the place in the text.
+    language.hash = current?.hash ?? "";
+    // Mark one link and clear the others.
+    for (const link of links) {
+      // The attribute is read by screen readers and by the style sheet.
+      if (link === current) link.setAttribute("aria-current", "true");
+      // Without this the menu would light up more and more links.
+      else link.removeAttribute("aria-current");
+    }
+  };
+  // passive tells the browser that scrolling will not be blocked.
+  addEventListener("scroll", showPlace, { passive: true });
+  // Show the right place when the page opens on an anchor.
+  showPlace();
+
+  // The panel that shows why a line exists.
+  const why = document.querySelector(".why");
+  // One function for pointer, focus and touch.
+  const explain = (event) => {
+    // The event may come from a child of the line.
+    const line = event.target.closest?.("li[data-why]");
+    // textContent keeps the text as text, never as HTML.
+    if (line) why.textContent = line.dataset.why;
+  };
+  // One set of listeners per list, not one per line, keeps long files fast.
+  for (const list of document.querySelectorAll(".code")) {
+    // The first line can be reached with the Tab key.
+    list.firstElementChild?.setAttribute("tabindex", "0");
+    // The mouse shows the reason.
+    list.addEventListener("pointerover", explain);
+    // The keyboard focus shows it too.
+    list.addEventListener("focusin", explain);
+    // A tap on a phone does the same.
+    list.addEventListener("click", explain);
+    // Arrow keys walk through the lines.
+    list.addEventListener("keydown", (event) => {
+      // Down goes to the next line, up to the one before.
+      const step = { ArrowDown: "nextElementSibling", ArrowUp: "previousElementSibling" }[event.key];
+      // The line to move to, if there is one.
+      const next = step && event.target.closest("li")?.[step];
+      // Other keys keep their normal use.
+      if (!next) return;
+      // The arrow must not scroll the page as well.
+      event.preventDefault();
+      // Moving the focus also shows the reason, through focusin.
+      next.focus();
+    });
+  }
+})();
+</script><script>// The simulator: from seven premises to a decision, a sample size and a risk.
+// Called by docs/index.html after page.js; tests/test_simulator.py calls answer() through node.
+// It returns numbers from answer(), and show() writes them on the page.
+//   sliders -> answer(premises, table) -> show() -> verdict, causes, price
+
+// The fixed premises, equal to World in src/promotion/market.py and to plan.toml.
+const FIXED = { price: 40, spread: 0.5, shape: 1, windows: 4, minimum: 0.25, followUp: 28 };
+
+// Pure on purpose: same input, same output, so Python can check it.
+function answer(p, table) {
+  // Share of the price that serving an order costs.
+  const cost = 1 - p.margin;
+  // List-price money per advertiser in one window of 14 days.
+  const volume = p.baseline * FIXED.price;
+  // Margin on orders that exist only because of the discount.
+  const extra = volume * p.lift * (1 - p.discount - cost);
+  // Discount given on orders that would have come anyway.
+  const given = -volume * p.discount;
+  // Full margin that is missing later, because the order was moved forward.
+  const borrowed = -volume * p.lift * p.borrowed * p.margin;
+  // What the discount really does.
+  const total = extra + given + borrowed;
+  // What the sales chart shows.
+  const revenue = volume * ((1 + p.lift) * (1 - p.discount) - 1);
+  // Second moment of the personal order rate (gamma distribution).
+  const rateSquare = p.baseline ** 2 * (1 + 1 / FIXED.shape);
+  // Second moment of the personal price (lognormal distribution).
+  const priceSquare = FIXED.price ** 2 * Math.exp(FIXED.spread ** 2);
+  // Variance of 28-day margin at full price: two windows, plus the noise of counting.
+  const variance = p.margin ** 2 * (priceSquare * (4 * rateSquare + 2 * p.baseline) - (2 * volume) ** 2);
+  // Number of windows in the past.
+  const w = FIXED.windows;
+  // Variance of the past margin, with the same reasoning.
+  const past = p.margin ** 2 * (priceSquare * (w ** 2 * rateSquare + w * p.baseline) - (w * volume) ** 2);
+  // Past and future share the person.
+  const shared = p.margin ** 2 * (priceSquare * 2 * w * rateSquare - 2 * w * volume ** 2);
+  // Variance that is left when the past is known (CUPED).
+  const noise = variance - shared ** 2 / past;
+  // The row of the table for this number of looks: error, extra sample, and needed drift.
+  const [, careless, inflation, drift] = table[p.looks - 1];
+  // Distance between the truth and the smallest useful gain.
+  const distance = Math.abs(total - FIXED.minimum);
+  // Advertisers per arm; no sample can separate two equal numbers.
+  const perArm = distance < 1e-9 ? Infinity : Math.ceil((2 * drift ** 2 * noise) / distance ** 2);
+  // Days in which people enter, in whole weeks, plus the wait for the last one.
+  const days = Math.ceil(Math.ceil((2 * perArm) / p.traffic) / 7) * 7 + FIXED.followUp;
+  // Everything that the page shows.
+  return { extra, given, borrowed, total, revenue, perArm, days, careless, inflation };
+}
+
+// Node loads this file for the test and has no page.
+if (typeof module !== "undefined") module.exports = { answer };
+
+// The part below needs the page.
+if (typeof document !== "undefined") {
+  // A block keeps these names away from other scripts.
+  (() => {
+    // Rows of looks, error, extra sample and drift, written by Python.
+    const table = JSON.parse(document.getElementById("looks-table").textContent);
+    // The sliders in page order.
+    const sliders = [...document.querySelectorAll("#premises input")];
+    // Sliders in percent become shares; the others stay as they are.
+    const shares = new Set(["baseline", "discount", "lift", "margin", "borrowed"]);
+    // The page exists in two languages, and this script serves both.
+    const language = document.documentElement.lang;
+    // Both sentences stand side by side, so nobody updates only one.
+    const say = (english, portuguese) => (language === "pt-BR" ? portuguese : english);
+    // Units beside each number, so nobody has to guess.
+    const units = { discount: "%", lift: "%", margin: "%", borrowed: "%", traffic: say(" a day", " por dia") };
+    // Separators follow the language: 1,732.5 or 1.732,5.
+    const fixed = (x, digits) => x.toLocaleString(language, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    // Money with its sign, because a loss must be visible.
+    const money = (x) => `${x < 0 ? "\u2212" : "+"}${fixed(Math.abs(x), 2)}`;
+    // Large numbers need separators to be read.
+    const count = (x) => (Number.isFinite(x) ? fixed(x, 0) : say("no sample is enough", "nenhuma amostra basta"));
+    // textContent keeps every value as text, never as HTML.
+    const fill = (id, rows) => {
+      // The body of one of the two tables.
+      const body = document.getElementById(id);
+      // Old rows go away first.
+      body.replaceChildren();
+      // One row per fact.
+      for (const [name, value] of rows) {
+        // The row is built by the browser, so nothing can break out of it.
+        const row = body.insertRow();
+        // What the number means.
+        row.insertCell().textContent = name;
+        // The number itself.
+        row.insertCell().textContent = value;
+      }
+    };
+    // Runs once at the start and after every change.
+    const show = () => {
+      // The premises in the units of answer().
+      const p = {};
+      // Read every slider once.
+      for (const slider of sliders) {
+        // Input values are texts.
+        const value = Number(slider.value);
+        // Percent to share where needed.
+        p[slider.id] = shares.has(slider.id) ? value / 100 : value;
+        // The words beside the slider.
+        const shown = fixed(value, 0) + (units[slider.id] ?? "");
+        // The output element sits in the same label.
+        slider.parentElement.querySelector("output").textContent = shown;
+        // Screen readers get the unit as well.
+        slider.setAttribute("aria-valuetext", shown);
+      }
+      // All numbers in one call.
+      const a = answer(p, table);
+      // The two readings of the same discount.
+      const chart = a.revenue > 0, worth = a.total > FIXED.minimum;
+      // The trap: the case that this repository is about.
+      const trap = say("The sales chart says launch. Margin says keep full price: this is the trap.", "O gráfico de vendas manda lançar. A margem manda manter o preço cheio: esta é a armadilha.");
+      // Agreement on the direction is not agreement on the size.
+      const both = say("Both agree: launch. Compare the two sizes before you promise a result.", "Os dois concordam: lançar. Compare os dois tamanhos antes de prometer um resultado.");
+      // Rare: a cheap product with a very high margin.
+      const quiet = say("The sales chart says no, but margin says launch.", "O gráfico de vendas diz não, mas a margem manda lançar.");
+      // Nobody argues about this one.
+      const none = say("Both agree: keep full price.", "Os dois concordam: manter o preço cheio.");
+      // The chart decides the row, margin decides the column.
+      const lesson = chart ? (worth ? both : trap) : (worth ? quiet : none);
+      // The answer comes before the numbers.
+      document.getElementById("verdict").textContent = lesson;
+      // The reasons, in the order in which the money moves.
+      fill("causes", [
+        // The number that people celebrate.
+        [say("Revenue on the sales chart", "Receita no gráfico de vendas"), money(a.revenue)],
+        // The only good news.
+        [say("Margin on extra orders", "Margem dos pedidos extras"), money(a.extra)],
+        // Cannibalisation: a gift to existing demand.
+        [say("Discount given to orders that would come anyway", "Desconto dado a pedidos que viriam de qualquer jeito"), money(a.given)],
+        // Pull-forward: sales borrowed from later.
+        [say("Margin missing in the weeks after", "Margem que falta nas semanas seguintes"), money(a.borrowed)],
+        // The number that decides.
+        [say("Margin that is left", "Margem que sobra"), money(a.total)],
+      ]);
+      // A test without an end has no number of days.
+      const length = Number.isFinite(a.days) ? `${count(a.days)} ${say("days", "dias")}` : say("no end", "sem fim");
+      // What the knowledge costs.
+      fill("price", [
+        // Sample size for this truth.
+        [say("Advertisers per arm", "Anunciantes por braço"), count(a.perArm)],
+        // Calendar time, which managers ask first.
+        [say("Length of the test", "Duração do teste"), length],
+        // The danger of peeking.
+        [say("False finding if every look uses the 95% limit", "Falso achado se cada olhada usa o limite de 95%"), `${fixed(a.careless * 100, 1)}%`],
+        // The remedy holds it at the promised level.
+        [say("False finding with the planned limits", "Falso achado com os limites do plano"), `${fixed(5, 1)}%`],
+        // The remedy is cheap.
+        [say("Extra advertisers that the planned limits need", "Anunciantes a mais que os limites do plano pedem"), `${fixed((a.inflation - 1) * 100, 1)}%`],
+      ]);
+    };
+    // One listener on the form catches mouse, touch and keyboard.
+    document.getElementById("premises").addEventListener("input", show);
+    // Show the first answer without a click.
+    show();
+  })();
+}
+</script></body></html>

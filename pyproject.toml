@@ -60,6 +60,10 @@ select = ["E", "F", "I", "UP", "B", "SIM", "C4", "PIE", "RET"]
 "tasks.py" = ["UP036"]
 # Blocks of HTML are easier to read on one long line.
 "tools/page.py" = ["E501"]
+# SVG shapes and captions are single units of text.
+"tools/hero.py" = ["E501"]
+# The same reason: captions and SVG shapes.
+"tools/build_docs.py" = ["E501"]
 # The tools folder must join the path before its modules can be imported.
 "tests/*.py" = ["E402"]
 

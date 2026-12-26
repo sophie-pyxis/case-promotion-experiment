@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 494" width="760" role="img" aria-labelledby="context-t context-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="context-t">One rule stands between the sales chart and the price list</title>
+<desc id="context-d">The pricing team writes the plan and receives one instruction. The shop supplies rows. The finance team owns cost.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="494" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">One rule stands between the sales chart and the price list</text>
+<g transform="translate(0 54)">
+<path d="M325 88L324.8 158" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(324.8 158) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.00s" repeatCount="indefinite" path="M325 88L324.8 158"/></circle>
+<path d="M440 158L440 123L439.4 123L439.4 88" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(439.4 88) rotate(-90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.40s" repeatCount="indefinite" path="M440 158L440 123L439.4 123L439.4 88"/></circle>
+<path d="M260 187.4L152 187.4L152 304" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(152 304) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="3.21s" begin="-0.80s" repeatCount="indefinite" path="M260 187.4L152 187.4L152 304"/></circle>
+<path d="M240 341L332 341L332 242" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(332 242) rotate(-90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="2.73s" begin="-1.20s" repeatCount="indefinite" path="M240 341L332 341L332 242"/></circle>
+<path d="M630 304L630 200L500 200" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(500 200) rotate(180)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="3.34s" begin="-1.60s" repeatCount="indefinite" path="M630 304L630 200L500 200"/></circle>
+<g class="wave" style="animation-delay:0.45s">
+<rect x="270" y="14" width="220" height="74" rx="12" fill="#14181b"/>
+<rect x="270" y="14" width="220" height="74" rx="12" fill="#f472b6" fill-opacity="0.13" stroke="#f472b6" stroke-width="1.4"/>
+<rect x="276" y="24" width="4" height="54" rx="2" fill="#f472b6"/>
+</g>
+<text x="290" y="47" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Pricing team</text>
+<text x="290" y="66" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">owns the decision</text>
+<path transform="translate(459 24) scale(.85)" d="M12 4a4 4 0 1 0 .01 0M4 21c0-5 4-7 8-7s8 2 8 7" fill="none" stroke="#f472b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:0.9s">
+<rect x="260" y="158" width="240" height="84" rx="12" fill="#14181b"/>
+<rect x="260" y="158" width="240" height="84" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="2.6"/>
+<rect x="266" y="168" width="4" height="64" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="280" y="196" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Promotion experiment</text>
+<text x="280" y="215" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">plan, checks and decision rule</text>
+<path transform="translate(469 168) scale(.85)" d="M5 5l14 2-7 12zM5 3a2 2 0 1 0 .01 0M19 5a2 2 0 1 0 .01 0M12 17a2 2 0 1 0 .01 0" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.35s">
+<rect x="20" y="304" width="220" height="74" rx="12" fill="#14181b"/>
+<rect x="20" y="304" width="220" height="74" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="26" y="314" width="4" height="54" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="40" y="337" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Online shop</text>
+<text x="40" y="356" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">shows prices, records orders</text>
+<path transform="translate(209 314) scale(.85)" d="M3 4h18v16H3zM3 9h18M6 6.5h.01M9 6.5h.01" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.8s">
+<rect x="520" y="304" width="220" height="74" rx="12" fill="#14181b"/>
+<rect x="520" y="304" width="220" height="74" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="526" y="314" width="4" height="54" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="540" y="337" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Finance</text>
+<text x="540" y="356" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">owns the cost per order</text>
+<path transform="translate(709 314) scale(.85)" d="M3 21h18M6 21v-7M11 21V9M16 21v-9M20 21V4" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="182.79" y="113" width="135.11" height="20" rx="6" fill="#0b0d0e"/>
+<text x="250.345" y="127.5" font-size="13" fill="#f2f4f3" text-anchor="middle">plan before the start</text>
+<rect x="447" y="130.5" width="103.65" height="20" rx="6" fill="#0b0d0e"/>
+<text x="498.825" y="145" font-size="13" fill="#f2f4f3" text-anchor="middle">one instruction</text>
+<rect x="159" y="259.7" width="152.66" height="20" rx="6" fill="#0b0d0e"/>
+<text x="235.33" y="274.2" font-size="13" fill="#f2f4f3" text-anchor="middle">arm for each advertiser</text>
+<rect x="339" y="301.5" width="148.5" height="20" rx="6" fill="#0b0d0e"/>
+<text x="413.25" y="316" font-size="13" fill="#f2f4f3" text-anchor="middle">one row per advertiser</text>
+<rect x="513.175" y="175" width="103.65" height="20" rx="6" fill="#0b0d0e"/>
+<text x="565" y="189.5" font-size="13" fill="#f2f4f3" text-anchor="middle">cost of serving</text>
+</g>
+<line x1="20" y1="458" x2="740" y2="458" stroke="#2a3036"/>
+<text x="20" y="478" font-size="13" fill="#b9c3ca">Context (C4, level 1). Pink is people, grey is outside this project, green is what this project builds.</text>
+</svg>

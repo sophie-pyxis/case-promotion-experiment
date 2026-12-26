@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 550" width="760" role="img" aria-labelledby="rule-t rule-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="rule-t">Três perguntas em ordem fixa levam a uma instrução</title>
+<desc id="rule-d">A divisão é justa? Todos os descontos estão decididos, ou é a última olhada? Algum intervalo está acima do ganho mínimo? Se houver vários, vence o menor desconto, a não ser que um maior seja provado melhor.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="550" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">Três perguntas em ordem fixa levam a uma instrução</text>
+<g transform="translate(0 54)">
+<path d="M200 88L200 134" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(200 134) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.00s" repeatCount="indefinite" path="M200 88L200 134"/></circle>
+<path d="M200 208L200 254" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(200 254) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.40s" repeatCount="indefinite" path="M200 208L200 254"/></circle>
+<path d="M200 328L200 366" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(200 366) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.80s" repeatCount="indefinite" path="M200 328L200 366"/></circle>
+<path d="M360 51L510 51" fill="none" stroke="#f87171" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(510 51) rotate(0)" fill="#f87171"/>
+<circle class="dot" r="4.2" fill="#f87171" aria-hidden="true"><animateMotion dur="2.14s" begin="-1.20s" repeatCount="indefinite" path="M360 51L510 51"/></circle>
+<path d="M360 171L510 171" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(510 171) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="2.14s" begin="-1.60s" repeatCount="indefinite" path="M360 171L510 171"/></circle>
+<path d="M360 291L510 291" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(510 291) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="2.14s" begin="-2.00s" repeatCount="indefinite" path="M360 291L510 291"/></circle>
+<g class="wave" style="animation-delay:0.45s">
+<rect x="40" y="14" width="320" height="74" rx="12" fill="#14181b"/>
+<rect x="40" y="14" width="320" height="74" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="1.4"/>
+<rect x="46" y="24" width="4" height="54" rx="2" fill="#bef264"/>
+</g>
+<text x="60" y="47" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">A divisão é justa?</text>
+<text x="60" y="66" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">probabilidade acima de 0,001</text>
+<path transform="translate(329 24) scale(.85)" d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5zM8 12l3 3 5-6" fill="none" stroke="#bef264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:0.9s">
+<rect x="40" y="134" width="320" height="74" rx="12" fill="#14181b"/>
+<rect x="40" y="134" width="320" height="74" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="1.4"/>
+<rect x="46" y="144" width="4" height="54" rx="2" fill="#bef264"/>
+</g>
+<text x="60" y="167" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Todo desconto está decidido?</text>
+<text x="60" y="186" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">ou é a última olhada</text>
+<path transform="translate(329 144) scale(.85)" d="M12 3a9 9 0 1 0 .01 0M12 7v5l4 3" fill="none" stroke="#bef264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.35s">
+<rect x="40" y="254" width="320" height="74" rx="12" fill="#14181b"/>
+<rect x="40" y="254" width="320" height="74" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="1.4"/>
+<rect x="46" y="264" width="4" height="54" rx="2" fill="#bef264"/>
+</g>
+<text x="60" y="287" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Há intervalo acima do mínimo?</text>
+<text x="60" y="306" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">a barra inteira, não só o ponto</text>
+<path transform="translate(329 264) scale(.85)" d="M3 21h18M6 21v-7M11 21V9M16 21v-9M20 21V4" fill="none" stroke="#bef264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.8s">
+<rect x="40" y="366" width="320" height="70" rx="12" fill="#14181b"/>
+<rect x="40" y="366" width="320" height="70" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="2.6"/>
+<rect x="46" y="376" width="4" height="50" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="60" y="397" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Lançar o menor desconto provado</text>
+<text x="60" y="416" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">um maior precisa ser provado melhor</text>
+<g class="wave" style="animation-delay:2.25s">
+<rect x="510" y="14" width="230" height="74" rx="12" fill="#14181b"/>
+<rect x="510" y="14" width="230" height="74" rx="12" fill="#f87171" fill-opacity="0.13" stroke="#f87171" stroke-width="1.4"/>
+<rect x="516" y="24" width="4" height="54" rx="2" fill="#f87171"/>
+</g>
+<text x="530" y="47" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Recusar</text>
+<text x="530" y="66" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">conserte os dados primeiro</text>
+<path transform="translate(709 24) scale(.85)" d="M12 3l10 18H2zM12 10v5M12 18h.01" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.7s">
+<rect x="510" y="134" width="230" height="74" rx="12" fill="#14181b"/>
+<rect x="510" y="134" width="230" height="74" rx="12" fill="#c084fc" fill-opacity="0.13" stroke="#c084fc" stroke-width="1.4"/>
+<rect x="516" y="144" width="4" height="54" rx="2" fill="#c084fc"/>
+</g>
+<text x="530" y="167" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Continuar</text>
+<text x="530" y="186" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">feche o dashboard</text>
+<path transform="translate(709 144) scale(.85)" d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:3.15s">
+<rect x="510" y="254" width="230" height="74" rx="12" fill="#14181b"/>
+<rect x="510" y="254" width="230" height="74" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="516" y="264" width="4" height="54" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="530" y="278.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Manter o preço cheio</text>
+<text x="530" y="297.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">o desconto é que precisa se</text>
+<text x="530" y="314.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">provar</text>
+<path transform="translate(709 264) scale(.85)" d="M4 13l5 5L20 6" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="207" y="101" width="33.71" height="20" rx="6" fill="#0b0d0e"/>
+<text x="223.855" y="115.5" font-size="13" fill="#f2f4f3" text-anchor="middle">sim</text>
+<rect x="207" y="221" width="33.71" height="20" rx="6" fill="#0b0d0e"/>
+<text x="223.855" y="235.5" font-size="13" fill="#f2f4f3" text-anchor="middle">sim</text>
+<rect x="207" y="337" width="33.71" height="20" rx="6" fill="#0b0d0e"/>
+<text x="223.855" y="351.5" font-size="13" fill="#f2f4f3" text-anchor="middle">sim</text>
+<rect x="417.885" y="26" width="34.23" height="20" rx="6" fill="#0b0d0e"/>
+<text x="435" y="40.5" font-size="13" fill="#f2f4f3" text-anchor="middle">não</text>
+<rect x="417.885" y="146" width="34.23" height="20" rx="6" fill="#0b0d0e"/>
+<text x="435" y="160.5" font-size="13" fill="#f2f4f3" text-anchor="middle">não</text>
+<rect x="417.885" y="266" width="34.23" height="20" rx="6" fill="#0b0d0e"/>
+<text x="435" y="280.5" font-size="13" fill="#f2f4f3" text-anchor="middle">não</text>
+</g>
+<line x1="20" y1="514" x2="740" y2="514" stroke="#2a3036"/>
+<text x="20" y="534" font-size="13" fill="#b9c3ca">Diagrama de decisão. Comece no alto. Caixas verde-limão são perguntas; as caixas da direita são respostas.</text>
+</svg>

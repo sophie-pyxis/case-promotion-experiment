@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 436" width="760" role="img" aria-labelledby="trap-t trap-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="trap-t">Every discount lifts revenue, but only 10% earns more margin: +1.70 per advertiser</title>
+<desc id="trap-d">Revenue rises for 10%, 20% and 30% off. Margin rises for 10%, is about zero for 20% and falls for 30%.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="436" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">Every discount lifts revenue, but only 10% earns more margin: +1.70 per</text>
+<text x="20" y="58" font-size="18" font-weight="700" fill="#f2f4f3">advertiser</text>
+<g transform="translate(0 78)">
+<line x1="330.0" y1="4" x2="330.0" y2="262" stroke="#b9c3ca" stroke-dasharray="3 4"/>
+<text x="24" y="46" font-size="17" font-weight="700" fill="#f2f4f3" text-anchor="start">10% off</text>
+<rect class="breathe" x="330" y="14" width="278.16" height="22" rx="4" fill="#facc15" fill-opacity=".88"/>
+<text x="616.16" y="30" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">+7.32</text>
+<rect class="breathe" x="330" y="44" width="64.752" height="22" rx="4" fill="#6ee7b7" fill-opacity=".88"/>
+<text x="402.752" y="60" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">+1.70</text>
+<text x="24" y="134" font-size="17" font-weight="700" fill="#f2f4f3" text-anchor="start">20% off</text>
+<rect class="breathe" x="330" y="102" width="328.32" height="22" rx="4" fill="#facc15" fill-opacity=".88"/>
+<text x="666.32" y="118" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">+8.64</text>
+<rect class="breathe" x="326.352" y="132" width="3.648" height="22" rx="4" fill="#f87171" fill-opacity=".88"/>
+<text x="318.352" y="148" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="end">−0.10</text>
+<text x="24" y="222" font-size="17" font-weight="700" fill="#f2f4f3" text-anchor="start">30% off</text>
+<rect class="breathe" x="330" y="190" width="313.728" height="22" rx="4" fill="#facc15" fill-opacity=".88"/>
+<text x="651.728" y="206" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">+8.26</text>
+<rect class="breathe" x="207.412" y="220" width="122.588" height="22" rx="4" fill="#f87171" fill-opacity=".88"/>
+<text x="199.412" y="236" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="end">−3.23</text>
+</g>
+<line x1="20" y1="382" x2="740" y2="382" stroke="#2a3036"/>
+<text x="20" y="402" font-size="13" fill="#b9c3ca">Chart of the true effects. Gold is net revenue while the offer is open. Green or red is margin in 28 days. Right of the</text>
+<text x="20" y="420" font-size="13" fill="#b9c3ca">line is a gain.</text>
+</svg>

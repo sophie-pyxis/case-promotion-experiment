@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 384" width="760" role="img" aria-labelledby="verdicts-t verdicts-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="verdicts-t">Only 10% off is proven to pay: at least +0.41 margin per advertiser</title>
+<desc id="verdicts-d">The interval of 10% lies above the smallest useful gain of 0.25. The interval of 20% contains it. The interval of 30% lies far below it.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="384" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">Only 10% off is proven to pay: at least +0.41 margin per advertiser</text>
+<g transform="translate(0 54)">
+<line x1="135" y1="20" x2="135" y2="210" stroke="#2a3036"/>
+<line x1="209" y1="20" x2="209" y2="210" stroke="#2a3036"/>
+<line x1="283" y1="20" x2="283" y2="210" stroke="#2a3036"/>
+<line x1="357" y1="20" x2="357" y2="210" stroke="#2a3036"/>
+<line x1="431" y1="20" x2="431" y2="210" stroke="#2a3036"/>
+<line x1="505" y1="20" x2="505" y2="210" stroke="#2a3036"/>
+<line x1="579" y1="20" x2="579" y2="210" stroke="#2a3036"/>
+<line x1="653" y1="20" x2="653" y2="210" stroke="#2a3036"/>
+<text x="135" y="230" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="middle">−5</text>
+<text x="209" y="230" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="middle">−4</text>
+<text x="283" y="230" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="middle">−3</text>
+<text x="357" y="230" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="middle">−2</text>
+<text x="431" y="230" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="middle">−1</text>
+<text x="505" y="230" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="middle">0</text>
+<text x="579" y="230" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="middle">+1</text>
+<text x="653" y="230" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="middle">+2</text>
+<line x1="523.5" y1="20" x2="523.5" y2="210" stroke="#facc15" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="531.5" y="14" font-size="13" font-weight="700" fill="#facc15" text-anchor="start">smallest useful gain, +0.25</text>
+<text x="20" y="50" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">10% off</text>
+<text x="20" y="69" font-size="13" font-weight="400" fill="#6ee7b7" text-anchor="start">worth it</text>
+<rect class="breathe" x="535.481" y="45" width="138.432" height="14" rx="7" fill="#6ee7b7" fill-opacity=".55"/>
+<circle cx="604.7" cy="52" r="7" fill="#6ee7b7" stroke="#0b0d0e" stroke-width="2"/>
+<text x="20" y="110" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">20% off</text>
+<text x="20" y="129" font-size="13" font-weight="400" fill="#a1a1aa" text-anchor="start">still open</text>
+<rect class="breathe" x="413.632" y="105" width="130.788" height="14" rx="7" fill="#a1a1aa" fill-opacity=".55"/>
+<circle cx="479.026" cy="112" r="7" fill="#a1a1aa" stroke="#0b0d0e" stroke-width="2"/>
+<text x="20" y="170" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">30% off</text>
+<text x="20" y="189" font-size="13" font-weight="400" fill="#f87171" text-anchor="start">not worth it</text>
+<rect class="breathe" x="151.413" y="165" width="125.593" height="14" rx="7" fill="#f87171" fill-opacity=".55"/>
+<circle cx="214.21" cy="172" r="7" fill="#f87171" stroke="#0b0d0e" stroke-width="2"/>
+<text x="380" y="254" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="middle">28-day margin per advertiser, against full price</text>
+</g>
+<line x1="20" y1="330" x2="740" y2="330" stroke="#2a3036"/>
+<text x="20" y="350" font-size="13" fill="#b9c3ca">Chart of estimates with intervals. The dot is the estimate, the bar what the data still allows. A bar fully right of the</text>
+<text x="20" y="368" font-size="13" fill="#b9c3ca">gold line is a launch.</text>
+</svg>

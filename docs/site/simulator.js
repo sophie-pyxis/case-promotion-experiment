@@ -61,12 +61,18 @@ if (typeof document !== "undefined") {
     const sliders = [...document.querySelectorAll("#premises input")];
     // Sliders in percent become shares; the others stay as they are.
     const shares = new Set(["baseline", "discount", "lift", "margin", "borrowed"]);
+    // The page exists in two languages, and this script serves both.
+    const language = document.documentElement.lang;
+    // Both sentences stand side by side, so nobody updates only one.
+    const say = (english, portuguese) => (language === "pt-BR" ? portuguese : english);
     // Units beside each number, so nobody has to guess.
-    const units = { baseline: " orders", discount: "%", lift: "%", margin: "%", borrowed: "%", traffic: " a day", looks: "" };
+    const units = { discount: "%", lift: "%", margin: "%", borrowed: "%", traffic: say(" a day", " por dia") };
+    // Separators follow the language: 1,732.5 or 1.732,5.
+    const fixed = (x, digits) => x.toLocaleString(language, { minimumFractionDigits: digits, maximumFractionDigits: digits });
     // Money with its sign, because a loss must be visible.
-    const money = (x) => `${x < 0 ? "\u2212" : "+"}${Math.abs(x).toFixed(2)}`;
+    const money = (x) => `${x < 0 ? "\u2212" : "+"}${fixed(Math.abs(x), 2)}`;
     // Large numbers need separators to be read.
-    const count = (x) => (Number.isFinite(x) ? x.toLocaleString("en-GB") : "no sample is enough");
+    const count = (x) => (Number.isFinite(x) ? fixed(x, 0) : say("no sample is enough", "nenhuma amostra basta"));
     // textContent keeps every value as text, never as HTML.
     const fill = (id, rows) => {
       // The body of one of the two tables.
@@ -94,7 +100,7 @@ if (typeof document !== "undefined") {
         // Percent to share where needed.
         p[slider.id] = shares.has(slider.id) ? value / 100 : value;
         // The words beside the slider.
-        const shown = value.toLocaleString("en-GB") + units[slider.id];
+        const shown = fixed(value, 0) + (units[slider.id] ?? "");
         // The output element sits in the same label.
         slider.parentElement.querySelector("output").textContent = shown;
         // Screen readers get the unit as well.
@@ -104,41 +110,45 @@ if (typeof document !== "undefined") {
       const a = answer(p, table);
       // The two readings of the same discount.
       const chart = a.revenue > 0, worth = a.total > FIXED.minimum;
-      // Four cases, each with its own lesson.
-      const lesson = chart && !worth ? "The sales chart says launch. Margin says keep full price: this is the trap."
-        // Both agree on yes.
-        : chart ? "Both agree: launch. Compare the two sizes before you promise a result."
-        // Rare: a cheap product with a very high margin.
-        : worth ? "The sales chart says no, but margin says launch."
-        // Both agree on no.
-        : "Both agree: keep full price.";
+      // The trap: the case that this repository is about.
+      const trap = say("The sales chart says launch. Margin says keep full price: this is the trap.", "O gráfico de vendas manda lançar. A margem manda manter o preço cheio: esta é a armadilha.");
+      // Agreement on the direction is not agreement on the size.
+      const both = say("Both agree: launch. Compare the two sizes before you promise a result.", "Os dois concordam: lançar. Compare os dois tamanhos antes de prometer um resultado.");
+      // Rare: a cheap product with a very high margin.
+      const quiet = say("The sales chart says no, but margin says launch.", "O gráfico de vendas diz não, mas a margem manda lançar.");
+      // Nobody argues about this one.
+      const none = say("Both agree: keep full price.", "Os dois concordam: manter o preço cheio.");
+      // The chart decides the row, margin decides the column.
+      const lesson = chart ? (worth ? both : trap) : (worth ? quiet : none);
       // The answer comes before the numbers.
       document.getElementById("verdict").textContent = lesson;
       // The reasons, in the order in which the money moves.
       fill("causes", [
         // The number that people celebrate.
-        ["Revenue on the sales chart", money(a.revenue)],
+        [say("Revenue on the sales chart", "Receita no gráfico de vendas"), money(a.revenue)],
         // The only good news.
-        ["Margin on extra orders", money(a.extra)],
+        [say("Margin on extra orders", "Margem dos pedidos extras"), money(a.extra)],
         // Cannibalisation: a gift to existing demand.
-        ["Discount given to orders that would come anyway", money(a.given)],
+        [say("Discount given to orders that would come anyway", "Desconto dado a pedidos que viriam de qualquer jeito"), money(a.given)],
         // Pull-forward: sales borrowed from later.
-        ["Margin missing in the weeks after", money(a.borrowed)],
+        [say("Margin missing in the weeks after", "Margem que falta nas semanas seguintes"), money(a.borrowed)],
         // The number that decides.
-        ["Margin that is left", money(a.total)],
+        [say("Margin that is left", "Margem que sobra"), money(a.total)],
       ]);
+      // A test without an end has no number of days.
+      const length = Number.isFinite(a.days) ? `${count(a.days)} ${say("days", "dias")}` : say("no end", "sem fim");
       // What the knowledge costs.
       fill("price", [
         // Sample size for this truth.
-        ["Advertisers per arm", count(a.perArm)],
+        [say("Advertisers per arm", "Anunciantes por braço"), count(a.perArm)],
         // Calendar time, which managers ask first.
-        ["Length of the test", Number.isFinite(a.days) ? `${count(a.days)} days` : "no end"],
+        [say("Length of the test", "Duração do teste"), length],
         // The danger of peeking.
-        ["False finding if every look uses the 95% limit", `${(a.careless * 100).toFixed(1)}%`],
+        [say("False finding if every look uses the 95% limit", "Falso achado se cada olhada usa o limite de 95%"), `${fixed(a.careless * 100, 1)}%`],
         // The remedy holds it at the promised level.
-        ["False finding with the planned limits", "5.0%"],
+        [say("False finding with the planned limits", "Falso achado com os limites do plano"), `${fixed(5, 1)}%`],
         // The remedy is cheap.
-        ["Extra advertisers that the planned limits need", `${((a.inflation - 1) * 100).toFixed(1)}%`],
+        [say("Extra advertisers that the planned limits need", "Anunciantes a mais que os limites do plano pedem"), `${fixed((a.inflation - 1) * 100, 1)}%`],
       ]);
     };
     // One listener on the form catches mouse, touch and keyboard.

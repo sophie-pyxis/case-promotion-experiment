@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 592" width="760" role="img" aria-labelledby="modules-t modules-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="modules-t">The same rule serves the study, the 1,000-fold simulation and your own file</title>
+<desc id="modules-d">Main, demo and validation call decide. Decide uses data, estimate and plan. Plan uses sequential.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="592" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">The same rule serves the study, the 1,000-fold simulation and your own file</text>
+<g transform="translate(0 54)">
+<path d="M130 84L130 175.9L270 175.9" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(270 175.9) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="3.31s" begin="-0.00s" repeatCount="indefinite" path="M130 84L130 175.9L270 175.9"/></circle>
+<path d="M380 84L380 150" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(380 150) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.40s" repeatCount="indefinite" path="M380 84L380 150"/></circle>
+<path d="M630 84L630 175.9L490 175.9" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(490 175.9) rotate(180)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="3.31s" begin="-0.80s" repeatCount="indefinite" path="M630 84L630 175.9L490 175.9"/></circle>
+<path d="M314 224L314 252L130 252L130 280" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(130 280) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="3.43s" begin="-1.20s" repeatCount="indefinite" path="M314 224L314 252L130 252L130 280"/></circle>
+<path d="M380 224L380 280" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(380 280) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-1.60s" repeatCount="indefinite" path="M380 224L380 280"/></circle>
+<path d="M446 224L446 252L630 252L630 280" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(630 280) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="3.43s" begin="-2.00s" repeatCount="indefinite" path="M446 224L446 252L630 252L630 280"/></circle>
+<path d="M630 354L630 390" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(630 390) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-2.40s" repeatCount="indefinite" path="M630 354L630 390"/></circle>
+<path d="M130 390L130 354" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(130 354) rotate(-90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-2.80s" repeatCount="indefinite" path="M130 390L130 354"/></circle>
+<g class="wave" style="animation-delay:0.45s">
+<rect x="20" y="14" width="220" height="70" rx="12" fill="#14181b"/>
+<rect x="20" y="14" width="220" height="70" rx="12" fill="#c084fc" fill-opacity="0.13" stroke="#c084fc" stroke-width="1.4"/>
+<rect x="26" y="24" width="4" height="50" rx="2" fill="#c084fc"/>
+</g>
+<text x="40" y="45" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">__main__.py</text>
+<text x="40" y="64" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">report for people</text>
+<path transform="translate(209 24) scale(.85)" d="M3 4h18v16H3zM3 9h18M6 6.5h.01M9 6.5h.01" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:0.9s">
+<rect x="270" y="14" width="220" height="70" rx="12" fill="#14181b"/>
+<rect x="270" y="14" width="220" height="70" rx="12" fill="#c084fc" fill-opacity="0.13" stroke="#c084fc" stroke-width="1.4"/>
+<rect x="276" y="24" width="4" height="50" rx="2" fill="#c084fc"/>
+</g>
+<text x="290" y="45" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">demo.py</text>
+<text x="290" y="64" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">writes results.json</text>
+<path transform="translate(459 24) scale(.85)" d="M3 21h18M6 21v-7M11 21V9M16 21v-9M20 21V4" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.35s">
+<rect x="520" y="14" width="220" height="70" rx="12" fill="#14181b"/>
+<rect x="520" y="14" width="220" height="70" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="1.4"/>
+<rect x="526" y="24" width="4" height="50" rx="2" fill="#bef264"/>
+</g>
+<text x="540" y="45" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">validation.py</text>
+<text x="540" y="64" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">is the method right?</text>
+<path transform="translate(709 24) scale(.85)" d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5zM8 12l3 3 5-6" fill="none" stroke="#bef264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.8s">
+<rect x="270" y="150" width="220" height="74" rx="12" fill="#14181b"/>
+<rect x="270" y="150" width="220" height="74" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="2.6"/>
+<rect x="276" y="160" width="4" height="54" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="290" y="183" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">decide.py</text>
+<text x="290" y="202" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">looks and instruction</text>
+<path transform="translate(459 160) scale(.85)" d="M5 5l14 2-7 12zM5 3a2 2 0 1 0 .01 0M19 5a2 2 0 1 0 .01 0M12 17a2 2 0 1 0 .01 0" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.25s">
+<rect x="20" y="280" width="220" height="74" rx="12" fill="#14181b"/>
+<rect x="20" y="280" width="220" height="74" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="1.4"/>
+<rect x="26" y="290" width="4" height="54" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="40" y="313" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">data.py</text>
+<text x="40" y="332" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">rows and split</text>
+<path transform="translate(209 290) scale(.85)" d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5zM8 12l3 3 5-6" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.7s">
+<rect x="270" y="280" width="220" height="74" rx="12" fill="#14181b"/>
+<rect x="270" y="280" width="220" height="74" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="1.4"/>
+<rect x="276" y="290" width="4" height="54" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="290" y="313" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">estimate.py</text>
+<text x="290" y="332" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">CUPED and intervals</text>
+<path transform="translate(459 290) scale(.85)" d="M3 21h18M6 21v-7M11 21V9M16 21v-9M20 21V4" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:3.15s">
+<rect x="520" y="280" width="220" height="74" rx="12" fill="#14181b"/>
+<rect x="520" y="280" width="220" height="74" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="1.4"/>
+<rect x="526" y="290" width="4" height="54" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="540" y="313" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">plan.py</text>
+<text x="540" y="332" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">size, looks, days</text>
+<path transform="translate(709 290) scale(.85)" d="M5 2h10l4 4v16H5zM15 2v4h4M8 11h8M8 15h8M8 19h5" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:3.6s">
+<rect x="520" y="390" width="220" height="70" rx="12" fill="#14181b"/>
+<rect x="520" y="390" width="220" height="70" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="1.4"/>
+<rect x="526" y="400" width="4" height="50" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="540" y="421" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">sequential.py</text>
+<text x="540" y="440" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">limits for each look</text>
+<path transform="translate(709 400) scale(.85)" d="M12 3a9 9 0 1 0 .01 0M12 7v5l4 3" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:4.05s">
+<rect x="20" y="390" width="220" height="70" rx="12" fill="#14181b"/>
+<rect x="20" y="390" width="220" height="70" rx="12" fill="#fb923c" fill-opacity="0.13" stroke="#fb923c" stroke-width="1.4"/>
+<rect x="26" y="400" width="4" height="50" rx="2" fill="#fb923c"/>
+</g>
+<text x="40" y="421" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">market.py</text>
+<text x="40" y="440" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">a market with known truth</text>
+<path transform="translate(209 400) scale(.85)" d="M12 3a9 9 0 1 0 .01 0M3 12h18M12 3c-6 6-6 12 0 18M12 3c6 6 6 12 0 18" fill="none" stroke="#fb923c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="387" y="107" width="39.3" height="20" rx="6" fill="#0b0d0e"/>
+<text x="406.65" y="121.5" font-size="13" fill="#f2f4f3" text-anchor="middle">run()</text>
+<rect x="387" y="257" width="71.67" height="20" rx="6" fill="#0b0d0e"/>
+<text x="422.835" y="271.5" font-size="13" fill="#f2f4f3" text-anchor="middle">compare()</text>
+<rect x="568.49" y="362" width="54.51" height="20" rx="6" fill="#0b0d0e"/>
+<text x="595.745" y="376.5" font-size="13" fill="#f2f4f3" text-anchor="middle">limits()</text>
+<rect x="137" y="362" width="41.12" height="20" rx="6" fill="#0b0d0e"/>
+<text x="157.56" y="376.5" font-size="13" fill="#f2f4f3" text-anchor="middle">rows</text>
+</g>
+<line x1="20" y1="538" x2="740" y2="538" stroke="#2a3036"/>
+<text x="20" y="558" font-size="13" fill="#b9c3ca">Components (C4, level 3). Solid arrows show who calls whom, the dashed one brings simulated rows. Green</text>
+<text x="20" y="576" font-size="13" fill="#b9c3ca">modules need no network and no clock.</text>
+</svg>

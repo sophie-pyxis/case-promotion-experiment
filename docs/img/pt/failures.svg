@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 504" width="760" role="img" aria-labelledby="failures-t failures-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="failures-t">Quatro falhas que antes davam uma resposta confiante agora param com um motivo</title>
+<desc id="failures-d">Um braço vazio, um valor ausente, um anunciante repetido e uma covariável tardia são recusados, cada um com seu conserto.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="504" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">Quatro falhas que antes davam uma resposta confiante agora param com um</text>
+<text x="20" y="58" font-size="18" font-weight="700" fill="#f2f4f3">motivo</text>
+<g transform="translate(0 78)">
+<path d="M222 46L276 46" fill="none" stroke="#f87171" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(276 46) rotate(0)" fill="#f87171"/>
+<circle class="dot" r="4.2" fill="#f87171" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.00s" repeatCount="indefinite" path="M222 46L276 46"/></circle>
+<path d="M484 46L538 46" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(538 46) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.40s" repeatCount="indefinite" path="M484 46L538 46"/></circle>
+<path d="M222 138L276 138" fill="none" stroke="#f87171" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(276 138) rotate(0)" fill="#f87171"/>
+<circle class="dot" r="4.2" fill="#f87171" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.80s" repeatCount="indefinite" path="M222 138L276 138"/></circle>
+<path d="M484 138L538 138" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(538 138) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-1.20s" repeatCount="indefinite" path="M484 138L538 138"/></circle>
+<path d="M222 230L276 230" fill="none" stroke="#f87171" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(276 230) rotate(0)" fill="#f87171"/>
+<circle class="dot" r="4.2" fill="#f87171" aria-hidden="true"><animateMotion dur="1.80s" begin="-1.60s" repeatCount="indefinite" path="M222 230L276 230"/></circle>
+<path d="M484 230L538 230" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(538 230) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-2.00s" repeatCount="indefinite" path="M484 230L538 230"/></circle>
+<path d="M222 322L276 322" fill="none" stroke="#f87171" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(276 322) rotate(0)" fill="#f87171"/>
+<circle class="dot" r="4.2" fill="#f87171" aria-hidden="true"><animateMotion dur="1.80s" begin="-2.40s" repeatCount="indefinite" path="M222 322L276 322"/></circle>
+<path d="M484 322L538 322" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(538 322) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-2.80s" repeatCount="indefinite" path="M484 322L538 322"/></circle>
+<g class="wave" style="animation-delay:0.45s">
+<rect x="14" y="10" width="208" height="72" rx="12" fill="#14181b"/>
+<rect x="14" y="10" width="208" height="72" rx="12" fill="#f87171" fill-opacity="0.13" stroke="#f87171" stroke-width="1.4"/>
+<rect x="20" y="20" width="4" height="52" rx="2" fill="#f87171"/>
+</g>
+<text x="34" y="41" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Um braço está</text>
+<text x="34" y="60" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">vazio</text>
+<path transform="translate(191 20) scale(.85)" d="M12 3l10 18H2zM12 10v5M12 18h.01" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:0.9s">
+<rect x="276" y="10" width="208" height="72" rx="12" fill="#14181b"/>
+<rect x="276" y="10" width="208" height="72" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="1.4"/>
+<rect x="282" y="20" width="4" height="52" rx="2" fill="#bef264"/>
+</g>
+<text x="296" y="42" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">BalanceError</text>
+<text x="296" y="61" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">braços desiguais</text>
+<path transform="translate(453 20) scale(.85)" d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5zM8 12l3 3 5-6" fill="none" stroke="#bef264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.35s">
+<rect x="538" y="10" width="208" height="72" rx="12" fill="#14181b"/>
+<rect x="538" y="10" width="208" height="72" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="1.4"/>
+<rect x="544" y="20" width="4" height="52" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="558" y="42" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Conserto</text>
+<text x="558" y="61" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">arrume o sorteio e recomece</text>
+<path transform="translate(715 20) scale(.85)" d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.8s">
+<rect x="14" y="102" width="208" height="72" rx="12" fill="#14181b"/>
+<rect x="14" y="102" width="208" height="72" rx="12" fill="#f87171" fill-opacity="0.13" stroke="#f87171" stroke-width="1.4"/>
+<rect x="20" y="112" width="4" height="52" rx="2" fill="#f87171"/>
+</g>
+<text x="34" y="142.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Falta uma margem</text>
+<path transform="translate(191 112) scale(.85)" d="M12 3l10 18H2zM12 10v5M12 18h.01" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.25s">
+<rect x="276" y="102" width="208" height="72" rx="12" fill="#14181b"/>
+<rect x="276" y="102" width="208" height="72" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="1.4"/>
+<rect x="282" y="112" width="4" height="52" rx="2" fill="#bef264"/>
+</g>
+<text x="296" y="134" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">DataError</text>
+<text x="296" y="153" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">números ausentes</text>
+<path transform="translate(453 112) scale(.85)" d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5zM8 12l3 3 5-6" fill="none" stroke="#bef264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.7s">
+<rect x="538" y="102" width="208" height="72" rx="12" fill="#14181b"/>
+<rect x="538" y="102" width="208" height="72" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="1.4"/>
+<rect x="544" y="112" width="4" height="52" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="558" y="134" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Conserto</text>
+<text x="558" y="153" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">ache os pedidos perdidos</text>
+<path transform="translate(715 112) scale(.85)" d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:3.15s">
+<rect x="14" y="194" width="208" height="72" rx="12" fill="#14181b"/>
+<rect x="14" y="194" width="208" height="72" rx="12" fill="#f87171" fill-opacity="0.13" stroke="#f87171" stroke-width="1.4"/>
+<rect x="20" y="204" width="4" height="52" rx="2" fill="#f87171"/>
+</g>
+<text x="34" y="225" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Um anunciante se</text>
+<text x="34" y="244" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">repete</text>
+<path transform="translate(191 204) scale(.85)" d="M12 3l10 18H2zM12 10v5M12 18h.01" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:3.6s">
+<rect x="276" y="194" width="208" height="72" rx="12" fill="#14181b"/>
+<rect x="276" y="194" width="208" height="72" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="1.4"/>
+<rect x="282" y="204" width="4" height="52" rx="2" fill="#bef264"/>
+</g>
+<text x="296" y="226" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">DataError</text>
+<text x="296" y="245" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">linhas repetidas</text>
+<path transform="translate(453 204) scale(.85)" d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5zM8 12l3 3 5-6" fill="none" stroke="#bef264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:4.05s">
+<rect x="538" y="194" width="208" height="72" rx="12" fill="#14181b"/>
+<rect x="538" y="194" width="208" height="72" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="1.4"/>
+<rect x="544" y="204" width="4" height="52" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="558" y="217.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Conserto</text>
+<text x="558" y="236.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">some em uma linha para</text>
+<text x="558" y="253.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">cada</text>
+<path transform="translate(715 204) scale(.85)" d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:4.5s">
+<rect x="14" y="286" width="208" height="72" rx="12" fill="#14181b"/>
+<rect x="14" y="286" width="208" height="72" rx="12" fill="#f87171" fill-opacity="0.13" stroke="#f87171" stroke-width="1.4"/>
+<rect x="20" y="296" width="4" height="52" rx="2" fill="#f87171"/>
+</g>
+<text x="34" y="317" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Passado fecha</text>
+<text x="34" y="336" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">após a entrada</text>
+<path transform="translate(191 296) scale(.85)" d="M12 3l10 18H2zM12 10v5M12 18h.01" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:4.95s">
+<rect x="276" y="286" width="208" height="72" rx="12" fill="#14181b"/>
+<rect x="276" y="286" width="208" height="72" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="1.4"/>
+<rect x="282" y="296" width="4" height="52" rx="2" fill="#bef264"/>
+</g>
+<text x="296" y="318" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">DataError</text>
+<text x="296" y="337" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">depois da entrada</text>
+<path transform="translate(453 296) scale(.85)" d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5zM8 12l3 3 5-6" fill="none" stroke="#bef264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:5.4s">
+<rect x="538" y="286" width="208" height="72" rx="12" fill="#14181b"/>
+<rect x="538" y="286" width="208" height="72" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="1.4"/>
+<rect x="544" y="296" width="4" height="52" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="558" y="309.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Conserto</text>
+<text x="558" y="328.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">feche o passado antes do</text>
+<text x="558" y="345.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">dia 1</text>
+<path transform="translate(715 296) scale(.85)" d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<line x1="20" y1="468" x2="740" y2="468" stroke="#2a3036"/>
+<text x="20" y="488" font-size="13" fill="#b9c3ca">Falha e recuperação. Esquerda: a falha. Meio: o que é dito. Direita: como consertar.</text>
+</svg>

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 522" width="760" role="img" aria-labelledby="states-t states-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="states-t">Um teste tem três jeitos de terminar, e perder a paciência não é um deles</title>
+<desc id="states-d">De planejado para em andamento e para uma olhada. A olhada volta ao andamento, ou termina em lançar, preço cheio ou recusado.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="522" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">Um teste tem três jeitos de terminar, e perder a paciência não é um deles</text>
+<g transform="translate(0 54)">
+<path d="M240 55L500 55" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(500 55) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="3.71s" begin="-0.00s" repeatCount="indefinite" path="M240 55L500 55"/></circle>
+<path d="M610 90L610 214.72L490 214.72" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(490 214.72) rotate(180)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="3.50s" begin="-0.40s" repeatCount="indefinite" path="M610 90L610 214.72L490 214.72"/></circle>
+<path d="M380 160L380 79.5L500 79.5" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(500 79.5) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="2.86s" begin="-0.80s" repeatCount="indefinite" path="M380 160L380 79.5L500 79.5"/></circle>
+<path d="M270 198L125 198L125 310" fill="none" stroke="#f87171" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(125 310) rotate(90)" fill="#f87171"/>
+<circle class="dot" r="4.2" fill="#f87171" aria-hidden="true"><animateMotion dur="3.67s" begin="-1.20s" repeatCount="indefinite" path="M270 198L125 198L125 310"/></circle>
+<path d="M380 236L380 310" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(380 310) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-1.60s" repeatCount="indefinite" path="M380 236L380 310"/></circle>
+<path d="M457 236L457 274L635 274L635 310" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(635 310) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="3.60s" begin="-2.00s" repeatCount="indefinite" path="M457 236L457 274L635 274L635 310"/></circle>
+<g class="wave" style="animation-delay:0.45s">
+<rect x="40" y="20" width="200" height="70" rx="12" fill="#14181b"/>
+<rect x="40" y="20" width="200" height="70" rx="12" fill="#facc15" fill-opacity="0.13" stroke="#facc15" stroke-width="1.4"/>
+<rect x="46" y="30" width="4" height="50" rx="2" fill="#facc15"/>
+</g>
+<text x="60" y="51" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Planejado</text>
+<text x="60" y="70" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">regras e tamanho fixados</text>
+<path transform="translate(209 30) scale(.85)" d="M5 2h10l4 4v16H5zM15 2v4h4M8 11h8M8 15h8M8 19h5" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:0.9s">
+<rect x="500" y="20" width="220" height="70" rx="12" fill="#14181b"/>
+<rect x="500" y="20" width="220" height="70" rx="12" fill="#c084fc" fill-opacity="0.13" stroke="#c084fc" stroke-width="1.4"/>
+<rect x="506" y="30" width="4" height="50" rx="2" fill="#c084fc"/>
+</g>
+<text x="520" y="51" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Em andamento</text>
+<text x="520" y="70" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">resultados fechados</text>
+<path transform="translate(689 30) scale(.85)" d="M12 3a9 9 0 1 0 .01 0M12 7v5l4 3" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.35s">
+<rect x="270" y="160" width="220" height="76" rx="12" fill="#14181b"/>
+<rect x="270" y="160" width="220" height="76" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="2.6"/>
+<rect x="276" y="170" width="4" height="56" rx="2" fill="#bef264"/>
+</g>
+<text x="290" y="194" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Olhada planejada</text>
+<text x="290" y="213" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">divisão antes, efeitos depois</text>
+<path transform="translate(459 170) scale(.85)" d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5zM8 12l3 3 5-6" fill="none" stroke="#bef264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.8s">
+<rect x="20" y="310" width="210" height="74" rx="12" fill="#14181b"/>
+<rect x="20" y="310" width="210" height="74" rx="12" fill="#f87171" fill-opacity="0.13" stroke="#f87171" stroke-width="1.4"/>
+<rect x="26" y="320" width="4" height="54" rx="2" fill="#f87171"/>
+</g>
+<text x="40" y="334.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Recusado</text>
+<text x="40" y="353.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">ache os anunciantes</text>
+<text x="40" y="370.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">perdidos</text>
+<path transform="translate(199 320) scale(.85)" d="M12 3l10 18H2zM12 10v5M12 18h.01" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.25s">
+<rect x="275" y="310" width="210" height="74" rx="12" fill="#14181b"/>
+<rect x="275" y="310" width="210" height="74" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="1.4"/>
+<rect x="281" y="320" width="4" height="54" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="295" y="343" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Lançar</text>
+<text x="295" y="362" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">o menor desconto provado</text>
+<path transform="translate(454 320) scale(.85)" d="M4 13l5 5L20 6" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.7s">
+<rect x="530" y="310" width="210" height="74" rx="12" fill="#14181b"/>
+<rect x="530" y="310" width="210" height="74" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="536" y="320" width="4" height="54" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="550" y="333.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Manter o preço</text>
+<text x="550" y="352.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">cheio</text>
+<text x="550" y="371.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">nenhum desconto provado</text>
+<path transform="translate(709 320) scale(.85)" d="M4 13l5 5L20 6" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="303.615" y="30" width="132.77" height="20" rx="6" fill="#0b0d0e"/>
+<text x="370" y="44.5" font-size="13" fill="#f2f4f3" text-anchor="middle">primeiro anunciante</text>
+<rect x="617" y="142.36" width="105.47" height="20" rx="6" fill="#0b0d0e"/>
+<text x="669.735" y="156.86" font-size="13" fill="#f2f4f3" text-anchor="middle">grupo completo</text>
+<rect x="404.165" y="84.5" width="71.67" height="20" rx="6" fill="#0b0d0e"/>
+<text x="440" y="99" font-size="13" fill="#f2f4f3" text-anchor="middle">em aberto</text>
+<rect x="145.675" y="173" width="103.65" height="20" rx="6" fill="#0b0d0e"/>
+<text x="197.5" y="187.5" font-size="13" fill="#f2f4f3" text-anchor="middle">divisão injusta</text>
+<rect x="387" y="263" width="60.62" height="20" rx="6" fill="#0b0d0e"/>
+<text x="417.31" y="277.5" font-size="13" fill="#f2f4f3" text-anchor="middle">provado</text>
+<rect x="495.15" y="249" width="101.7" height="20" rx="6" fill="#0b0d0e"/>
+<text x="546" y="263.5" font-size="13" fill="#f2f4f3" text-anchor="middle">fim, sem prova</text>
+</g>
+<line x1="20" y1="468" x2="740" y2="468" stroke="#2a3036"/>
+<text x="20" y="488" font-size="13" fill="#b9c3ca">Diagrama de estados. Caixas são estados; setas são os únicos movimentos permitidos. A última olhada sempre</text>
+<text x="20" y="506" font-size="13" fill="#b9c3ca">encerra o teste.</text>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 434" width="760" role="img" aria-labelledby="covariate-t covariate-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="covariate-t">A covariate measured during the offer turns a gain of +1.70 into −4.19</title>
+<desc id="covariate-d">The margin before the offer removes noise and keeps the effect. Revenue during the offer removes the effect as well.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="434" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">A covariate measured during the offer turns a gain of +1.70 into −4.19</text>
+<g transform="translate(0 54)">
+<rect x="10" y="6" width="360" height="316" rx="16" fill="#6ee7b7" fill-opacity="0.05" stroke="#6ee7b7" stroke-opacity="0.55" stroke-dasharray="5 5"/>
+<rect x="390" y="6" width="360" height="316" rx="16" fill="#f87171" fill-opacity="0.05" stroke="#f87171" stroke-opacity="0.55" stroke-dasharray="5 5"/>
+<path d="M190 116L190 144" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(190 144) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.00s" repeatCount="indefinite" path="M190 116L190 144"/></circle>
+<path d="M190 210L190 240" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(190 240) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.40s" repeatCount="indefinite" path="M190 210L190 240"/></circle>
+<path d="M570 116L570 144" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(570 144) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.80s" repeatCount="indefinite" path="M570 116L570 144"/></circle>
+<path d="M570 210L570 240" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(570 240) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-1.20s" repeatCount="indefinite" path="M570 210L570 240"/></circle>
+<text x="26" y="30" font-size="13.5" font-weight="700" fill="#6ee7b7" text-anchor="start">Measured before the offer</text>
+<text x="406" y="30" font-size="13.5" font-weight="700" fill="#f87171" text-anchor="start">Measured during the offer</text>
+<g class="wave" style="animation-delay:0.45s">
+<rect x="50" y="50" width="280" height="66" rx="12" fill="#14181b"/>
+<rect x="50" y="50" width="280" height="66" rx="12" fill="#38bdf8" fill-opacity="0.13" stroke="#38bdf8" stroke-width="1.4"/>
+<rect x="56" y="60" width="4" height="46" rx="2" fill="#38bdf8"/>
+</g>
+<text x="70" y="79" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Margin of the 56 days before</text>
+<text x="70" y="98" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">equal in all arms, except for chance</text>
+<g class="wave" style="animation-delay:0.9s">
+<rect x="430" y="50" width="280" height="66" rx="12" fill="#14181b"/>
+<rect x="430" y="50" width="280" height="66" rx="12" fill="#38bdf8" fill-opacity="0.13" stroke="#38bdf8" stroke-width="1.4"/>
+<rect x="436" y="60" width="4" height="46" rx="2" fill="#38bdf8"/>
+</g>
+<text x="450" y="79" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Revenue during the offer</text>
+<text x="450" y="98" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">higher because of the discount</text>
+<g class="wave" style="animation-delay:1.35s">
+<rect x="50" y="144" width="280" height="66" rx="12" fill="#14181b"/>
+<rect x="50" y="144" width="280" height="66" rx="12" fill="#c084fc" fill-opacity="0.13" stroke="#c084fc" stroke-width="1.4"/>
+<rect x="56" y="154" width="4" height="46" rx="2" fill="#c084fc"/>
+</g>
+<text x="70" y="173" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">CUPED</text>
+<text x="70" y="192" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">removes 45.1% of the variance</text>
+<g class="wave" style="animation-delay:1.8s">
+<rect x="430" y="144" width="280" height="66" rx="12" fill="#14181b"/>
+<rect x="430" y="144" width="280" height="66" rx="12" fill="#c084fc" fill-opacity="0.13" stroke="#c084fc" stroke-width="1.4"/>
+<rect x="436" y="154" width="4" height="46" rx="2" fill="#c084fc"/>
+</g>
+<text x="450" y="173" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">The same formula</text>
+<text x="450" y="192" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">removes the effect as well</text>
+<g class="wave" style="animation-delay:2.25s">
+<rect x="50" y="240" width="280" height="70" rx="12" fill="#14181b"/>
+<rect x="50" y="240" width="280" height="70" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="1.4"/>
+<rect x="56" y="250" width="4" height="50" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="70" y="271" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Estimate +1.71</text>
+<text x="70" y="290" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">truth inside the interval: 94.8%</text>
+<path transform="translate(299 250) scale(.85)" d="M4 13l5 5L20 6" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.7s">
+<rect x="430" y="240" width="280" height="70" rx="12" fill="#14181b"/>
+<rect x="430" y="240" width="280" height="70" rx="12" fill="#f87171" fill-opacity="0.13" stroke="#f87171" stroke-width="1.4"/>
+<rect x="436" y="250" width="4" height="50" rx="2" fill="#f87171"/>
+</g>
+<text x="450" y="271" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Estimate −4.19</text>
+<text x="450" y="290" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">truth inside the interval: 0.0%</text>
+<path transform="translate(679 250) scale(.85)" d="M12 3l10 18H2zM12 10v5M12 18h.01" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<line x1="20" y1="398" x2="740" y2="398" stroke="#2a3036"/>
+<text x="20" y="418" font-size="13" fill="#b9c3ca">Before and after. Left: correct use of the past. Right: the same formula with a number that the offer itself changed.</text>
+</svg>
