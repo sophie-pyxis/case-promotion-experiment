@@ -8,6 +8,8 @@ How to find out whether a discount earns money, and not only sales, with a test 
 
 > **Mentoring case study.** Inspired by hiring challenges I have taken and by processes I have run, in the marketing technology sector. Rewritten from scratch with synthetic data and not affiliated with any company. I have 12+ years in data, including research, and have led and hired data teams.
 
+> **Why this repository was rebuilt.** It replaces an earlier version of mine. In 2026 I rebuilt the architecture, code, tests and documentation with the standards I learned in practice and now teach as a mentor. The result is a case to study, present and discuss.
+
 **[Open the interactive page](https://sophie-pyxis.github.io/case-promotion-experiment/)**: every figure, a simulator, and the core of the code explained line by line. Also in [Portuguese](https://sophie-pyxis.github.io/case-promotion-experiment/pt/).
 
 ## In one minute

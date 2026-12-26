@@ -8,6 +8,8 @@ Como descobrir se um desconto traz dinheiro, e não só vendas, com um teste que
 
 > **Estudo de caso para mentoria.** Inspirado em desafios de contratação que fiz e em processos que conduzi, no setor de tecnologia de marketing. Reescrito do zero com dados sintéticos e sem vínculo com nenhuma empresa. Tenho mais de 12 anos em dados, incluindo pesquisa, e já liderei e contratei times de dados.
 
+> **Por que este repositório foi refeito.** Ele substitui uma versão anterior minha. Em 2026, refiz a arquitetura, o código, os testes e a documentação com os padrões que aprendi na prática e que hoje ensino em mentorias. O resultado é um case para estudar, apresentar e discutir.
+
 **[Abra a página interativa](https://sophie-pyxis.github.io/case-promotion-experiment/pt/)**: todas as figuras, um simulador e o núcleo do código explicado linha por linha. Também em [inglês](https://sophie-pyxis.github.io/case-promotion-experiment/).
 
 ## Em um minuto
