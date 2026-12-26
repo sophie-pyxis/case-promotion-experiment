@@ -1,0 +1,26 @@
+# The contract of the test, written BEFORE the first advertiser gets an offer.
+# Read by src/promotion/plan.py. The report prints a fingerprint of this file, so a late edit shows.
+#   plan.toml -> plan.load() -> sample size, looks, limits -> decide.run()
+
+# Discounts to compare, as shares of the list price; 0.0 is the control and must be present.
+arms = [0.0, 0.1, 0.2, 0.3]
+# Risk of any wrong verdict over all arms and all looks together.
+alpha = 0.05
+# Chance to prove a discount that really earns target_effect.
+power = 0.80
+# Margin per advertiser that a discount must beat to pay for running it.
+minimum_effect = 0.25
+# The gain that would be a pity to miss; it sets the size of the test.
+target_effect = 1.50
+# How many times the team may read the result; fewer looks need fewer advertisers.
+looks = 5
+# Spread of 28-day margin per advertiser, measured on history before the test.
+deviation = 47.0
+# Link between past margin and 28-day margin, measured on the same history.
+correlation = 0.65
+# Advertisers who enter the test on a normal day.
+daily_traffic = 1500
+# Days before one advertiser is complete: 14 with the offer and 14 after it.
+follow_up_days = 28
+# Changing this word gives every advertiser a new draw; a new test needs a new word.
+salt = "discount-2026-12"
