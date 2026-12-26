@@ -47,34 +47,34 @@
   "split": 0.815,
   "arms": {
    "10%": {
-    "effect": 1.347,
-    "low": 0.412,
-    "high": 2.283,
+    "effect": 1.3473,
+    "low": 0.4119,
+    "high": 2.2826,
     "verdict": "worth it"
    },
    "20%": {
     "effect": -0.351,
-    "low": -1.235,
-    "high": 0.533,
+    "low": -1.2347,
+    "high": 0.5327,
     "verdict": "still open"
    },
    "30%": {
-    "effect": -3.93,
-    "low": -4.778,
+    "effect": -3.9296,
+    "low": -4.7782,
     "high": -3.081,
     "verdict": "not worth it"
    }
   }
  },
  "revenue_chart": {
-  "10%": 7.125,
-  "20%": 7.819,
-  "30%": 8.241
+  "10%": 7.1249,
+  "20%": 7.8189,
+  "30%": 8.2413
  },
  "campaign": {
-  "revenue": 58.916,
-  "low": 57.477,
-  "high": 60.356
+  "revenue": 58.9163,
+  "low": 57.4768,
+  "high": 60.3559
  },
  "looks": [
   [

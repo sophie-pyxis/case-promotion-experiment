@@ -6,7 +6,7 @@ What it returns: nothing; a failed assertion stops the CI.
 
     small study -> plausible?     docs/results.json -> within four simulation errors of theory?
 
-Four errors: a correct program fails such a check about once in 16,000 times.
+Four errors: correct code fails such a check about once in 16,000 times.
 """
 
 # Lets annotations use modern syntax on every supported version.

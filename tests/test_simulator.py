@@ -20,7 +20,7 @@ import json
 # Finds node on the computer.
 import shutil
 
-# Runs node as a separate program.
+# Runs node as a separate process.
 import subprocess
 
 # replace makes a changed copy of a frozen plan.
@@ -116,8 +116,8 @@ def test_the_page_and_python_agree() -> None:
     cases = [dict(zip(NAMES, (*case, 1 + index % 30), strict=True)) for index, case in enumerate(grid)]
     # The table that Python wrote for the page.
     table = json.loads((ROOT / "docs" / "results.json").read_text(encoding="utf-8"))["looks"]
-    # A small program that answers all cases at once.
-    program = (
+    # A small script that answers all cases at once.
+    script = (
         # The file that the page uses, unchanged.
         f"const {{ answer }} = require({json.dumps(str(ROOT / 'docs' / 'site' / 'simulator.js'))});"
         # Cases come from standard input, answers go to standard output.
@@ -130,7 +130,7 @@ def test_the_page_and_python_agree() -> None:
     # The type checker cannot see that skipif already excluded None.
     assert NODE is not None
     # A failure in node must fail the test.
-    done = subprocess.run([NODE, "-e", program], input=sent, capture_output=True, text=True, check=True, timeout=60)
+    done = subprocess.run([NODE, "-e", script], input=sent, capture_output=True, text=True, check=True, timeout=60)
     # Compare case by case.
     for premises, shown in zip(cases, json.loads(done.stdout), strict=True):
         # The Python side.

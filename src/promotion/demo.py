@@ -82,14 +82,14 @@ def described(decision: Decision) -> dict[str, Any]:
     """Return a decision as plain data."""
     # One entry per discount.
     arms = {
-        # Three decimals are more than the data can support.
+        # Four decimals here, two in the documents, so nothing is rounded twice.
         f"{arm.discount:.0%}": {
             # Best estimate in margin per advertiser.
-            "effect": round(arm.effect.difference, 3),
+            "effect": round(arm.effect.difference, 4),
             # Lower end of the interval.
-            "low": round(arm.low, 3),
+            "low": round(arm.low, 4),
             # Upper end of the interval.
-            "high": round(arm.high, 3),
+            "high": round(arm.high, 4),
             # The verdict in words.
             "verdict": arm.verdict.value,
         }
@@ -184,7 +184,7 @@ def observed(plan: Plan, world: World) -> dict[str, Any]:
     # Net revenue in the window, compared as a dashboard would.
     chart = {
         # A simple difference of averages.
-        f"{d:.0%}": round(compare(revenue[observations.arm == d], control).difference, 3)
+        f"{d:.0%}": round(compare(revenue[observations.arm == d], control).difference, 4)
         # One bar per discount.
         for d in plan.discounts
     }
@@ -199,11 +199,11 @@ def observed(plan: Plan, world: World) -> dict[str, Any]:
         # The answer of the old campaign, with a one-look interval.
         "campaign": {
             # The biased estimate.
-            "revenue": round(biased.difference, 3),
+            "revenue": round(biased.difference, 4),
             # Lower end: far from the truth.
-            "low": round(biased.interval(validation.ONE_LOOK)[0], 3),
+            "low": round(biased.interval(validation.ONE_LOOK)[0], 4),
             # Upper end: narrow and wrong.
-            "high": round(biased.interval(validation.ONE_LOOK)[1], 3),
+            "high": round(biased.interval(validation.ONE_LOOK)[1], 4),
         },
     }
 

@@ -173,7 +173,7 @@ def test_the_command_line_reads_a_file_and_refuses_a_bad_one(
     tmp_path: Path,
     # Reads what was printed.
     capsys: pytest.CaptureFixture[str],
-    # Starts the program in the repository.
+    # Starts the command in the repository.
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """A good file gets one instruction; a bad file gets a reason and exit code 2."""
@@ -205,7 +205,7 @@ def test_the_command_line_reads_a_file_and_refuses_a_bad_one(
 def test_the_built_in_study_prints_one_instruction(
     # Reads what was printed.
     capsys: pytest.CaptureFixture[str],
-    # Starts the program in the repository.
+    # Starts the command in the repository.
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """The report shows the plan, the split and the instruction."""
