@@ -1,32 +1,82 @@
+# One file describes the package and all tools. Read by pip, ruff, mypy and pytest.
+#   pyproject.toml -> requirements.lock (exact versions) -> tasks.py -> .venv
+
+# How pip builds the package.
 [build-system]
+# Setuptools 77 is the first version that reads the licence as a plain name.
 requires = ["setuptools>=77"]
+# The standard entry point of that tool.
 build-backend = "setuptools.build_meta"
 
+# What the package is.
 [project]
+# The name used in `import promotion`.
 name = "promotion"
-version = "1.0.0"
-description = "Choosing a discount from a randomised experiment, on money and not on conversion."
+# Version 2 changes the metric from revenue to margin, which changes the answer.
+version = "2.0.0"
+# Shown by pip and by package indexes.
+description = "Decide which discount to launch, from a randomised experiment and on margin."
+# The long description is the README.
 readme = "README.md"
-requires-python = ">=3.11"
+# Python 3.12 brought the `type` statement that the code uses.
+requires-python = ">=3.12"
+# Free to use, copy and change.
 license = "MIT"
+# Who answers for the content.
 authors = [{ name = "Sophie Pyxis" }]
-dependencies = ["numpy>=2", "pandas>=2.2", "scipy>=1.14"]
+# Arrays, and distributions with a root finder; nothing else is needed at run time.
+dependencies = ["numpy>=2.3", "scipy>=1.16"]
 
+# Tools for people who change the code.
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.8"]
+# Types, tests and style; setuptools and wheel let the lock file build the package offline.
+dev = ["mypy>=1.18", "pytest>=8.4", "ruff>=0.13", "setuptools>=77", "wheel>=0.45"]
 
-[project.scripts]
-promotion-experiment = "promotion.cli:main"
-
+# Where the code lives.
 [tool.setuptools.packages.find]
+# The src layout makes tests use the installed package, not a loose folder.
 where = ["src"]
 
+# Settings of the test runner.
 [tool.pytest.ini_options]
+# Only this folder holds tests.
 testpaths = ["tests"]
 
+# Settings of style and common mistakes.
 [tool.ruff]
-line-length = 100
-src = ["src", "tests"]
+# Wide enough for a comment and a formula on one line.
+line-length = 120
+# Import sorting must know which modules are ours.
+src = ["src", "tests", "tools"]
 
+# The families of rules in use.
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B", "SIM"]
+# Errors, unused names, import order, modern syntax, likely bugs, simplifications and returns.
+select = ["E", "F", "I", "UP", "B", "SIM", "C4", "PIE", "RET"]
+
+# Exceptions with a reason, file by file.
+[tool.ruff.lint.per-file-ignores]
+# tasks.py runs on the Python of the reader, which may be older than ours, so it must check the version.
+"tasks.py" = ["UP036"]
+# Blocks of HTML are easier to read on one long line.
+"tools/page.py" = ["E501"]
+# The tools folder must join the path before its modules can be imported.
+"tests/*.py" = ["E402"]
+
+# Settings of the type checker.
+[tool.mypy]
+# Every function must state its types.
+strict = true
+# The code that we answer for.
+files = ["src", "tools", "tests"]
+# A list, because one text with a colon fails on Windows.
+mypy_path = ["src", "tools"]
+# src/promotion is known as promotion, not as src.promotion.
+explicit_package_bases = true
+
+# SciPy ships without type information.
+[[tool.mypy.overrides]]
+# Only this library gets the exception.
+module = ["scipy.*"]
+# Its results are converted to float at once in our code.
+ignore_missing_imports = true
