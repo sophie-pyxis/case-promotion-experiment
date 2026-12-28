@@ -6,6 +6,13 @@
 
 How to find out whether a discount earns money, and not only sales, with a test that nobody can bend.
 
+<!-- portfolio:top -->
+[![Interactive page](https://img.shields.io/badge/Interactive%20page-14181b?style=for-the-badge&logo=html5&logoColor=b8f5d0)](https://sophie-pyxis.github.io/case-promotion-experiment/)
+[![Em português](https://img.shields.io/badge/Em%20portugu%C3%AAs-14181b?style=for-the-badge&logo=googletranslate&logoColor=8fd3ff)](https://sophie-pyxis.github.io/case-promotion-experiment/pt/)
+[![Tests](https://img.shields.io/github/actions/workflow/status/sophie-pyxis/case-promotion-experiment/ci.yml?branch=main&style=for-the-badge&label=tests&labelColor=14181b)](https://github.com/sophie-pyxis/case-promotion-experiment/actions/workflows/ci.yml)
+[![MIT licence](https://img.shields.io/badge/MIT%20licence-14181b?style=for-the-badge)](LICENSE)
+<!-- /portfolio:top -->
+
 > **Mentoring case study.** Inspired by hiring challenges I have taken and by processes I have run, in the marketing technology sector. Rewritten from scratch with synthetic data and not affiliated with any company. I have 12+ years in data, including research, and have led and hired data teams.
 
 > **Why this repository was rebuilt.** It replaces an earlier version of mine. In 2026 I rebuilt the architecture, code, tests and documentation with the standards I learned in practice and now teach as a mentor. The result is a case to study, present and discuss.
@@ -120,6 +127,18 @@ Each row repeats an experiment 1,000 to 10,000 times in a market with a known tr
 | [Decisions](docs/adr) | Context, options refused, and when to change |
 | [Mentoring guide](docs/mentoring.md) | Questions for senior engineers, principal engineers and architects |
 | [Sources](docs/references.md) | Papers, a thesis, standards and official documents, each one opened |
+
+<!-- portfolio:bottom -->
+## More from this portfolio
+
+<table><tr>
+<td width="33%" valign="top"><a href="https://github.com/sophie-pyxis/case-ml-scoring-api"><img src="https://raw.githubusercontent.com/sophie-pyxis/case-ml-scoring-api/main/docs/img/hero.svg" width="100%" alt="Three identical letters fly into a glowing dial and a single seal comes out"></a><br><b><a href="https://github.com/sophie-pyxis/case-ml-scoring-api">Credit scoring API</a></b></td>
+<td width="33%" valign="top"><a href="https://github.com/sophie-pyxis/lol-win-prediction"><img src="https://raw.githubusercontent.com/sophie-pyxis/lol-win-prediction/main/docs/img/hero.svg" width="100%" alt="Two mirrored constellations of five abstract sigils face each other over a glowing river"></a><br><b><a href="https://github.com/sophie-pyxis/lol-win-prediction">Win prediction from LoL line-ups</a></b></td>
+<td width="33%" valign="top"><a href="https://github.com/sophie-pyxis/case-review-rating-nlp"><img src="https://raw.githubusercontent.com/sophie-pyxis/case-review-rating-nlp/main/docs/img/hero.svg" width="100%" alt="Paper lanterns rise from a night market into five constellations, from one star to five"></a><br><b><a href="https://github.com/sophie-pyxis/case-review-rating-nlp">Star rating from review text</a></b></td>
+</tr></table>
+
+[All projects](https://github.com/sophie-pyxis#featured-projects) · [Website](https://sophie-pyxis.github.io/) · [LinkedIn](https://www.linkedin.com/in/sophie-pyxis/) · [Articles](https://dev.to/sophie-pyxis)
+<!-- /portfolio:bottom -->
 
 ## Licence and credits
 

@@ -6,6 +6,13 @@
 
 Como descobrir se um desconto traz dinheiro, e não só vendas, com um teste que ninguém consegue dobrar.
 
+<!-- portfolio:top -->
+[![Página interativa](https://img.shields.io/badge/P%C3%A1gina%20interativa-14181b?style=for-the-badge&logo=html5&logoColor=b8f5d0)](https://sophie-pyxis.github.io/case-promotion-experiment/pt/)
+[![In English](https://img.shields.io/badge/In%20English-14181b?style=for-the-badge&logo=googletranslate&logoColor=8fd3ff)](https://sophie-pyxis.github.io/case-promotion-experiment/)
+[![Testes](https://img.shields.io/github/actions/workflow/status/sophie-pyxis/case-promotion-experiment/ci.yml?branch=main&style=for-the-badge&label=testes&labelColor=14181b)](https://github.com/sophie-pyxis/case-promotion-experiment/actions/workflows/ci.yml)
+[![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a%20MIT-14181b?style=for-the-badge)](LICENSE)
+<!-- /portfolio:top -->
+
 > **Estudo de caso para mentoria.** Inspirado em desafios de contratação que fiz e em processos que conduzi, no setor de tecnologia de marketing. Reescrito do zero com dados sintéticos e sem vínculo com nenhuma empresa. Tenho mais de 12 anos em dados, incluindo pesquisa, e já liderei e contratei times de dados.
 
 > **Por que este repositório foi refeito.** Ele substitui uma versão anterior minha. Em 2026, refiz a arquitetura, o código, os testes e a documentação com os padrões que aprendi na prática e que hoje ensino em mentorias. O resultado é um case para estudar, apresentar e discutir.
@@ -122,6 +129,18 @@ O código e os comentários existem só em inglês britânico; a página mostra 
 | [Decisões](docs/pt-BR/adr) | Contexto, opções recusadas e quando mudar |
 | [Guia de mentoria](docs/pt-BR/mentoring.md) | Perguntas para engenharia sênior, principal e arquitetura principal |
 | [Fontes](docs/pt-BR/references.md) | Artigos, uma tese, normas e documentos oficiais, todos abertos |
+
+<!-- portfolio:bottom -->
+## Mais deste portfólio
+
+<table><tr>
+<td width="33%" valign="top"><a href="https://github.com/sophie-pyxis/case-ml-scoring-api/blob/main/README.pt-BR.md"><img src="https://raw.githubusercontent.com/sophie-pyxis/case-ml-scoring-api/main/docs/img/pt/hero.svg" width="100%" alt="Três cartas iguais voam até um mostrador aceso e sai um único selo"></a><br><b><a href="https://github.com/sophie-pyxis/case-ml-scoring-api/blob/main/README.pt-BR.md">API de escore de crédito</a></b></td>
+<td width="33%" valign="top"><a href="https://github.com/sophie-pyxis/lol-win-prediction/blob/main/README.pt-BR.md"><img src="https://raw.githubusercontent.com/sophie-pyxis/lol-win-prediction/main/docs/img/pt/hero.svg" width="100%" alt="Duas constelações espelhadas de cinco sigilos abstratos se encaram sobre um rio luminoso"></a><br><b><a href="https://github.com/sophie-pyxis/lol-win-prediction/blob/main/README.pt-BR.md">Previsão de vitória pelas escalações do LoL</a></b></td>
+<td width="33%" valign="top"><a href="https://github.com/sophie-pyxis/case-review-rating-nlp/blob/main/README.pt-BR.md"><img src="https://raw.githubusercontent.com/sophie-pyxis/case-review-rating-nlp/main/docs/img/pt/hero.svg" width="100%" alt="Lanternas de papel sobem de uma feira noturna até cinco constelações, de uma a cinco estrelas"></a><br><b><a href="https://github.com/sophie-pyxis/case-review-rating-nlp/blob/main/README.pt-BR.md">Estrelas a partir do texto da avaliação</a></b></td>
+</tr></table>
+
+[Todos os projetos](https://github.com/sophie-pyxis/sophie-pyxis/blob/main/README.pt-BR.md#projetos-em-destaque) · [Site](https://sophie-pyxis.github.io/?lang=pt) · [LinkedIn](https://www.linkedin.com/in/sophie-pyxis/) · [Artigos](https://dev.to/sophie-pyxis)
+<!-- /portfolio:bottom -->
 
 ## Licença e créditos
 
