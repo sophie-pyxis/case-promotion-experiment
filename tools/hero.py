@@ -19,7 +19,7 @@ import random
 DEFS = """<defs>
 <linearGradient id="h-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1030"/>
 <stop offset=".45" stop-color="#3b1d5e"/><stop offset=".72" stop-color="#b0406b"/><stop offset="1" stop-color="#f59e5b"/></linearGradient>
-<linearGradient id="h-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1633"/><stop offset="1" stop-color="#0b0d0e"/></linearGradient>
+<linearGradient id="h-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1633"/><stop offset="1" stop-color="#0b0a09"/></linearGradient>
 <linearGradient id="h-cloth" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5b0f2c"/><stop offset=".12" stop-color="#b3264f"/>
 <stop offset=".25" stop-color="#6d1235"/><stop offset=".4" stop-color="#c92f5b"/><stop offset=".5" stop-color="#6d1235"/>
 <stop offset=".62" stop-color="#c92f5b"/><stop offset=".76" stop-color="#6d1235"/><stop offset=".9" stop-color="#b3264f"/><stop offset="1" stop-color="#5b0f2c"/></linearGradient>
@@ -166,7 +166,7 @@ def scene() -> str:
     # Coins that fall through the hole: the discount given to everybody.
     streams += _coins("M588 286C560 306 534 340 522 392", 5, 3.6)
     # The hole in the counter, with a warm edge.
-    hole = '<ellipse cx="588" cy="288" rx="12" ry="6.5" fill="#0b0d0e" stroke="#f87171" stroke-width="2"/>'
+    hole = '<ellipse cx="588" cy="288" rx="12" ry="6.5" fill="#0b0a09" stroke="#f87171" stroke-width="2"/>'
     # Left stall in mint, right stall in pink, as in the other figures.
     stalls = _stall(12, ("#6ee7b7", "#f7f3e8"), "#fb923c") + _stall(552, ("#f472b6", "#fff1cf"), "#bef264")
     # The things behind the people, from back to front.

@@ -220,7 +220,7 @@ def causes() -> Figure:
             f'<rect class="breathe" x="{left:g}" y="{y}" width="{abs(value) * scale:g}" height="30" rx="4" fill="{KINDS[kind]}"/>'
         )
         # The number stands inside the bar, in dark letters on a bright colour.
-        figure.text(left + abs(value) * scale / 2, y + 20, money(value), 14, "#0b0d0e", bold=True, anchor="middle")
+        figure.text(left + abs(value) * scale / 2, y + 20, money(value), 14, "#0b0a09", bold=True, anchor="middle")
         # The next bar starts here.
         level += value
     # The result row.
@@ -285,7 +285,7 @@ def peeking() -> Figure:
         # A ring with a dark centre stands out from the line.
         figure.raw(
             # Colour repeats the line that the point checks.
-            f'<circle cx="{px:.1f}" cy="{py:.1f}" r="6.5" fill="#0b0d0e" stroke="{KINDS[kind]}" stroke-width="3"/>'
+            f'<circle cx="{px:.1f}" cy="{py:.1f}" r="6.5" fill="#0b0a09" stroke="{KINDS[kind]}" stroke-width="3"/>'
         )
     # Name of the red line, near its end.
     figure.text(300, y + 22, "the usual limit, every time", 13.5, KINDS["risk"], bold=True)
@@ -362,7 +362,7 @@ def verdicts() -> Figure:
         # Place of the unit.
         px = zero + unit * scale
         # The line stays behind the data.
-        figure.raw(f'<line x1="{px:g}" y1="20" x2="{px:g}" y2="210" stroke="#2a3036"/>', behind=True)
+        figure.raw(f'<line x1="{px:g}" y1="20" x2="{px:g}" y2="210" stroke="#3a302a"/>', behind=True)
         # The value under the line.
         figure.text(px, 230, f"{unit:+d}".replace("-", "\u2212") if unit else "0", 13, INK_SOFT, anchor="middle")
     # The smallest useful gain, written in the plan.
@@ -396,7 +396,7 @@ def verdicts() -> Figure:
         # The estimate as a dot on the bar.
         figure.raw(
             # A dark ring separates the dot from the bar.
-            f'<circle cx="{zero + arm["effect"] * scale:g}" cy="{y}" r="7" fill="{colour}" stroke="#0b0d0e" stroke-width="2"/>'
+            f'<circle cx="{zero + arm["effect"] * scale:g}" cy="{y}" r="7" fill="{colour}" stroke="#0b0a09" stroke-width="2"/>'
         )
     # What the axis measures.
     figure.text(380, 254, "28-day margin per advertiser, against full price", 13, INK_SOFT, anchor="middle")

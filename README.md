@@ -7,10 +7,12 @@
 How to find out whether a discount earns money, and not only sales, with a test that nobody can bend.
 
 <!-- portfolio:top -->
-[![Interactive page](https://img.shields.io/badge/Interactive%20page-14181b?style=for-the-badge&logo=html5&logoColor=b8f5d0)](https://sophie-pyxis.github.io/case-promotion-experiment/)
-[![Em português](https://img.shields.io/badge/Em%20portugu%C3%AAs-14181b?style=for-the-badge&logo=googletranslate&logoColor=8fd3ff)](https://sophie-pyxis.github.io/case-promotion-experiment/pt/)
-[![Tests](https://img.shields.io/github/actions/workflow/status/sophie-pyxis/case-promotion-experiment/ci.yml?branch=main&style=for-the-badge&label=tests&labelColor=14181b)](https://github.com/sophie-pyxis/case-promotion-experiment/actions/workflows/ci.yml)
-[![MIT licence](https://img.shields.io/badge/MIT%20licence-14181b?style=for-the-badge)](LICENSE)
+[![Interactive page](https://raw.githubusercontent.com/sophie-pyxis/sophie-pyxis/main/assets/house/interactive-page.svg)](https://sophie-pyxis.github.io/case-promotion-experiment/)
+[![Em português](https://raw.githubusercontent.com/sophie-pyxis/sophie-pyxis/main/assets/house/em-portugues.svg)](https://sophie-pyxis.github.io/case-promotion-experiment/pt/)
+[![Tests](https://img.shields.io/github/actions/workflow/status/sophie-pyxis/case-promotion-experiment/ci.yml?branch=main&style=for-the-badge&label=tests&labelColor=0b0a09)](https://github.com/sophie-pyxis/case-promotion-experiment/actions/workflows/ci.yml)
+[![MIT licence](https://raw.githubusercontent.com/sophie-pyxis/sophie-pyxis/main/assets/house/mit-licence.svg)](LICENSE)
+
+<img src="https://raw.githubusercontent.com/sophie-pyxis/sophie-pyxis/main/assets/house/divider.svg" width="100%" alt="">
 <!-- /portfolio:top -->
 
 > **Mentoring case study.** Inspired by hiring challenges I have taken and by processes I have run, in the marketing technology sector. Rewritten from scratch with synthetic data and not affiliated with any company. I have 12+ years in data, including research, and have led and hired data teams.
@@ -129,6 +131,8 @@ Each row repeats an experiment 1,000 to 10,000 times in a market with a known tr
 | [Sources](docs/references.md) | Papers, a thesis, standards and official documents, each one opened |
 
 <!-- portfolio:bottom -->
+<img src="https://raw.githubusercontent.com/sophie-pyxis/sophie-pyxis/main/assets/house/divider.svg" width="100%" alt="">
+
 ## More from this portfolio
 
 <table><tr>
