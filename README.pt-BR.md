@@ -127,7 +127,7 @@ O código e os comentários existem só em inglês britânico; a página mostra 
 | --- | --- |
 | [Arquitetura](docs/pt-BR/architecture.md) | Visões por leitor, atributos de qualidade com a evidência de cada um |
 | [Decisões](docs/pt-BR/adr) | Contexto, opções recusadas e quando mudar |
-| [Guia de mentoria](docs/pt-BR/mentoring.md) | Perguntas para engenharia sênior, principal e arquitetura principal |
+| [Guia de mentoria](docs/pt-BR/mentoring.md) | Perguntas para engenharia sênior, principal e arquitetura principal, e as mesmas ideias em outros repositórios |
 | [Fontes](docs/pt-BR/references.md) | Artigos, uma tese, normas e documentos oficiais, todos abertos |
 
 <!-- portfolio:bottom -->

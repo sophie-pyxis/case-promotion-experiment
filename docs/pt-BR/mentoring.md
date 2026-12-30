@@ -40,3 +40,19 @@ Leia primeiro o README e responda sem ajuda. Depois compare com os pontos abaixo
    Quando as pessoas influenciam umas às outras, quando são poucas, quando o dano não pode ser desfeito ou quando a decisão já está tomada.
 5. **Você herda doze relatórios que dizem "significativo". Como decide em quais confiar?**
    Peça o plano, o número de olhadas, o número de métricas e segmentos, e a divisão. Repita os importantes.
+
+## A mesma ideia em outros repositórios
+
+Leia as duas decisões lado a lado. A ideia é a mesma, e os motivos não.
+
+| Ideia | Aqui | Lá |
+|---|---|---|
+| Uma decisão substituída continua legível | [0003](adr/0003-full-price-by-default.md) | [ADR Hub: aprovação e efeito são duas datas](https://github.com/sophie-pyxis/adr_hub/blob/main/docs/pt-BR/adr/0008-two-dates.md) |
+| Nada do futuro entra no passado | [0007](adr/0007-past-margin-as-covariate.md) | [Estrelas da avaliação: usar o texto e mais nada](https://github.com/sophie-pyxis/case-review-rating-nlp/blob/main/docs/pt-BR/adr/0001-no-leakage.md) |
+| A medida fácil pode enganar | [0004](adr/0004-margin-over-28-days.md) | [Escalações de LoL: ordem do tempo e log loss](https://github.com/sophie-pyxis/lol-win-prediction/blob/main/docs/pt-BR/adr/0006-time-order-and-proper-scores.md) |
+
+**Compare.** Neste caso o vazamento é um número medido depois da entrada; nas estrelas é um texto copiado. Que checagem teria achado os dois?
+
+Que nível cada decisão teria na sua empresa, e quem aprovaria? O [guia de decisão](https://github.com/sophie-pyxis/adr_hub/blob/main/docs/pt-BR/decision-guide.md) do ADR Hub ajuda a responder.
+
+O curso gratuito [Sopa Architecture Formation](https://sophie-pyxis.github.io/sopa-architecture-formation/pt/#casos) mostra as aulas que usam este repositório.

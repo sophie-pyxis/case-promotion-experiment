@@ -40,3 +40,19 @@ Read the README first and answer alone. Then compare with the points below. A go
    When people influence each other, when there are too few of them, when the harm cannot be undone, or when the decision is already made.
 5. **You inherit twelve reports that say "significant". How do you decide which ones to trust?**
    Ask for the plan, the number of looks, the number of metrics and segments, and the split. Repeat the important ones.
+
+## The same idea in other repositories
+
+Read the two decisions side by side. The idea is the same, and the reasons are not.
+
+| Idea | Here | There |
+|---|---|---|
+| A replaced decision stays readable | [0003](adr/0003-full-price-by-default.md) | [ADR Hub: approval and effect are two dates](https://github.com/sophie-pyxis/adr_hub/blob/main/docs/adr/0008-two-dates.md) |
+| Nothing from the future enters the past | [0007](adr/0007-past-margin-as-covariate.md) | [Star rating: use the text and nothing else](https://github.com/sophie-pyxis/case-review-rating-nlp/blob/main/docs/adr/0001-no-leakage.md) |
+| The easy measure can deceive | [0004](adr/0004-margin-over-28-days.md) | [LoL line-ups: time order and log loss](https://github.com/sophie-pyxis/lol-win-prediction/blob/main/docs/adr/0006-time-order-and-proper-scores.md) |
+
+**Compare.** In this case the leak is a number measured after entry; in the star rating it is a copied text. Which check would have found both?
+
+Which level would each decision have in your company, and who would approve it? The [decision guide](https://github.com/sophie-pyxis/adr_hub/blob/main/docs/decision-guide.md) of ADR Hub helps you to answer.
+
+The free course [Sopa Architecture Formation](https://sophie-pyxis.github.io/sopa-architecture-formation/#casos) lists the lessons that use this repository.

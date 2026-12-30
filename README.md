@@ -125,7 +125,7 @@ Each row repeats an experiment 1,000 to 10,000 times in a market with a known tr
 | --- | --- |
 | [Architecture](docs/architecture.md) | Views by reader, quality attributes with their evidence |
 | [Decisions](docs/adr) | Context, options refused, and when to change |
-| [Mentoring guide](docs/mentoring.md) | Questions for senior engineers, principal engineers and architects |
+| [Mentoring guide](docs/mentoring.md) | Questions for senior engineers, principal engineers and architects, and the same ideas in other repositories |
 | [Sources](docs/references.md) | Papers, a thesis, standards and official documents, each one opened |
 
 <!-- portfolio:bottom -->
